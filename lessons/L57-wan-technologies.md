@@ -57,6 +57,7 @@
 | **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย |
 | **ARP** | Address Resolution Protocol | หา MAC address จาก IP ในวงเดียวกัน |
 | **ISP** | Internet Service Provider | ผู้ให้บริการอินเทอร์เน็ต |
+| **SaaS** | Software as a Service | ใช้ซอฟต์แวร์สำเร็จรูปผ่านอินเทอร์เน็ต เช่น Microsoft 365 |
 | **SASE** | Secure Access Service Edge | รวมเครือข่ายและความปลอดภัยเป็นบริการบน cloud |
 | **Header** | — | ส่วนหัวของข้อมูลที่บอกที่อยู่และวิธีจัดการ |
 
@@ -274,7 +275,7 @@ DMVPN = mGRE + NHRP + IPsec + routing · Phase 3 = spoke-to-spoke + summarize
 4. 99.9% ≈ 8.76 ชั่วโมง; 99.99% ≈ 52.6 นาที
 5. 1 − (0.01 × 0.005) = 99.995%
 6. สิ่งที่ดูเหมือนสำรองกันแต่เสียพร้อมกันได้ เช่น ISP *(Internet Service Provider: ผู้ให้บริการอินเทอร์เน็ต)* 2 รายใช้ท่อร้อยสายเดียวกัน หรือเช่าโครงข่ายรายเดียวกัน
-7. Centralized: สาขาออกอินเทอร์เน็ตผ่าน HQ (ควบคุมง่าย แต่ช้าและเปลือง WAN); Local: สาขาออกเอง (เร็วไป SaaS แต่ต้องมี security ที่สาขาหรือ SASE *(Secure Access Service Edge: รวมเครือข่ายและความปลอดภัยเป็นบริการบน cloud)*)
+7. Centralized: สาขาออกอินเทอร์เน็ตผ่าน HQ (ควบคุมง่าย แต่ช้าและเปลือง WAN); Local: สาขาออกเอง (เร็วไป SaaS *(Software as a Service: ใช้ซอฟต์แวร์สำเร็จรูปผ่านอินเทอร์เน็ต เช่น Microsoft 365)* แต่ต้องมี security ที่สาขาหรือ SASE *(Secure Access Service Edge: รวมเครือข่ายและความปลอดภัยเป็นบริการบน cloud)*)
 8. PPPoE ใช้ header *(ส่วนหัวของข้อมูลที่บอกที่อยู่และวิธีจัดการ)* 8 byte ทำให้ MTU เหลือ 1492 — MSS = 1452
 9. Ping ได้แต่เว็บบางเว็บค้าง/โหลดไม่ครบ ไฟล์ใหญ่โอนไม่ได้ เพราะ packet *(หน่วยข้อมูลที่ Layer 3 (มี IP address))* ใหญ่หายและ ICMP *(protocol แจ้งสถานะ/ข้อผิดพลาด ใช้กับ ping)* frag-needed ถูกบล็อก
 10. mGRE, NHRP, IPsec *(ชุด protocol เข้ารหัสระดับ IP ใช้ทำ VPN)*, routing protocol *(ข้อตกลง/กติกาที่อุปกรณ์ใช้สื่อสารกัน)* — Phase 3 ให้ spoke คุยกันตรงและ hub *(อุปกรณ์รุ่นเก่าที่กระจายสัญญาณไปทุกพอร์ต)* summarize route ได้ (scale ดี)

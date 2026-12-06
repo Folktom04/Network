@@ -16,6 +16,8 @@
 | **ADR** | Architecture Decision Record | บันทึกการตัดสินใจทางสถาปัตยกรรมพร้อมเหตุผล |
 | **Cloud** | — | บริการ server/เครือข่าย/ซอฟต์แวร์ผ่านอินเทอร์เน็ตแบบจ่ายตามใช้ |
 | **PDPA** | — | พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคลของไทย |
+| **PCI DSS** | Payment Card Industry Data Security Standard | มาตรฐานความปลอดภัยข้อมูลบัตรชำระเงิน |
+| **ISO/IEC 27001** | — | มาตรฐานสากลระบบบริหารความมั่นคงปลอดภัยสารสนเทศ — ISMS |
 | **SLA** | Service Level Agreement | ข้อตกลงระดับบริการ เช่น uptime ที่รับประกัน |
 | **IPv6** | — | IP แบบ 128 บิต เช่น 2001:db8::1 |
 | **Site survey** | — | การสำรวจพื้นที่วางตำแหน่ง AP และวัดสัญญาณ |
@@ -68,6 +70,7 @@
 | **NAT** | Network Address Translation | แปลง IP ภายในเป็น IP สาธารณะ (หรือกลับกัน) |
 | **VPN** | Virtual Private Network | อุโมงค์เข้ารหัสผ่านเครือข่ายสาธารณะ |
 | **Port security** | — | จำกัด MAC ที่อนุญาตให้ต่อพอร์ต |
+| **Hardening** | — | การเสริมความปลอดภัยระบบ เช่น ปิด service ที่ไม่ใช้ เปลี่ยนค่าเริ่มต้น |
 | **DSCP** | Differentiated Services Code Point | ค่าใน IP header บอกระดับความสำคัญของ traffic |
 | **AP** | Access Point | อุปกรณ์ปล่อยสัญญาณ Wi-Fi ให้เครื่องเชื่อมต่อ |
 | **DNS** | Domain Name System | ระบบแปลงชื่อโดเมนเป็น IP |
@@ -240,7 +243,7 @@ DC ใหม่ 20 rack, spine-leaf, ต้องการ EVPN-VXLAN, ทีม
 - [ ] **Physical:** rack elevation, cable schedule (A-end/B-end, port, ชนิดสาย/optic), power
 - [ ] **Routing:** protocol *(ข้อตกลง/กติกาที่อุปกรณ์ใช้สื่อสารกัน)*, area/ASN, summarization *(การรวมหลายวงให้ประกาศเป็นวงใหญ่วงเดียว)*, redistribution, route policy, timers/BFD
 - [ ] **Switching:** STP *(Spanning Tree Protocol: protocol ปิดเส้นทางซ้ำเพื่อป้องกัน loop ใน L2)* mode/root, port-channel *(การรวมหลายลิงก์เป็นลิงก์เดียว)*, port profile (access/trunk/AP/phone/printer)
-- [ ] **Security:** firewall *(อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย)* **policy matrix** (zone × zone → อนุญาตอะไร), NAT *(Network Address Translation: แปลง IP ภายในเป็น IP สาธารณะ (หรือกลับกัน))*, VPN *(Virtual Private Network: อุโมงค์เข้ารหัสผ่านเครือข่ายสาธารณะ)*, 802.1X/NAC, port security *(จำกัด MAC ที่อนุญาตให้ต่อพอร์ต)*, management plane *(ส่วนที่ใช้จัดการอุปกรณ์ (SSH, SNMP))* hardening
+- [ ] **Security:** firewall *(อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย)* **policy matrix** (zone × zone → อนุญาตอะไร), NAT *(Network Address Translation: แปลง IP ภายในเป็น IP สาธารณะ (หรือกลับกัน))*, VPN *(Virtual Private Network: อุโมงค์เข้ารหัสผ่านเครือข่ายสาธารณะ)*, 802.1X/NAC, port security *(จำกัด MAC ที่อนุญาตให้ต่อพอร์ต)*, management plane *(ส่วนที่ใช้จัดการอุปกรณ์ (SSH, SNMP))* hardening *(การเสริมความปลอดภัยระบบ เช่น ปิด service ที่ไม่ใช้ เปลี่ยนค่าเริ่มต้น)*
 - [ ] **QoS *(Quality of Service: การจัดลำดับความสำคัญของ traffic)*:** class, DSCP *(Differentiated Services Code Point: ค่าใน IP header บอกระดับความสำคัญของ traffic)* marking, queuing/policing ที่แต่ละจุด
 - [ ] **Wireless:** SSID, security, VLAN, RF plan, AP *(Access Point: อุปกรณ์ปล่อยสัญญาณ Wi-Fi ให้เครื่องเชื่อมต่อ)* placement
 - [ ] **Services:** DNS *(Domain Name System: ระบบแปลงชื่อโดเมนเป็น IP)*, DHCP, NTP *(Network Time Protocol: ตั้งเวลาอุปกรณ์ให้ตรงกัน)*, AAA (TACACS+/RADIUS), syslog *(มาตรฐานการส่ง log จากอุปกรณ์ไปยัง server)*, SNMP *(Simple Network Management Protocol: protocol สำหรับ monitor/อ่านข้อมูลอุปกรณ์)*, NetFlow *(ข้อมูลสรุปการไหลของ traffic (ใครคุยกับใคร เท่าไร))*, backup config

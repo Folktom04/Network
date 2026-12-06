@@ -22,6 +22,7 @@
 | **L7** | Layer 7 (Application) | ชั้นแอปพลิเคชัน เช่น HTTP, DNS |
 | **CNI** | Container Network Interface | ปลั๊กอินที่ทำ network ให้ container/Kubernetes |
 | **Certificate** | — | ใบรับรองดิจิทัลยืนยันตัวตนของเว็บ/เครื่อง |
+| **Authorization** | — | การกำหนดสิทธิ์ว่าทำอะไรได้บ้างหลังยืนยันตัวตนแล้ว |
 | **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย |
 | **Zero Trust** | — | แนวคิดไม่ไว้ใจโดยปริยาย ตรวจสอบทุกครั้ง |
 | **Header** | — | ส่วนหัวของข้อมูลที่บอกที่อยู่และวิธีจัดการ |
@@ -102,7 +103,7 @@
 ### ① Security: mTLS อัตโนมัติ + Identity
 - ทุก service ได้ **identity** (SPIFFE ID เช่น `spiffe://cluster.local/ns/shop/sa/cart`) และ **certificate *(ใบรับรองดิจิทัลยืนยันตัวตนของเว็บ/เครื่อง)* อายุสั้น** ที่หมุนเวียนอัตโนมัติ
 - **mTLS** ระหว่างทุก service — เข้ารหัส + ยืนยันตัวตนทั้งสองฝั่ง โดยแอปไม่ต้องแก้ (Level 65)
-- **Authorization policy** ระดับ identity (ไม่ใช่ IP *(Internet Protocol: protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย)*) — แนวคิด **zero trust *(แนวคิดไม่ไว้ใจโดยปริยาย ตรวจสอบทุกครั้ง)* ใน cluster** (Level 66)
+- **Authorization *(การกำหนดสิทธิ์ว่าทำอะไรได้บ้างหลังยืนยันตัวตนแล้ว)* policy** ระดับ identity (ไม่ใช่ IP *(Internet Protocol: protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย)*) — แนวคิด **zero trust *(แนวคิดไม่ไว้ใจโดยปริยาย ตรวจสอบทุกครั้ง)* ใน cluster** (Level 66)
 ```yaml
 # Istio: บังคับ mTLS ทั้ง namespace และให้เฉพาะ frontend เรียก cart ได้ (GET/POST)
 apiVersion: security.istio.io/v1
@@ -315,7 +316,7 @@ bpftool · bpftrace · BCC tcpretrans · Falco/Tetragon
 
 <details><summary><b>เฉลย</b></summary>
 
-1. Security (mTLS, identity, authorization), reliability (retry/timeout/circuit breaker), traffic management (canary/split), observability (metrics/tracing) — โดยไม่ต้องแก้โค้ดของแอป
+1. Security (mTLS, identity, authorization *(การกำหนดสิทธิ์ว่าทำอะไรได้บ้างหลังยืนยันตัวตนแล้ว)*), reliability (retry/timeout/circuit breaker), traffic management (canary/split), observability (metrics/tracing) — โดยไม่ต้องแก้โค้ดของแอป
 2. Data plane = proxy *(ตัวกลางที่รับ-ส่ง request แทนอีกฝ่าย)* ที่ดักและส่ง traffic จริง; control plane = แจก config, certificate *(ใบรับรองดิจิทัลยืนยันตัวตนของเว็บ/เครื่อง)*, นโยบายให้ proxy
 3. Sidecar มี proxy ทุก pod (ใช้ทรัพยากรมาก ต้อง inject/restart); ambient ใช้ ztunnel ต่อ node สำหรับ L4/mTLS และ waypoint เฉพาะเมื่อต้องการ L7 *(Layer 7 (Application): ชั้นแอปพลิเคชัน เช่น HTTP, DNS)*
 4. ทุก service มี identity/certificate และทุกการเชื่อมต่อถูกเข้ารหัสและยืนยันทั้งสองฝั่ง จากนั้น authorization policy อนุญาตตาม identity แทนการเชื่อ network

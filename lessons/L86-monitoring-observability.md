@@ -43,6 +43,7 @@
 | **GUI** | Graphical User Interface | หน้าจอแบบกราฟิกให้คลิกใช้งาน |
 | **SMB** | Server Message Block | protocol แชร์ไฟล์/เครื่องพิมพ์ของ Windows |
 | **Telemetry** | — | การส่งข้อมูลสถานะจากอุปกรณ์อย่างต่อเนื่อง |
+| **SaaS** | Software as a Service | ใช้ซอฟต์แวร์สำเร็จรูปผ่านอินเทอร์เน็ต เช่น Microsoft 365 |
 | **Cloud** | — | บริการ server/เครือข่าย/ซอฟต์แวร์ผ่านอินเทอร์เน็ตแบบจ่ายตามใช้ |
 | **TCP** | Transmission Control Protocol | protocol ส่งข้อมูลแบบเชื่อถือได้ ครบ เรียงลำดับ |
 | **VoIP** | Voice over IP | โทรศัพท์ผ่านเครือข่าย IP |

@@ -28,6 +28,8 @@
 | **ASN** | Autonomous System Number | หมายเลของค์กรในระบบ BGP |
 | **RTBH** | Remotely Triggered Black Hole | สั่งให้ทิ้ง traffic ที่ไปยัง IP เป้าหมายการโจมตี |
 | **DDoS** | Distributed Denial of Service | การโจมตีด้วย traffic มหาศาลจนบริการล่ม |
+| **BCP** | Business Continuity Plan | แผนให้งานธุรกิจสำคัญดำเนินต่อได้ระหว่างวิกฤต |
+| **Authorization** | — | การกำหนดสิทธิ์ว่าทำอะไรได้บ้างหลังยืนยันตัวตนแล้ว |
 | **IPv4** | — | IP แบบ 32 บิต เช่น 192.168.1.10 |
 | **IPv6** | — | IP แบบ 128 บิต เช่น 2001:db8::1 |
 | **Default route** | — | เส้นทาง 0.0.0.0/0 ใช้เมื่อไม่มีเส้นทางที่ตรงกว่า |
@@ -163,12 +165,12 @@ BGP เดิม **เชื่อทุกอย่างที่ peer ปร�
 
 **MANRS (Mutually Agreed Norms for Routing Security)** — แนวปฏิบัติสำหรับ network operator
 1. **Filtering** — กรองทั้งขาเข้าและขาออก (ประกาศเฉพาะ prefix ของตนและของลูกค้าที่ยืนยันแล้ว)
-2. **Anti-spoofing** — กรอง source IP *(protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย)* ปลอม (BCP 38/uRPF)
+2. **Anti-spoofing** — กรอง source IP *(protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย)* ปลอม (BCP *(Business Continuity Plan: แผนให้งานธุรกิจสำคัญดำเนินต่อได้ระหว่างวิกฤต)* 38/uRPF)
 3. **Coordination** — ข้อมูลติดต่อเป็นปัจจุบัน
 4. **Global validation** — ลงทะเบียน route ใน **IRR** และสร้าง **RPKI ROA**
 
 ### RPKI (Resource Public Key Infrastructure)
-- เจ้าของ prefix สร้าง **ROA (Route Origin Authorization)** ผ่านพอร์ทัลของ RIR (APNIC) ระบุว่า "prefix นี้ ความยาวไม่เกินเท่านี้ อนุญาตให้ AS นี้เป็นผู้ประกาศ"
+- เจ้าของ prefix สร้าง **ROA (Route Origin Authorization *(การกำหนดสิทธิ์ว่าทำอะไรได้บ้างหลังยืนยันตัวตนแล้ว)*)** ผ่านพอร์ทัลของ RIR (APNIC) ระบุว่า "prefix นี้ ความยาวไม่เกินเท่านี้ อนุญาตให้ AS นี้เป็นผู้ประกาศ"
 - router *(อุปกรณ์ส่งข้อมูลข้ามเครือข่าย (L3) ตามตารางเส้นทาง)* ตรวจ route ที่ได้รับกับ validator (เช่น Routinator, rpki-client) → สถานะ **Valid / Invalid / NotFound** → นิยม **drop Invalid**
 - ป้องกัน **origin hijack** ได้ (ยังป้องกัน path manipulation ไม่ได้ทั้งหมด — มี ASPA เพิ่มในอนาคต)
 

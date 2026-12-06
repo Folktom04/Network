@@ -1,6 +1,6 @@
 # บทเรียน Level 64 — IDS/IPS (ฉบับละเอียด)
 
-> อ่านจบแล้วจะ: แยก IDS กับ IPS · signature-based vs anomaly-based · วางตำแหน่ง sensor (inline/SPAN/TAP) · เขียนและอ่าน Suricata/Snort rule · ใช้ Zeek ทำ network security monitoring · tuning เพื่อลด false positive · รู้ข้อจำกัดเมื่อ traffic เข้ารหัส
+> อ่านจบแล้วจะ: แยก IDS กับ IPS · signature-based vs anomaly-based · วางตำแหน่ง sensor (inline/SPAN/TAP) · เขียนและอ่าน Suricata/Snort rule · ใช้ Zeek ทำ network security monitoring · tuning เพื่อลด false positive · รู้ข้อจำกัดเมื่อ traffic เข้ารหัส · เข้าใจศัพท์และหัวข้อสอบ **ISC2 CC Domain 4** ที่เกี่ยวกับบทนี้
 
 <!-- glossary:start -->
 
@@ -12,12 +12,15 @@
 |---|---|---|
 | **IDS** | Intrusion Detection System | ระบบตรวจจับการบุกรุก (แจ้งเตือน) |
 | **IPS** | Intrusion Prevention System | ระบบป้องกันการบุกรุก (ตรวจและบล็อก) |
+| **False positive** | — | แจ้งเตือนผิด ปกติดีแต่ระบบว่าเป็นภัย |
+| **ISC2** | — | องค์กรออกใบรับรองด้านความมั่นคงปลอดภัยไซเบอร์ — CC, SSCP, CISSP |
 | **Latency** | — | เวลาหน่วงที่ข้อมูลใช้เดินทางจากต้นทางถึงปลายทาง |
 | **NGFW** | Next-Generation Firewall | firewall ที่ตรวจถึงระดับแอป มี IPS/URL filter |
 | **NDR** | Network Detection and Response | ระบบตรวจจับภัยจาก traffic เครือข่าย |
 | **HA** | High Availability | การออกแบบให้ระบบพร้อมใช้งานต่อเนื่องแม้บางส่วนเสีย |
 | **Packet** | — | หน่วยข้อมูลที่ Layer 3 (มี IP address) |
 | **Protocol** | — | ข้อตกลง/กติกาที่อุปกรณ์ใช้สื่อสารกัน |
+| **False negative** | — | ภัยจริงแต่ระบบตรวจไม่พบ — อันตรายกว่า false positive |
 | **Firewall** | — | อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย |
 | **DMZ** | Demilitarized Zone | โซนกลางสำหรับ server ที่เปิดให้ภายนอกเข้าถึง |
 | **C2** | Command and Control | เครื่องสั่งการของผู้โจมตีที่มัลแวร์ติดต่อกลับ |
@@ -35,6 +38,28 @@
 | **DNS** | Domain Name System | ระบบแปลงชื่อโดเมนเป็น IP |
 | **Certificate** | — | ใบรับรองดิจิทัลยืนยันตัวตนของเว็บ/เครื่อง |
 | **EDR** | Endpoint Detection and Response | ระบบตรวจจับภัยบนเครื่องผู้ใช้/server |
+| **Segmentation** | — | การแบ่งเครือข่ายเป็นโซนเพื่อจำกัดการเข้าถึง |
+| **Trojan** | — | มัลแวร์ปลอมเป็นโปรแกรมดี มักเปิด backdoor ให้ควบคุมระยะไกล |
+| **Ransomware** | — | มัลแวร์เข้ารหัสไฟล์แล้วเรียกค่าไถ่ |
+| **DDoS** | Distributed Denial of Service | การโจมตีด้วย traffic มหาศาลจนบริการล่ม |
+| **Cloud** | — | บริการ server/เครือข่าย/ซอฟต์แวร์ผ่านอินเทอร์เน็ตแบบจ่ายตามใช้ |
+| **ARP** | Address Resolution Protocol | หา MAC address จาก IP ในวงเดียวกัน |
+| **MAC** | Media Access Control address | หมายเลขประจำการ์ดเครือข่าย 48 บิต |
+| **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย |
+| **DAI** | Dynamic ARP Inspection | ป้องกันการปลอม ARP บน switch |
+| **NAC** | Network Access Control | ระบบควบคุมว่าใคร/อุปกรณ์อะไรเข้าเครือข่ายได้ |
+| **VPN** | Virtual Private Network | อุโมงค์เข้ารหัสผ่านเครือข่ายสาธารณะ |
+| **DNSSEC** | — | การลงลายเซ็นข้อมูล DNS ป้องกันการปลอม |
+| **Resolver** | — | DNS server ที่ไล่ถามแทนเครื่องผู้ใช้ |
+| **MITM** | Man-in-the-Middle | การโจมตีโดยแทรกตัวกลางดักข้อมูล |
+| **HTTPS** | — | HTTP ที่เข้ารหัสด้วย TLS |
+| **MFA** | Multi-Factor Authentication | การยืนยันตัวตนหลายปัจจัย เช่น รหัส + มือถือ |
+| **ACL** | Access Control List | รายการกฎอนุญาต/ปฏิเสธ traffic |
+| **Side-channel** | — | การโจมตีที่ล้วงความลับจากผลข้างเคียง เช่น เวลา การใช้ไฟ คลื่นแม่เหล็ก |
+| **Phishing** | — | การหลอกให้กรอกข้อมูล/คลิกลิงก์อันตราย |
+| **Vishing** | — | phishing ทางโทรศัพท์ |
+| **Smishing** | — | phishing ทาง SMS |
+| **Zero-day** | — | ช่องโหว่ที่ยังไม่เป็นที่รู้จักหรือยังไม่มี patch |
 | **SPAN** | Switched Port Analyzer | การ copy traffic ของพอร์ตไปยังพอร์ตที่ต่อเครื่องจับ packet |
 | **SSL** | Secure Sockets Layer | ชื่อเดิมของ TLS (รุ่นเก่า เลิกใช้แล้ว) |
 | **PKI** | Public Key Infrastructure | ระบบออกและจัดการใบรับรองดิจิทัล |
@@ -214,7 +239,62 @@ suppress gen_id 1, sig_id 2010935, track by_src, ip 10.0.99.20     # vulnerabili
 
 ---
 
-## 9. เรื่องที่คนมักเข้าใจผิด
+## 9. ISC2 CC — ประเภทภัยคุกคาม และเครื่องมือตรวจจับ/ป้องกัน
+
+> 🎯 ตรงกับ **ISC2 CC Domain 4.2 (Network threats and attacks)** — ต้องจับคู่ "ชื่อการโจมตี ↔ ลักษณะ ↔ วิธีป้องกัน" ให้ได้
+
+### Malware
+
+| ชนิด | ลักษณะเด่น | ป้องกัน |
+|---|---|---|
+| **Virus** | เกาะไฟล์/โปรแกรม **ต้องให้ผู้ใช้รัน** จึงแพร่ | antivirus, กรองอีเมล, อัปเดต |
+| **Worm** | **แพร่เองผ่านเครือข่าย** ไม่ต้องมีคนกด (เช่น WannaCry) | patch, firewall, segmentation, EDR |
+| **Trojan** | **ปลอมเป็นโปรแกรมดี** แล้วเปิด **backdoor** ให้ควบคุมเครื่องระยะไกล | application allowlisting, EDR |
+| **Ransomware** | **เข้ารหัสข้อมูล** แล้วเรียกค่าไถ่ | **backup แบบ offline/immutable**, EDR, segmentation |
+
+> 📌 "การโจมตีแบบใดคงการเข้าถึงและควบคุมเครื่องเหยื่อจากระยะไกลได้ดีที่สุด" → **Trojan**
+
+### การโจมตีทางเครือข่ายและการดักข้อมูล
+
+| การโจมตี | ลักษณะ | ป้องกัน |
+|---|---|---|
+| **DoS / DDoS** | ทำให้บริการ**ใช้งานไม่ได้** (โจมตี Availability) | DDoS protection บน cloud, rate limit |
+| **ARP spoofing** | ผูก MAC ผู้โจมตีกับ IP คนอื่น → ดักกลางทาง | DAI, NAC, VPN |
+| **DNS poisoning** | แก้ cache DNS ให้ชี้ไปเว็บปลอม | DNSSEC, resolver ที่เชื่อถือได้ |
+| **Eavesdropping / Sniffing** | แอบฟังข้อมูล | เข้ารหัส (TLS, VPN) |
+| **MITM** | อยู่กลางทาง ดักและ**แก้**ข้อมูลได้ | HTTPS, certificate pinning |
+| **Modification** | แก้ข้อมูลระหว่างส่ง (โจมตี Integrity) | hash, MAC/HMAC, TLS |
+| **Replay** | อัดข้อมูลที่ถูกต้องไว้แล้ว**ส่งซ้ำ** | timestamp, nonce, session token |
+| **Impersonation / Masquerading** | แอบอ้างเป็นคนอื่น | MFA |
+| **Session hijacking / Spoofing** | ยึด session ที่ login แล้ว หรือปลอมที่อยู่ต้นทาง | secure cookie, anti-spoofing ACL |
+| **Side-channel** | เดาความลับจาก**ผลข้างเคียง** เช่น เวลา การใช้ไฟ คลื่นแม่เหล็ก (Spectre/Meltdown) | แก้ที่ฮาร์ดแวร์/firmware, constant-time crypto |
+| **Phishing / Vishing / Smishing** | หลอกทางอีเมล / โทรศัพท์ / SMS | อบรมพนักงาน, กรองอีเมล |
+
+### ตรวจจับ vs ป้องกัน
+
+| เครื่องมือ | ประเภท | หมายเหตุ |
+|---|---|---|
+| **IDS** (NIDS / HIDS) | **ตรวจจับ** แจ้งเตือนอย่างเดียว | ทำงานแบบ passive |
+| **IPS** (NIPS / HIPS) | **ป้องกัน** บล็อกได้ | วาง inline — "ป้องกันการบุกรุกเครือข่ายได้ดีที่สุด" = **NIPS** |
+| Antivirus | ป้องกัน | ตรวจแบบ signature + heuristic + behavior |
+| Vulnerability scan | ค้นหาจุดอ่อน | Nessus, OpenVAS — ทำเฉพาะระบบที่ได้รับอนุญาต |
+| Firewall / NGFW | ป้องกัน | ด่านแรกของเครือข่าย |
+
+**แนวทางตรวจจับ**: **Signature** (รู้จักของเก่า เร็ว พลาด zero-day *(ช่องโหว่ที่ยังไม่เป็นที่รู้จักหรือยังไม่มี patch)*) · **Heuristic / Behavioral / Anomaly** (เทียบกับ baseline จับของใหม่ได้ แต่ false positive *(แจ้งเตือนผิด ปกติดีแต่ระบบว่าเป็นภัย)* เยอะ) · **Hybrid** (ผสม)
+
+### 🗝️ ศัพท์สอบ
+
+| คำ | ภาษาไทย | จำว่า |
+|---|---|---|
+| False positive | แจ้งเตือนผิด | ปกติดี แต่ระบบว่าเป็นภัย (น่ารำคาญ) |
+| False negative | หลุดการตรวจจับ | มีภัยจริง แต่ระบบเงียบ (**อันตรายที่สุด**) |
+| True positive / True negative | ตรวจถูก | ภัยจริงจับได้ / ปกติก็ปล่อยผ่าน |
+| Zero-day | ช่องโหว่ที่ยังไม่มีใครรู้/ไม่มี patch | signature-based จับไม่ได้ |
+| Backdoor | ประตูลับเข้าระบบ | Trojan ชอบติดตั้ง |
+
+---
+
+## 10. เรื่องที่คนมักเข้าใจผิด
 
 | ❌ | ✅ |
 |---|---|
@@ -226,7 +306,7 @@ suppress gen_id 1, sig_id 2010935, track by_src, ip 10.0.99.20     # vulnerabili
 
 ---
 
-## 10. Cheat Sheet
+## 11. Cheat Sheet
 
 ```
 IDS = ตรวจจับ+แจ้ง (out-of-band, SPAN/TAP) · IPS = ตรวจจับ+บล็อก (inline, มักอยู่ใน NGFW)
@@ -242,12 +322,12 @@ Encrypted: SSL inspection · JA3/JA4 · SNI · DNS · EDR · NDR
 
 ---
 
-## 11. แบบทดสอบ 10 ข้อ
+## 12. แบบทดสอบ 10 ข้อ
 
 1. IDS *(ระบบตรวจจับการบุกรุก (แจ้งเตือน))* กับ IPS *(Intrusion Prevention System: ระบบป้องกันการบุกรุก (ตรวจและบล็อก))* ต่างกันอย่างไร (ตำแหน่งและหน้าที่)
 2. Fail-open กับ fail-closed คืออะไร
 3. Signature-based กับ anomaly-based ต่างกันอย่างไร
-4. False positive และ false negative คืออะไร อย่างไหนอันตรายกว่า
+4. False positive *(แจ้งเตือนผิด ปกติดีแต่ระบบว่าเป็นภัย)* และ false negative *(ภัยจริงแต่ระบบตรวจไม่พบ — อันตรายกว่า false positive)* คืออะไร อย่างไหนอันตรายกว่า
 5. ทำไม SPAN *(Switched Port Analyzer: การ copy traffic ของพอร์ตไปยังพอร์ตที่ต่อเครื่องจับ packet)* อาจไม่เหมาะกับลิงก์สำคัญ และทางเลือกคืออะไร
 6. ในตัวอย่าง rule ส่วน `content`, `flow`, `threshold`, `sid` ทำหน้าที่อะไร
 7. Zeek ต่างจาก Suricata อย่างไร
@@ -259,7 +339,7 @@ Encrypted: SSL inspection · JA3/JA4 · SNI · DNS · EDR · NDR
 
 1. IDS อยู่นอกเส้นทาง รับสำเนา traffic ตรวจจับและแจ้งเตือน; IPS อยู่ inline ตรวจจับและบล็อกได้ทันที
 2. Fail-open: เมื่อ IPS ล่มปล่อย traffic ผ่าน (รักษา availability); fail-closed: บล็อกทั้งหมด (รักษา security)
-3. Signature เทียบกับลายเซ็นการโจมตีที่รู้จัก (แม่นแต่จับ zero-day ไม่ได้); anomaly เรียนรู้ค่าปกติแล้วแจ้งสิ่งผิดปกติ (จับสิ่งใหม่ได้แต่ FP สูง)
+3. Signature เทียบกับลายเซ็นการโจมตีที่รู้จัก (แม่นแต่จับ zero-day *(ช่องโหว่ที่ยังไม่เป็นที่รู้จักหรือยังไม่มี patch)* ไม่ได้); anomaly เรียนรู้ค่าปกติแล้วแจ้งสิ่งผิดปกติ (จับสิ่งใหม่ได้แต่ FP สูง)
 4. FP = แจ้งเตือนแต่ไม่ใช่การโจมตี; FN = มีการโจมตีแต่ไม่แจ้ง — FN อันตรายกว่า
 5. Switch *(อุปกรณ์เชื่อมเครื่องในวงเดียวกัน ส่งต่อตาม MAC address (L2))* อาจทิ้งสำเนาเมื่อโหลดสูงและไม่ส่ง frame *(หน่วยข้อมูลที่ Layer 2 (มี MAC address))* ที่มี error — ใช้ network TAP (+ packet *(หน่วยข้อมูลที่ Layer 3 (มี IP address))* broker)
 6. content = pattern ใน payload *(ตัวข้อมูลจริงที่ถูกขนส่ง (ไม่รวม header))*; flow = ทิศทาง/สถานะ session; threshold = จำกัด/กำหนดความถี่ของ alert; sid = หมายเลขประจำ rule

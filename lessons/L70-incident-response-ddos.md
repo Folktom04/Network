@@ -1,6 +1,6 @@
 # บทเรียน Level 70 — Incident Response & DDoS Mitigation (ฉบับละเอียด)
 
-> อ่านจบแล้วจะ: เข้าใจกระบวนการ Incident Response ตาม NIST · บทบาทของ network ในการตรวจจับ/จำกัดวง/กู้คืน · เก็บหลักฐานอย่างถูกต้อง · รับมือ ransomware ในมุมเครือข่าย · เข้าใจ DDoS ทุกประเภทและวิธีป้องกัน (scrubbing, CDN, RTBH, rate limit, SYN cookies) · เขียน playbook และทำ tabletop exercise
+> อ่านจบแล้วจะ: เข้าใจกระบวนการ Incident Response ตาม NIST · บทบาทของ network ในการตรวจจับ/จำกัดวง/กู้คืน · เก็บหลักฐานอย่างถูกต้อง · รับมือ ransomware ในมุมเครือข่าย · เข้าใจ DDoS ทุกประเภทและวิธีป้องกัน (scrubbing, CDN, RTBH, rate limit, SYN cookies) · เขียน playbook และทำ tabletop exercise · เข้าใจศัพท์และหัวข้อสอบ **ISC2 CC Domain 2** ที่เกี่ยวกับบทนี้
 
 <!-- glossary:start -->
 
@@ -11,18 +11,23 @@
 | คำ | ชื่อเต็ม | ความหมาย |
 |---|---|---|
 | **DDoS** | Distributed Denial of Service | การโจมตีด้วย traffic มหาศาลจนบริการล่ม |
+| **NIST** | National Institute of Standards and Technology | สถาบันมาตรฐานสหรัฐฯ ผู้ออกเอกสาร SP 800 ด้าน security |
 | **Ransomware** | — | มัลแวร์เข้ารหัสไฟล์แล้วเรียกค่าไถ่ |
 | **Scrubbing** | — | บริการกรอง traffic โจมตีออกก่อนถึงองค์กร |
 | **CDN** | Content Delivery Network | เครือข่าย server กระจายทั่วโลก cache เนื้อหาใกล้ผู้ใช้ |
 | **RTBH** | Remotely Triggered Black Hole | สั่งให้ทิ้ง traffic ที่ไปยัง IP เป้าหมายการโจมตี |
 | **SYN** | — | แฟล็ก TCP ขอเปิดการเชื่อมต่อ |
 | **Playbook** | — | ไฟล์ขั้นตอนการทำงานของ Ansible |
+| **Tabletop** | — | การซ้อมแผนโดยนั่งคุยตามสถานการณ์สมมติ |
+| **ISC2** | — | องค์กรออกใบรับรองด้านความมั่นคงปลอดภัยไซเบอร์ — CC, SSCP, CISSP |
 | **IR** | Incident Response | กระบวนการรับมือเหตุการณ์ด้านความปลอดภัย |
 | **Phishing** | — | การหลอกให้กรอกข้อมูล/คลิกลิงก์อันตราย |
 | **ISP** | Internet Service Provider | ผู้ให้บริการอินเทอร์เน็ต |
 | **SIEM** | Security Information and Event Management | ระบบรวมและวิเคราะห์ log ด้านความปลอดภัย |
 | **EDR** | Endpoint Detection and Response | ระบบตรวจจับภัยบนเครื่องผู้ใช้/server |
 | **Packet** | — | หน่วยข้อมูลที่ Layer 3 (มี IP address) |
+| **Containment** | — | การจำกัดวงความเสียหายของเหตุการณ์ |
+| **Eradication** | — | การกำจัดต้นเหตุของเหตุการณ์ออกจากระบบ |
 | **C2** | Command and Control | เครื่องสั่งการของผู้โจมตีที่มัลแวร์ติดต่อกลับ |
 | **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย |
 | **Firewall** | — | อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย |
@@ -34,6 +39,7 @@
 | **Switch** | — | อุปกรณ์เชื่อมเครื่องในวงเดียวกัน ส่งต่อตาม MAC address (L2) |
 | **DNS** | Domain Name System | ระบบแปลงชื่อโดเมนเป็น IP |
 | **NetFlow** | — | ข้อมูลสรุปการไหลของ traffic (ใครคุยกับใคร เท่าไร) |
+| **Chain of custody** | — | บันทึกการครอบครองหลักฐานทุกช่วง เพื่อให้ใช้ในศาลได้ |
 | **Hash** | — | ค่าสรุปคงที่ที่คำนวณจากข้อมูล ใช้ตรวจความถูกต้องหรือเลือกลิงก์/เส้นทาง |
 | **NTP** | Network Time Protocol | ตั้งเวลาอุปกรณ์ให้ตรงกัน |
 | **Botnet** | — | เครือข่ายเครื่องที่ถูกยึดและสั่งการโดยผู้โจมตี |
@@ -52,9 +58,14 @@
 | **Proxy** | — | ตัวกลางที่รับ-ส่ง request แทนอีกฝ่าย |
 | **Anycast** | — | IP เดียวกันอยู่หลายที่ ผู้ใช้ไปถึงจุดที่ใกล้ที่สุด |
 | **Redundancy** | — | การมีอุปกรณ์/เส้นทางสำรองเผื่อตัวหลักเสีย |
+| **BCP** | Business Continuity Plan | แผนให้งานธุรกิจสำคัญดำเนินต่อได้ระหว่างวิกฤต |
 | **MTTD** | Mean Time To Detect | เวลาเฉลี่ยกว่าจะตรวจพบปัญหา |
 | **MTTR** | Mean Time To Repair/Recover | เวลาเฉลี่ยในการกู้ระบบ |
 | **PDPA** | — | พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคลของไทย |
+| **CIA** | Confidentiality, Integrity, Availability | หลักความปลอดภัย 3 ด้าน: ลับ ถูกต้อง พร้อมใช้ |
+| **ITIL** | — | กรอบแนวปฏิบัติการบริหารบริการ IT |
+| **Zero-day** | — | ช่องโหว่ที่ยังไม่เป็นที่รู้จักหรือยังไม่มี patch |
+| **SOC** | Security Operations Center | ทีม/ศูนย์เฝ้าระวังความปลอดภัย |
 | **Management plane** | — | ส่วนที่ใช้จัดการอุปกรณ์ (SSH, SNMP) |
 
 <!-- glossary:end -->
@@ -85,7 +96,7 @@
 - **เครื่องมือพร้อม:** SIEM *(Security Information and Event Management: ระบบรวมและวิเคราะห์ log ด้านความปลอดภัย)*, EDR *(Endpoint Detection and Response: ระบบตรวจจับภัยบนเครื่องผู้ใช้/server)*, packet *(หน่วยข้อมูลที่ Layer 3 (มี IP address))* capture, jump host สำรอง, บัญชี break-glass
 - **Log พร้อม** (เวลาตรง, เก็บนานพอ), **network diagram และ asset inventory ที่เป็นปัจจุบัน**
 - **Backup ที่ทดสอบแล้ว + immutable/offline copy**
-- **Tabletop exercise** อย่างน้อยปีละครั้ง
+- **Tabletop *(การซ้อมแผนโดยนั่งคุยตามสถานการณ์สมมติ)* exercise** อย่างน้อยปีละครั้ง
 
 ### ② Detection & Analysis (ตรวจพบและวิเคราะห์)
 - แหล่ง: SIEM/EDR/IDS alert, ผู้ใช้แจ้ง, ผู้ให้บริการ/ThaiCERT แจ้ง, ข่าว
@@ -132,7 +143,7 @@
 
 - **ลำดับความผันผวน (order of volatility):** memory → network connections/state → disk → log ระยะไกล → backup
 - เก็บ: **packet *(หน่วยข้อมูลที่ Layer 3 (มี IP address))* capture**, firewall/proxy/DNS/VPN/AD log ช่วงเวลาที่เกี่ยวข้อง, **config ของอุปกรณ์เครือข่าย ณ ขณะนั้น** (`show running-config`, `show tech`, ARP/MAC/routing table, session table), NetFlow *(ข้อมูลสรุปการไหลของ traffic (ใครคุยกับใคร เท่าไร))*
-- **Chain of custody:** บันทึกว่าใครเก็บอะไร เมื่อไร อย่างไร เก็บที่ไหน ส่งต่อให้ใคร — จำเป็นหากต้องใช้ทางกฎหมาย
+- **Chain of custody *(บันทึกการครอบครองหลักฐานทุกช่วง เพื่อให้ใช้ในศาลได้)*:** บันทึกว่าใครเก็บอะไร เมื่อไร อย่างไร เก็บที่ไหน ส่งต่อให้ใคร — จำเป็นหากต้องใช้ทางกฎหมาย
 - คำนวณ **hash** *(ค่าสรุปคงที่ที่คำนวณจากข้อมูล ใช้ตรวจความถูกต้องหรือเลือกลิงก์/เส้นทาง)* ของไฟล์หลักฐานทันทีที่เก็บ
 - ตรวจว่าเวลาของแหล่งต่าง ๆ ตรงกัน (NTP) เพื่อสร้าง timeline
 
@@ -193,7 +204,7 @@
 
 ### ไม่เป็นต้นทางของการโจมตี (ความรับผิดชอบต่อส่วนรวม)
 - **ไม่เปิด DNS resolver/NTP/memcached/SSDP สู่สาธารณะ** (เป็นตัวขยายให้ amplification attack)
-- **BCP 38 / uRPF** — กรอง packet *(หน่วยข้อมูลที่ Layer 3 (มี IP address))* ที่ source IP ปลอม (ไม่ใช่ของเครือข่ายเรา) ไม่ให้ออก
+- **BCP *(Business Continuity Plan: แผนให้งานธุรกิจสำคัญดำเนินต่อได้ระหว่างวิกฤต)* 38 / uRPF** — กรอง packet *(หน่วยข้อมูลที่ Layer 3 (มี IP address))* ที่ source IP ปลอม (ไม่ใช่ของเครือข่ายเรา) ไม่ให้ออก
 - อุปกรณ์ IoT เปลี่ยนรหัสเริ่มต้น ไม่ให้กลายเป็นส่วนหนึ่งของ botnet
 
 ### DDoS Response Playbook (ย่อ)
@@ -240,7 +251,63 @@
 
 ---
 
-## 10. เรื่องที่คนมักเข้าใจผิด
+## 10. ISC2 CC — ศัพท์ Incident, ทีม IR และความต่างของ IR / BC / DR
+
+> 🎯 ตรงกับ **ISC2 CC Domain 2** (น้ำหนัก 10% แต่เป็นคำศัพท์ล้วน — ได้คะแนนง่าย)
+
+### ไล่ระดับจาก Event ถึง Breach
+
+| คำ | ความหมาย | ตัวอย่าง |
+|---|---|---|
+| **Event** | เหตุการณ์ที่สังเกตได้ใด ๆ | ผู้ใช้ login ไม่ผ่านหลายครั้ง |
+| **Alert** | การแจ้งเตือนว่ามี event น่าสงสัย | SIEM ส่งเมล |
+| **Incident** | event ที่**กระทบหรือคุกคาม** CIA จริง | ตรวจแล้วพบว่าบัญชีนั้นถูกยึด |
+| **Problem** (ITIL) | **ต้นเหตุ**ของ incident ที่เกิดซ้ำ → ต้องทำ root cause analysis | |
+| **Intrusion** | บุคคลภายนอก**พยายามหรือเข้าถึง**ระบบโดยไม่ได้รับอนุญาต | |
+| **Breach** | ข้อมูล**ถูกเปิดเผย/เข้าถึง**โดยไม่ได้รับอนุญาตแล้ว | ข้อมูลลูกค้าหลุด |
+| **Exploit** | วิธีใช้ประโยชน์จากช่องโหว่ | |
+| **Zero-day** | ช่องโหว่ที่ยังไม่มีในฐานข้อมูลช่องโหว่และยังไม่มี patch | |
+
+> 📌 ลำดับขั้น IR ตามข้อสอบ: **Preparation → Detection & Analysis → Containment *(การจำกัดวงความเสียหายของเหตุการณ์)*, Eradication *(การกำจัดต้นเหตุของเหตุการณ์ออกจากระบบ)* & Recovery → Post-Incident Activity**
+
+### รูปแบบทีม IR และโครงสร้าง SOC
+
+- **ทีม IR**: Dedicated/Internal (มีทีมเอง) · Outsource (จ้างภายนอก) · Hybrid (ผสม) · Leverage (ดึงคนจากหลายฝ่ายมาเมื่อเกิดเหตุ)
+- **SOC** (Security Operations Center) = ทีมกลางที่เฝ้าระวัง ตรวจจับ และตอบสนองภัย 24×7
+
+| ระดับ | งาน |
+|---|---|
+| **Tier 1** Security Analyst | เฝ้าจอ คัดกรอง (triage) alert |
+| **Tier 2** Incident Handler | สืบสวนเชิงลึก และควบคุมเหตุ (containment) |
+| **Tier 3** Forensics / Threat Intelligence | พิสูจน์หลักฐานดิจิทัล ล่าภัย (threat hunting) |
+
+ทีมที่ต้องร่วมเมื่อเกิดเหตุใหญ่: IR Manager, CISO/CIO, ทีม IT/Network, **ฝ่ายกฎหมายและ compliance**, **ประชาสัมพันธ์**, ผู้บริหาร
+
+### IR vs BC vs DR — โฟกัสต่างกัน
+
+| แผน | โฟกัส | คำถามหลัก |
+|---|---|---|
+| **IR** Incident Response | จัดการ**เหตุด้านความปลอดภัย** | "จะหยุดการโจมตีนี้อย่างไร" |
+| **BC** Business Continuity | ให้**ธุรกิจ**เดินต่อได้ระหว่างวิกฤต (ระยะยาว เชิงกลยุทธ์) | "ลูกค้ายังได้รับบริการไหม" |
+| **DR** Disaster Recovery | **กู้ระบบ IT** กลับมาหลังภัยพิบัติ | "ระบบกลับมาเมื่อไร ข้อมูลหายแค่ไหน" |
+
+- **BCP *(แผนให้งานธุรกิจสำคัญดำเนินต่อได้ระหว่างวิกฤต)* ไม่ใช่งานของฝ่าย IT อย่างเดียว** — ฝ่ายธุรกิจและผู้บริหารเป็นเจ้าของ
+- ของที่ใช้ใน DR แทบทุกครั้ง = **backup** · เอกสารที่คู่กับ DR = **checklist**
+
+### 🗝️ ศัพท์สอบ
+
+| คำ | ภาษาไทย | จำว่า |
+|---|---|---|
+| Triage | การคัดแยกตามความรุนแรง | งาน Tier 1 |
+| Containment | การจำกัดวงความเสียหาย | ตัดเครื่องออกจากเครือข่าย |
+| Eradication | การกำจัดต้นเหตุ | ลบ malware ปิดช่องโหว่ |
+| Chain of custody | ห่วงโซ่การครอบครองหลักฐาน | ใครถือหลักฐานเมื่อไร ต้องบันทึกครบ |
+| Lessons learned | บทเรียนหลังเหตุ | ขั้น Post-incident |
+| Root cause analysis (RCA) | วิเคราะห์ต้นเหตุ | เปลี่ยน incident ให้กลายเป็นการแก้ problem |
+
+---
+
+## 11. เรื่องที่คนมักเข้าใจผิด
 
 | ❌ | ✅ |
 |---|---|
@@ -252,7 +319,7 @@
 
 ---
 
-## 11. Cheat Sheet
+## 12. Cheat Sheet
 
 ```
 NIST IR: Preparation → Detection & Analysis → Containment/Eradication/Recovery → Post-Incident (lessons)
@@ -268,13 +335,13 @@ MTTD / MTTC / MTTR · PDPA แจ้ง สคส. 72 ชม. · CII แจ้�
 
 ---
 
-## 12. แบบทดสอบ 10 ข้อ
+## 13. แบบทดสอบ 10 ข้อ
 
-1. เรียงขั้นตอน IR *(กระบวนการรับมือเหตุการณ์ด้านความปลอดภัย)* ตาม NIST SP 800-61
+1. เรียงขั้นตอน IR *(กระบวนการรับมือเหตุการณ์ด้านความปลอดภัย)* ตาม NIST *(National Institute of Standards and Technology: สถาบันมาตรฐานสหรัฐฯ ผู้ออกเอกสาร SP 800 ด้าน security)* SP 800-61
 2. สิ่งที่ต้องเตรียมในขั้น Preparation (5 อย่าง)
 3. ทีม network มีบทบาทอะไรในการ containment (3 วิธี)
 4. ทำไมไม่ควรปิดเครื่องที่สงสัยว่าติดมัลแวร์ทันที
-5. Chain of custody คืออะไร
+5. Chain of custody *(บันทึกการครอบครองหลักฐานทุกช่วง เพื่อให้ใช้ในศาลได้)* คืออะไร
 6. ในเหตุ ransomware *(มัลแวร์เข้ารหัสไฟล์แล้วเรียกค่าไถ่)* ทำไมต้องรีบปกป้อง backup และ management plane *(ส่วนที่ใช้จัดการอุปกรณ์ (SSH, SNMP))*
 7. DDoS *(การโจมตีด้วย traffic มหาศาลจนบริการล่ม)* มีกี่ประเภทหลัก วัดด้วยหน่วยใด
 8. Amplification attack ทำงานอย่างไร และองค์กรช่วยป้องกันไม่ให้เป็นต้นทางได้อย่างไร
@@ -283,14 +350,14 @@ MTTD / MTTC / MTTR · PDPA แจ้ง สคส. 72 ชม. · CII แจ้�
 
 <details><summary><b>เฉลย</b></summary>
 
-1. Preparation → Detection & Analysis → Containment, Eradication & Recovery → Post-Incident Activity
-2. IR plan/playbook, ทีมและบทบาท, contact list (ช่องทางสำรอง), เครื่องมือ (SIEM/EDR/capture), log และ diagram/asset ที่เป็นปัจจุบัน, backup ที่ทดสอบแล้ว (immutable), tabletop exercise
+1. Preparation → Detection & Analysis → Containment, Eradication *(การกำจัดต้นเหตุของเหตุการณ์ออกจากระบบ)* & Recovery → Post-Incident Activity
+2. IR plan/playbook, ทีมและบทบาท, contact list (ช่องทางสำรอง), เครื่องมือ (SIEM/EDR/capture), log และ diagram/asset ที่เป็นปัจจุบัน, backup ที่ทดสอบแล้ว (immutable), tabletop *(การซ้อมแผนโดยนั่งคุยตามสถานการณ์สมมติ)* exercise
 3. แยกเครื่อง (quarantine VLAN/shutdown port/NAC CoA), บล็อก IP/domain ที่ firewall/DNS sinkhole, ตัดการเชื่อมต่อระหว่าง segment/สาขา, ปิด VPN *(Virtual Private Network: อุโมงค์เข้ารหัสผ่านเครือข่ายสาธารณะ)* ของบัญชีที่ถูกยึด
 4. หลักฐานใน memory (process, การเชื่อมต่อ) จะหาย — ควรแยกจากเครือข่ายแทน
 5. การบันทึกการเก็บและส่งต่อหลักฐานทุกขั้น (ใคร อะไร เมื่อไร ที่ไหน) เพื่อให้หลักฐานน่าเชื่อถือและใช้ทางกฎหมายได้
 6. ผู้โจมตีมักทำลาย backup และใช้ management plane (vCenter/hypervisor) เข้ารหัสทั้งระบบ — ถ้าสูญเสียสองสิ่งนี้จะกู้คืนไม่ได้
 7. Volumetric (bps), Protocol/state exhaustion (pps), Application layer (rps)
-8. ส่ง request เล็กโดยปลอม source เป็นเหยื่อไปยัง server สาธารณะที่ตอบกลับขนาดใหญ่ — ป้องกันโดยไม่เปิด DNS *(Domain Name System: ระบบแปลงชื่อโดเมนเป็น IP)* resolver/NTP/memcached/SSDP สู่สาธารณะ และทำ BCP 38/uRPF
+8. ส่ง request เล็กโดยปลอม source เป็นเหยื่อไปยัง server สาธารณะที่ตอบกลับขนาดใหญ่ — ป้องกันโดยไม่เปิด DNS *(Domain Name System: ระบบแปลงชื่อโดเมนเป็น IP)* resolver/NTP/memcached/SSDP สู่สาธารณะ และทำ BCP *(แผนให้งานธุรกิจสำคัญดำเนินต่อได้ระหว่างวิกฤต)* 38/uRPF
 9. Traffic ทำให้ลิงก์อินเทอร์เน็ตเต็มตั้งแต่ฝั่ง ISP *(ผู้ให้บริการอินเทอร์เน็ต)* ก่อนถึง firewall — ใช้ DDoS protection ของ ISP/cloud scrubbing/CDN
 10. Remotely Triggered Black Hole — ส่ง BGP *(Border Gateway Protocol: routing protocol ระหว่างองค์กร/ISP ที่อินเทอร์เน็ตใช้)* community ให้ ISP ทิ้ง traffic ไปยัง IP *(Internet Protocol: protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย)* เป้าหมาย; ข้อดี: ปกป้องส่วนอื่นของเครือข่ายได้เร็ว ข้อเสีย: IP เป้าหมายใช้งานไม่ได้เลย (ผู้โจมตีบรรลุเป้าหมายกับ IP นั้น)
 </details>

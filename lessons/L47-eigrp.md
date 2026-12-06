@@ -32,6 +32,7 @@
 | **QoS** | Quality of Service | การจัดลำดับความสำคัญของ traffic |
 | **Convergence** | — | เวลาที่ทุก router รู้เส้นทางใหม่ตรงกันหลังมีการเปลี่ยนแปลง |
 | **Subnet** | — | วงเครือข่ายย่อยที่แบ่งจาก IP วงใหญ่ |
+| **Authentication** | — | การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง |
 | **Router** | — | อุปกรณ์ส่งข้อมูลข้ามเครือข่าย (L3) ตามตารางเส้นทาง |
 | **Hub** | — | อุปกรณ์รุ่นเก่าที่กระจายสัญญาณไปทุกพอร์ต |
 | **BGP** | Border Gateway Protocol | routing protocol ระหว่างองค์กร/ISP ที่อินเทอร์เน็ตใช้ |
@@ -153,7 +154,7 @@ router eigrp CORP
 ```
 
 ### เงื่อนไข Neighbor
-**AS number ตรงกัน · K-values ตรงกัน · subnet *(วงเครือข่ายย่อยที่แบ่งจาก IP วงใหญ่)* เดียวกัน · authentication ตรงกัน** (hello/hold timer ไม่จำเป็นต้องตรงกัน — ต่างจาก OSPF *(routing protocol แบบ link-state ใช้ในองค์กร)*)
+**AS number ตรงกัน · K-values ตรงกัน · subnet *(วงเครือข่ายย่อยที่แบ่งจาก IP วงใหญ่)* เดียวกัน · authentication *(การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง)* ตรงกัน** (hello/hold timer ไม่จำเป็นต้องตรงกัน — ต่างจาก OSPF *(routing protocol แบบ link-state ใช้ในองค์กร)*)
 
 ---
 

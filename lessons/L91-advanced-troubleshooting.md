@@ -59,6 +59,7 @@
 | **TTL** | Time To Live | ตัวนับที่ลดลงทุก hop ป้องกัน packet วนไม่รู้จบ |
 | **ACL** | Access Control List | รายการกฎอนุญาต/ปฏิเสธ traffic |
 | **Policing** | — | การจำกัดความเร็วโดยทิ้งส่วนที่เกิน |
+| **Hardening** | — | การเสริมความปลอดภัยระบบ เช่น ปิด service ที่ไม่ใช้ เปลี่ยนค่าเริ่มต้น |
 | **QoS** | Quality of Service | การจัดลำดับความสำคัญของ traffic |
 | **MAC** | Media Access Control address | หมายเลขประจำการ์ดเครือข่าย 48 บิต |
 | **IPv4** | — | IP แบบ 32 บิต เช่น 192.168.1.10 |
@@ -224,7 +225,7 @@ debug platform ... ห้ามใช้มั่วใน production (อาจ
 monitor capture CAP control-plane both match any ; monitor capture CAP start   ! ดูว่าอะไรขึ้น CPU
 ```
 ### CoPP (Control Plane Policing)
-จำกัดอัตรา traffic แต่ละประเภทที่ขึ้น CPU — ป้องกัน CPU (hardening — Tier 7) แต่ **CoPP drop ก็ทำให้เกิดปัญหาได้** (เช่น BGP/OSPF keepalive ถูก drop → neighbor flap)
+จำกัดอัตรา traffic แต่ละประเภทที่ขึ้น CPU — ป้องกัน CPU (hardening *(การเสริมความปลอดภัยระบบ เช่น ปิด service ที่ไม่ใช้ เปลี่ยนค่าเริ่มต้น)* — Tier 7) แต่ **CoPP drop ก็ทำให้เกิดปัญหาได้** (เช่น BGP/OSPF keepalive ถูก drop → neighbor flap)
 ```
 show policy-map control-plane          ! ดู drop ต่อ class — ถ้า class ของ routing protocol มี drop = ปัญหา
 ```

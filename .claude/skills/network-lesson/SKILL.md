@@ -13,6 +13,7 @@ Curriculum: 100 Levels in 10 Tiers, written in Thai for beginners → expert.
 | `01-foundations.md` … `10-expert-career.md` | Tier files: per Level = goal, short content, link to the lesson, 5-question quiz with `<details>` answers, **5 projects** (⭐/⭐⭐/⭐⭐⭐) |
 | `lessons/LNN-slug.md` | detailed lesson per Level (L01–L100) + `lessons/README.md` index |
 | `SI-Track/`, `ISC-Track/` | job-track study plans (System Integrator / ISC scope) |
+| `CC-Track/` | ISC2 CC exam prep: README (domain ↔ lesson map, 3-week plan), physical-security.md, vocabulary.md (terms per domain), practice-questions.md (40 Q, answers in `<details>`). CC content inside lessons = sections `## N. ISC2 CC — …` placed before "เรื่องที่คนมักเข้าใจผิด", each ending with a `### 🗝️ ศัพท์สอบ` table |
 | `cheatsheets/` | command cheat sheets → see skill `network-cheatsheet` |
 | `glossary.yaml`, `GLOSSARY.md` | terms → see skill `lesson-glossary` |
 | `print/` | print PDFs → see skill `print-lessons-pdf` |

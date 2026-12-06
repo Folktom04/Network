@@ -488,3 +488,94 @@ terms:
   - {term: "RFC", full: "Request for Comments", th: "เอกสารมาตรฐานของอินเทอร์เน็ต (IETF)"}
   - {term: "IEEE", th: "องค์กรกำหนดมาตรฐาน เช่น Ethernet และ Wi-Fi"}
   - {term: "IETF", th: "องค์กรกำหนดมาตรฐาน protocol อินเทอร์เน็ต"}
+  # ---------------- ISC2 CC (Security Principles / BC-DR-IR / Access Control / Security Operations) ----------------
+  - {term: "ISC2", also: ["(ISC)²"], th: "องค์กรออกใบรับรองด้านความมั่นคงปลอดภัยไซเบอร์ — CC, SSCP, CISSP"}
+  - {term: "CISSP", full: "Certified Information Systems Security Professional", th: "ใบรับรองระดับสูงด้าน security ของ ISC2"}
+  - {term: "NIST", full: "National Institute of Standards and Technology", th: "สถาบันมาตรฐานสหรัฐฯ ผู้ออกเอกสาร SP 800 ด้าน security"}
+  - {term: "Non-repudiation", ci: true, also: ["Nonrepudiation"], th: "การป้องกันไม่ให้ปฏิเสธภายหลังว่าไม่ได้ทำ เช่น ด้วย digital signature"}
+  - {term: "Authentication", ci: true, th: "การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง"}
+  - {term: "Authorization", ci: true, th: "การกำหนดสิทธิ์ว่าทำอะไรได้บ้างหลังยืนยันตัวตนแล้ว"}
+  - {term: "Accountability", ci: true, th: "ภาระรับผิดชอบ ติดตามได้ว่าใครทำอะไรจาก log"}
+  - {term: "Need to know", ci: true, th: "หลักให้เข้าถึงเฉพาะข้อมูลที่งานต้องใช้จริง"}
+  - {term: "Separation of Duties", ci: true, also: ["Segregation of Duties"], th: "แบ่งงานสำคัญให้หลายคน ไม่ให้คนเดียวทำครบวงจรจนทุจริตได้"}
+  - {term: "Privilege creep", ci: true, th: "สิทธิ์สะสมเกินจำเป็นเมื่อย้ายตำแหน่งแล้วไม่ถอนสิทธิ์เดิม"}
+  - {term: "Discretionary Access Control", ci: true, th: "เจ้าของข้อมูลเป็นผู้กำหนดสิทธิ์ — DAC"}
+  - {term: "Mandatory Access Control", ci: true, th: "ระบบกำหนดสิทธิ์โดยเทียบ label ของข้อมูลกับ clearance ของบุคคล"}
+  - {term: "Rule-Based Access Control", ci: true, also: ["RuBAC"], th: "ให้สิทธิ์ตามกฎเงื่อนไข IF/THEN เช่น firewall rule"}
+  - {term: "ABAC", full: "Attribute-Based Access Control", th: "ให้สิทธิ์ตามคุณสมบัติของผู้ใช้ อุปกรณ์ เวลา สถานที่"}
+  - {term: "PAM", full: "Privileged Access Management", th: "ระบบจัดการและบันทึกการใช้บัญชีสิทธิ์สูง"}
+  - {term: "Risk appetite", ci: true, th: "ระดับความเสี่ยงที่องค์กรยินดีรับเพื่อบรรลุเป้าหมาย"}
+  - {term: "Risk tolerance", ci: true, th: "ช่วงเบี่ยงเบนจาก risk appetite ที่ยังยอมรับได้"}
+  - {term: "Risk capacity", ci: true, th: "ความเสี่ยงสูงสุดที่องค์กรรับไหวก่อนเสียหายร้ายแรง"}
+  - {term: "Residual risk", ci: true, th: "ความเสี่ยงที่เหลืออยู่หลังใส่มาตรการควบคุมแล้ว"}
+  - {term: "Threat actor", ci: true, th: "ผู้ก่อภัย — ใครเป็นคนโจมตี"}
+  - {term: "Threat vector", ci: true, th: "ช่องทางที่ใช้โจมตี เช่น อีเมล phishing"}
+  - {term: "Attack surface", ci: true, th: "ช่องทางทั้งหมดที่ระบบถูกโจมตีได้ ยิ่งเปิด service มากยิ่งกว้าง"}
+  - {term: "Compensating control", ci: true, th: "มาตรการทดแทนเมื่อ control หลักทำไม่ได้หรือแพงเกินไป"}
+  - {term: "Mandatory vacation", ci: true, th: "บังคับลาพักร้อนให้คนอื่นทำงานแทน เพื่อจับการทุจริต"}
+  - {term: "GRC", full: "Governance, Risk, Compliance", th: "การบริหารธรรมาภิบาล ความเสี่ยง และการปฏิบัติตามข้อกำหนดร่วมกัน"}
+  - {term: "Due care", ci: true, th: "ความระมัดระวังตามสมควร — ลงมือทำสิ่งที่ควรทำ"}
+  - {term: "Due diligence", ci: true, th: "การตรวจสอบศึกษาอย่างรอบคอบก่อนตัดสินใจ"}
+  - {term: "PII", full: "Personally Identifiable Information", th: "ข้อมูลที่ระบุตัวบุคคลได้ เช่น ชื่อ เลขบัตรประชาชน"}
+  - {term: "PIA", full: "Privacy Impact Assessment", th: "การประเมินผลกระทบด้านความเป็นส่วนตัว"}
+  - {term: "Privacy by Design", ci: true, th: "ฝังการปกป้องข้อมูลส่วนบุคคลไว้ตั้งแต่ขั้นออกแบบระบบ"}
+  - {term: "GDPR", full: "General Data Protection Regulation", th: "กฎหมายคุ้มครองข้อมูลส่วนบุคคลของสหภาพยุโรป"}
+  - {term: "HIPAA", full: "Health Insurance Portability and Accountability Act", th: "กฎหมายสหรัฐฯ คุ้มครองข้อมูลสุขภาพ"}
+  - {term: "PCI DSS", full: "Payment Card Industry Data Security Standard", th: "มาตรฐานความปลอดภัยข้อมูลบัตรชำระเงิน"}
+  - {term: "ISO/IEC 27001", also: ["ISO 27001"], th: "มาตรฐานสากลระบบบริหารความมั่นคงปลอดภัยสารสนเทศ — ISMS"}
+  - {term: "Code of Ethics", ci: true, th: "จรรยาบรรณวิชาชีพ ของ ISC2 มี 4 Canons"}
+  - {term: "Zero-day", ci: true, th: "ช่องโหว่ที่ยังไม่เป็นที่รู้จักหรือยังไม่มี patch"}
+  - {term: "Trojan", th: "มัลแวร์ปลอมเป็นโปรแกรมดี มักเปิด backdoor ให้ควบคุมระยะไกล"}
+  - {term: "Side-channel", ci: true, th: "การโจมตีที่ล้วงความลับจากผลข้างเคียง เช่น เวลา การใช้ไฟ คลื่นแม่เหล็ก"}
+  - {term: "Replay attack", ci: true, th: "การอัดข้อมูลที่ถูกต้องไว้แล้วส่งซ้ำเพื่อหลอกระบบ"}
+  - {term: "Evil twin", ci: true, th: "AP ปลอมที่ตั้งชื่อ SSID เหมือนของจริงเพื่อหลอกให้เชื่อมต่อ"}
+  - {term: "Rogue AP", ci: true, also: ["Rogue access point"], th: "AP ที่ถูกต่อเข้าเครือข่ายโดยไม่ได้รับอนุญาต"}
+  - {term: "Social engineering", ci: true, th: "การหลอกคนด้วยจิตวิทยาให้เปิดเผยข้อมูลหรือทำตาม"}
+  - {term: "Vishing", ci: true, th: "phishing ทางโทรศัพท์"}
+  - {term: "Smishing", ci: true, th: "phishing ทาง SMS"}
+  - {term: "Tailgating", ci: true, also: ["Piggybacking"], th: "การเดินตามคนที่มีสิทธิ์เข้าพื้นที่หวงห้าม"}
+  - {term: "Mantrap", ci: true, th: "ห้องสองประตูที่เปิดได้ทีละบาน กันการเดินตามเข้าไป"}
+  - {term: "Turnstile", ci: true, th: "ประตูหมุนให้ผ่านได้ทีละคน"}
+  - {term: "Bollard", ci: true, th: "เสากั้นกันรถพุ่งชน แต่ให้คนเดินผ่านได้"}
+  - {term: "CPTED", full: "Crime Prevention Through Environmental Design", th: "การออกแบบสภาพแวดล้อมเพื่อป้องกันอาชญากรรม"}
+  - {term: "Two-person integrity", ci: true, th: "ต้องมีสองคนอยู่ด้วยกันจึงเข้าพื้นที่อ่อนไหวได้"}
+  - {term: "Two-person control", ci: true, th: "ต้องใช้สองคนร่วมกันจึงทำการกระทำอ่อนไหวได้"}
+  - {term: "False positive", ci: true, th: "แจ้งเตือนผิด ปกติดีแต่ระบบว่าเป็นภัย"}
+  - {term: "False negative", ci: true, th: "ภัยจริงแต่ระบบตรวจไม่พบ — อันตรายกว่า false positive"}
+  - {term: "Chain of custody", ci: true, th: "บันทึกการครอบครองหลักฐานทุกช่วง เพื่อให้ใช้ในศาลได้"}
+  - {term: "Containment", ci: true, th: "การจำกัดวงความเสียหายของเหตุการณ์"}
+  - {term: "Eradication", ci: true, th: "การกำจัดต้นเหตุของเหตุการณ์ออกจากระบบ"}
+  - {term: "Tabletop", ci: true, th: "การซ้อมแผนโดยนั่งคุยตามสถานการณ์สมมติ"}
+  - {term: "BCP", full: "Business Continuity Plan", th: "แผนให้งานธุรกิจสำคัญดำเนินต่อได้ระหว่างวิกฤต"}
+  - {term: "DRP", full: "Disaster Recovery Plan", th: "แผนกู้คืนระบบ IT หลังภัยพิบัติ"}
+  - {term: "MTD", full: "Maximum Tolerable Downtime", th: "เวลาหยุดชะงักนานที่สุดที่ธุรกิจยอมได้"}
+  - {term: "WRT", full: "Work Recovery Time", th: "เวลาตรวจข้อมูล/ทดสอบหลังระบบกลับมาก่อนเปิดใช้จริง"}
+  - {term: "MBCO", full: "Minimum Business Continuity Objective", th: "ระดับบริการขั้นต่ำที่ต้องรักษาไว้ระหว่างวิกฤต"}
+  - {term: "Hot site", ci: true, th: "ศูนย์สำรองที่พร้อมเกือบทั้งหมด กู้ได้เร็ว ราคาแพง"}
+  - {term: "Warm site", ci: true, th: "ศูนย์สำรองที่มีอุปกรณ์บางส่วน กู้ได้ในหลักชั่วโมงถึงวัน"}
+  - {term: "Cold site", ci: true, th: "ศูนย์สำรองที่มีแค่สถานที่ ไฟ แอร์ กู้ช้าแต่ถูก"}
+  - {term: "Fault tolerance", ci: true, th: "ความสามารถทำงานต่อได้ทันทีแม้ชิ้นส่วนเสีย — downtime เป็นศูนย์"}
+  - {term: "Brownout", ci: true, th: "แรงดันไฟตกเป็นเวลานาน"}
+  - {term: "HVAC", full: "Heating, Ventilation, and Air Conditioning", th: "ระบบปรับอากาศ ควบคุมอุณหภูมิและความชื้นในห้อง server"}
+  - {term: "FM-200", th: "ก๊าซดับเพลิงแบบ clean agent ไม่ทำให้อุปกรณ์เปียก"}
+  - {term: "MOU", full: "Memorandum of Understanding", th: "บันทึกความเข้าใจ แสดงเจตนาร่วมมือ โดยทั่วไปไม่ผูกพันทางกฎหมาย"}
+  - {term: "MOA", full: "Memorandum of Agreement", th: "บันทึกข้อตกลงที่ระบุหน้าที่และเงื่อนไขละเอียดกว่า MOU"}
+  - {term: "MSP", full: "Managed Service Provider", th: "บริษัทภายนอกที่ดูแลระบบ IT แทนลูกค้า"}
+  - {term: "IaaS", full: "Infrastructure as a Service", th: "เช่าโครงสร้างพื้นฐาน ลูกค้าดูแลตั้งแต่ OS ขึ้นไป"}
+  - {term: "PaaS", full: "Platform as a Service", th: "เช่าแพลตฟอร์มพร้อม OS/runtime ลูกค้าดูแลแอปและข้อมูล"}
+  - {term: "SaaS", full: "Software as a Service", th: "ใช้ซอฟต์แวร์สำเร็จรูปผ่านอินเทอร์เน็ต เช่น Microsoft 365"}
+  - {term: "Shared responsibility", ci: true, th: "การแบ่งหน้าที่ด้านความปลอดภัยระหว่างผู้ให้บริการ cloud กับลูกค้า"}
+  - {term: "Multi-tenant", ci: true, also: ["Multi-tenancy"], th: "ลูกค้าหลายรายใช้ทรัพยากรชุดเดียวกัน"}
+  - {term: "Data at rest", ci: true, th: "ข้อมูลที่ถูกเก็บอยู่ในสื่อบันทึก"}
+  - {term: "Data in transit", ci: true, th: "ข้อมูลที่กำลังส่งผ่านเครือข่าย"}
+  - {term: "Data in use", ci: true, th: "ข้อมูลที่กำลังถูกประมวลผลในหน่วยความจำ"}
+  - {term: "FDE", full: "Full Disk Encryption", th: "เข้ารหัสทั้งดิสก์ ป้องกันข้อมูลเมื่อเครื่องหาย"}
+  - {term: "Degaussing", ci: true, th: "ลบข้อมูลด้วยสนามแม่เหล็กแรงสูง — ใช้กับสื่อแม่เหล็ก ไม่ใช้กับ SSD"}
+  - {term: "Data remanence", ci: true, th: "ข้อมูลที่ยังตกค้างในสื่อหลังลบแบบธรรมดา"}
+  - {term: "Sanitization", ci: true, th: "การทำให้สื่อไม่มีข้อมูลเหลือ — Clear / Purge / Destroy"}
+  - {term: "Hardening", ci: true, th: "การเสริมความปลอดภัยระบบ เช่น ปิด service ที่ไม่ใช้ เปลี่ยนค่าเริ่มต้น"}
+  - {term: "Patch management", ci: true, th: "กระบวนการติดตาม ทดสอบ และติดตั้งแพตช์ปิดช่องโหว่"}
+  - {term: "AUP", full: "Acceptable Use Policy", th: "นโยบายการใช้ทรัพยากร IT ขององค์กรที่ยอมรับได้"}
+  - {term: "BYOD", full: "Bring Your Own Device", th: "การใช้อุปกรณ์ส่วนตัวทำงาน"}
+  - {term: "MDM", full: "Mobile Device Management", th: "ระบบจัดการและบังคับนโยบายอุปกรณ์มือถือ"}
+  - {term: "Security awareness", ci: true, th: "การสร้างความตระหนักด้านความปลอดภัยให้พนักงาน"}

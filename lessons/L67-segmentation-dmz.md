@@ -13,10 +13,12 @@
 | **Segmentation** | — | การแบ่งเครือข่ายเป็นโซนเพื่อจำกัดการเข้าถึง |
 | **DMZ** | Demilitarized Zone | โซนกลางสำหรับ server ที่เปิดให้ภายนอกเข้าถึง |
 | **Firewall** | — | อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย |
+| **PAM** | Privileged Access Management | ระบบจัดการและบันทึกการใช้บัญชีสิทธิ์สูง |
 | **Micro-segmentation** | — | การแบ่งโซนละเอียดถึงระดับแต่ละเครื่อง/แอป |
 | **VRF** | Virtual Routing and Forwarding | routing table แยกหลายชุดบนอุปกรณ์เดียว |
 | **Ransomware** | — | มัลแวร์เข้ารหัสไฟล์แล้วเรียกค่าไถ่ |
 | **OT** | Operational Technology | ระบบควบคุมเครื่องจักร/โรงงาน |
+| **PCI DSS** | Payment Card Industry Data Security Standard | มาตรฐานความปลอดภัยข้อมูลบัตรชำระเงิน |
 | **Broadcast** | — | การส่งถึงทุกเครื่องในวงเดียวกัน |
 | **VLAN** | Virtual LAN | การแบ่ง switch เป็นหลายเครือข่ายเสมือนที่แยกกัน |
 | **Cloud** | — | บริการ server/เครือข่าย/ซอฟต์แวร์ผ่านอินเทอร์เน็ตแบบจ่ายตามใช้ |
@@ -29,6 +31,7 @@
 | **Hypervisor** | — | ซอฟต์แวร์ที่รันเครื่องเสมือนหลายเครื่องบนเครื่องจริง |
 | **RDP** | Remote Desktop Protocol | การควบคุมหน้าจอ Windows ระยะไกล |
 | **SMB** | Server Message Block | protocol แชร์ไฟล์/เครื่องพิมพ์ของ Windows |
+| **Hardening** | — | การเสริมความปลอดภัยระบบ เช่น ปิด service ที่ไม่ใช้ เปลี่ยนค่าเริ่มต้น |
 | **Management plane** | — | ส่วนที่ใช้จัดการอุปกรณ์ (SSH, SNMP) |
 | **VM** | Virtual Machine | เครื่องเสมือนที่รันบน hypervisor |
 | **OOB** | Out-of-Band | เครือข่ายจัดการแยกต่างหาก ใช้ได้แม้เครือข่ายหลักล่ม |
@@ -43,6 +46,7 @@
 | **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย |
 | **MPLS** | Multiprotocol Label Switching | เทคโนโลยีส่งข้อมูลด้วย label ของผู้ให้บริการ |
 | **L3VPN** | — | VPN ระดับ L3 บน MPLS ของผู้ให้บริการ |
+| **Multi-tenant** | — | ลูกค้าหลายรายใช้ทรัพยากรชุดเดียวกัน |
 | **Proxy** | — | ตัวกลางที่รับ-ส่ง request แทนอีกฝ่าย |
 | **SVI** | Switch Virtual Interface | interface L3 ของ VLAN บน switch (เช่น Vlan10) |
 | **Default route** | — | เส้นทาง 0.0.0.0/0 ใช้เมื่อไม่มีเส้นทางที่ตรงกว่า |
@@ -141,7 +145,7 @@
 - **ไม่เก็บข้อมูลอ่อนไหวไว้ใน DMZ** — ใช้ 3-tier (web ใน DMZ → app ใน server zone → DB ใน restricted zone)
 - ใช้ **reverse proxy/WAF** หน้า web server
 - server ใน DMZ **ไม่ควร join domain ภายใน** (หรือใช้ domain แยก)
-- **Hardening** เข้มงวด, patch เร็ว, monitor ละเอียด
+- **Hardening** *(การเสริมความปลอดภัยระบบ เช่น ปิด service ที่ไม่ใช้ เปลี่ยนค่าเริ่มต้น)* เข้มงวด, patch เร็ว, monitor ละเอียด
 - ใช้ **Private VLAN/micro-segmentation** ไม่ให้ server ใน DMZ คุยกันเอง
 
 ---
@@ -160,7 +164,7 @@
  ผู้ดูแล ──(VPN/ZTNA + MFA)──► [Jump host / Bastion / PAM] ──► อุปกรณ์/server ใน management zone
                                   บันทึก session, ควบคุมสิทธิ์
 ```
-- จุดเข้าเดียวที่ควบคุมและ **บันทึก** ได้ (Apache Guacamole, Windows jump server ที่ hardening, Teleport)
+- จุดเข้าเดียวที่ควบคุมและ **บันทึก** ได้ (Apache Guacamole, Windows jump server ที่ hardening *(การเสริมความปลอดภัยระบบ เช่น ปิด service ที่ไม่ใช้ เปลี่ยนค่าเริ่มต้น)*, Teleport)
 - **PAM (Privileged Access Management)** — CyberArk, Delinea, BeyondTrust: เก็บรหัส admin ใน vault, หมุนรหัสอัตโนมัติ, **just-in-time access**, session recording
 
 ### AD Tiering Model (สำหรับ Windows)
@@ -197,7 +201,7 @@ Tier 0 (DC/AD/PKI) · Tier 1 (server) · Tier 2 (workstation) — **บัญช
 ```
 - VRF ต่างกัน **คุยกันไม่ได้ (ไม่มี route ถึงกัน)** จนกว่าจะส่งผ่านจุดที่ควบคุม (firewall) หรือทำ route leaking อย่างตั้งใจ
 - IP *(Internet Protocol: protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย)* ซ้ำกันใน VRF ต่างกันได้
-- ใช้กับ: Guest/IoT/OT แยกบน core เดียวกัน, **management VRF** บนอุปกรณ์เครือข่าย, MPLS *(Multiprotocol Label Switching: เทคโนโลยีส่งข้อมูลด้วย label ของผู้ให้บริการ)* L3VPN (Level 97), multi-tenant DC
+- ใช้กับ: Guest/IoT/OT แยกบน core เดียวกัน, **management VRF** บนอุปกรณ์เครือข่าย, MPLS *(Multiprotocol Label Switching: เทคโนโลยีส่งข้อมูลด้วย label ของผู้ให้บริการ)* L3VPN (Level 97), multi-tenant *(ลูกค้าหลายรายใช้ทรัพยากรชุดเดียวกัน)* DC
 
 ```
 vrf definition GUEST
@@ -279,7 +283,7 @@ OT: Purdue model · IT/OT DMZ (L3.5) · IEC 62443 · passive monitoring
 4. Quick win ด้าน segmentation *(การแบ่งเครือข่ายเป็นโซนเพื่อจำกัดการเข้าถึง)* ที่ลด ransomware ได้มาก
 5. Single firewall *(อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย)* DMZ *(โซนกลางสำหรับ server ที่เปิดให้ภายนอกเข้าถึง)* กับ dual firewall DMZ ต่างกันอย่างไร
 6. แนวปฏิบัติสำหรับ server ใน DMZ (4 ข้อ)
-7. Jump host และ PAM ช่วยอะไร
+7. Jump host และ PAM *(Privileged Access Management: ระบบจัดการและบันทึกการใช้บัญชีสิทธิ์สูง)* ช่วยอะไร
 8. VRF *(Virtual Routing and Forwarding: routing table แยกหลายชุดบนอุปกรณ์เดียว)* คืออะไร ใช้แยก Guest บน core switch *(อุปกรณ์เชื่อมเครื่องในวงเดียวกัน ส่งต่อตาม MAC address (L2))* เดียวกันได้อย่างไร
 9. Purdue model คืออะไร และ IT/OT DMZ อยู่ระดับใด
 10. ขั้นตอนแรกของการทำ micro-segmentation คืออะไร เพราะอะไร

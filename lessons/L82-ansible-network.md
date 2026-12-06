@@ -30,6 +30,7 @@
 | **Nornir** | — | framework Python รัน automation กับอุปกรณ์จำนวนมาก |
 | **Cloud** | — | บริการ server/เครือข่าย/ซอฟต์แวร์ผ่านอินเทอร์เน็ตแบบจ่ายตามใช้ |
 | **Firewall** | — | อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย |
+| **Authentication** | — | การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง |
 | **NTP** | Network Time Protocol | ตั้งเวลาอุปกรณ์ให้ตรงกัน |
 | **OSPF** | Open Shortest Path First | routing protocol แบบ link-state ใช้ในองค์กร |
 | **RESTCONF** | — | protocol จัดการ config อุปกรณ์แบบ REST |

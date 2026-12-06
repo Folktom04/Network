@@ -21,6 +21,7 @@
 | **Subnet mask** | — | ตัวบอกว่าส่วนไหนของ IP คือวงเครือข่าย |
 | **VLSM** | Variable Length Subnet Mask | การแบ่ง subnet ขนาดต่างกันตามความต้องการ |
 | **Broadcast** | — | การส่งถึงทุกเครื่องในวงเดียวกัน |
+| **Authentication** | — | การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง |
 | **Multicast** | — | การส่งถึงกลุ่มเครื่องที่สมัครรับเท่านั้น |
 | **IPv6** | — | IP แบบ 128 บิต เช่น 2001:db8::1 |
 | **IOS** | Cisco Internetwork Operating System | ระบบปฏิบัติการของอุปกรณ์ Cisco |
@@ -204,7 +205,7 @@ Migrate → OSPF: รันขนาน (AD 110 < 120) → ตรวจ → ป�
 
 1. Distance vector; metric = hop count
 2. 15 hop; 16 = unreachable
-3. v2 เป็น classless (ส่ง mask, รองรับ VLSM *(Variable Length Subnet Mask: การแบ่ง subnet ขนาดต่างกันตามความต้องการ)*), ส่งแบบ multicast (224.0.0.9) แทน broadcast *(การส่งถึงทุกเครื่องในวงเดียวกัน)*, รองรับ authentication
+3. v2 เป็น classless (ส่ง mask, รองรับ VLSM *(Variable Length Subnet Mask: การแบ่ง subnet ขนาดต่างกันตามความต้องการ)*), ส่งแบบ multicast (224.0.0.9) แทน broadcast *(การส่งถึงทุกเครื่องในวงเดียวกัน)*, รองรับ authentication *(การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง)*
 4. 224.0.0.9, UDP *(protocol ส่งข้อมูลแบบเร็ว ไม่รับประกันการถึง)* 520
 5. Update 30 วินาที, Invalid 180 วินาที
 6. ป้องกันการสรุป route ตาม classful boundary ซึ่งทำให้ discontiguous network ทำงานผิด

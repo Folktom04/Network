@@ -1,6 +1,6 @@
 # บทเรียน Level 95 — Change Management, ITIL & Documentation (ฉบับละเอียด)
 
-> อ่านจบแล้วจะ: เข้าใจ ITIL 4 practices ที่ network engineer ใช้ทุกวัน (Incident, Problem, Change, Service Request, Configuration/CMDB) · แยกประเภท change (Standard/Normal/Emergency) · เขียน change plan ที่ครบ (โดยเฉพาะ rollback + verification) · ใช้กลไกป้องกันตัวเอง (`reload in`, `commit confirmed`, `configure replace`) · ทำ maintenance window และสื่อสาร · เขียนเอกสารที่ทีมใช้ได้จริง (diagram, runbook, SOP, as-built) · วัฒนธรรม blameless postmortem
+> อ่านจบแล้วจะ: เข้าใจ ITIL 4 practices ที่ network engineer ใช้ทุกวัน (Incident, Problem, Change, Service Request, Configuration/CMDB) · แยกประเภท change (Standard/Normal/Emergency) · เขียน change plan ที่ครบ (โดยเฉพาะ rollback + verification) · ใช้กลไกป้องกันตัวเอง (`reload in`, `commit confirmed`, `configure replace`) · ทำ maintenance window และสื่อสาร · เขียนเอกสารที่ทีมใช้ได้จริง (diagram, runbook, SOP, as-built) · วัฒนธรรม blameless postmortem · เข้าใจศัพท์และหัวข้อสอบ **ISC2 CC Domain 5** ที่เกี่ยวกับบทนี้
 
 <!-- glossary:start -->
 
@@ -13,6 +13,7 @@
 | **ITIL** | — | กรอบแนวปฏิบัติการบริหารบริการ IT |
 | **Runbook** | — | คู่มือขั้นตอนปฏิบัติสำหรับงาน/เหตุการณ์เฉพาะ |
 | **Post-mortem** | — | การทบทวนเหตุการณ์หลังแก้ไขเพื่อป้องกันเกิดซ้ำ |
+| **ISC2** | — | องค์กรออกใบรับรองด้านความมั่นคงปลอดภัยไซเบอร์ — CC, SSCP, CISSP |
 | **VLAN** | Virtual LAN | การแบ่ง switch เป็นหลายเครือข่ายเสมือนที่แยกกัน |
 | **Firewall** | — | อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย |
 | **VPN** | Virtual Private Network | อุโมงค์เข้ารหัสผ่านเครือข่ายสาธารณะ |
@@ -29,6 +30,16 @@
 | **ISP** | Internet Service Provider | ผู้ให้บริการอินเทอร์เน็ต |
 | **NOC** | Network Operations Center | ศูนย์เฝ้าระวังและดูแลเครือข่าย |
 | **Git** | — | ระบบเก็บประวัติการแก้ไขไฟล์/โค้ด |
+| **Hardening** | — | การเสริมความปลอดภัยระบบ เช่น ปิด service ที่ไม่ใช้ เปลี่ยนค่าเริ่มต้น |
+| **Patch management** | — | กระบวนการติดตาม ทดสอบ และติดตั้งแพตช์ปิดช่องโหว่ |
+| **AUP** | Acceptable Use Policy | นโยบายการใช้ทรัพยากร IT ขององค์กรที่ยอมรับได้ |
+| **MFA** | Multi-Factor Authentication | การยืนยันตัวตนหลายปัจจัย เช่น รหัส + มือถือ |
+| **BYOD** | Bring Your Own Device | การใช้อุปกรณ์ส่วนตัวทำงาน |
+| **MDM** | Mobile Device Management | ระบบจัดการและบังคับนโยบายอุปกรณ์มือถือ |
+| **PDPA** | — | พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคลของไทย |
+| **Security awareness** | — | การสร้างความตระหนักด้านความปลอดภัยให้พนักงาน |
+| **Phishing** | — | การหลอกให้กรอกข้อมูล/คลิกลิงก์อันตราย |
+| **Social engineering** | — | การหลอกคนด้วยจิตวิทยาให้เปิดเผยข้อมูลหรือทำตาม |
 | **Multicast** | — | การส่งถึงกลุ่มเครื่องที่สมัครรับเท่านั้น |
 
 <!-- glossary:end -->
@@ -212,7 +223,55 @@
 
 ---
 
-## 10. เรื่องที่คนมักเข้าใจผิด
+## 10. ISC2 CC — Configuration Management และนโยบายความปลอดภัยมาตรฐาน
+
+> 🎯 ตรงกับ **ISC2 CC Domain 5.2–5.4 (System hardening *(การเสริมความปลอดภัยระบบ เช่น ปิด service ที่ไม่ใช้ เปลี่ยนค่าเริ่มต้น)*, Security policies, Awareness training)**
+
+### Configuration Management — 5 องค์ประกอบ
+
+| ขั้น | ทำอะไร |
+|---|---|
+| 1. **Identification** | สำรวจว่าระบบมีส่วนประกอบอะไร (inventory) — ต้องรู้ว่ามีอะไรก่อนจะปกป้องได้ |
+| 2. **Baseline** | "ภาพถ่าย" ค่าตั้งที่ปลอดภัยขั้นต่ำ ณ เวลาหนึ่ง ไว้**เปรียบเทียบ**ภายหลัง |
+| 3. **Change Control** | ขอ → ทบทวน → อนุมัติ ทุกการเปลี่ยนแปลง รวมถึง patch |
+| 4. **Verification & Audit** | ทดสอบว่าการเปลี่ยนไม่ทำระบบพัง และระบบตรงกับ baseline + change ที่อนุมัติ |
+| 5. **Exception** | กรณีจำเป็นต้องต่างจาก baseline ต้องมีเหตุผล ได้รับอนุมัติ บันทึก และมีวันหมดอายุ |
+
+- **Patch management** *(กระบวนการติดตาม ทดสอบ และติดตั้งแพตช์ปิดช่องโหว่)* = ส่วนของ configuration management ที่ **ปิดช่องโหว่เร็วที่สุด** (เช่น อุปกรณ์ IoT)
+- **System hardening** = ปิด service/port ที่ไม่ใช้ เปลี่ยนรหัสผ่านเริ่มต้น ใช้ baseline เช่น CIS Benchmark
+
+### นโยบายความปลอดภัย 6 ฉบับที่องค์กรส่วนใหญ่มี
+
+| นโยบาย | ครอบคลุม |
+|---|---|
+| **AUP** Acceptable Use Policy | ใช้ทรัพยากรบริษัทได้แค่ไหน (เน็ต อีเมล คอมพิวเตอร์) |
+| **Password Policy** | ความยาว ความซับซ้อน การเปลี่ยน การล็อกบัญชี MFA |
+| **Data Handling Policy** | จัดชั้น เก็บ ส่ง และทำลายข้อมูลแต่ละชั้นอย่างไร |
+| **BYOD Policy** | ใช้มือถือ/โน้ตบุ๊ก**ส่วนตัว**ทำงานได้อย่างไร (MDM, การลบข้อมูลระยะไกล) |
+| **Privacy Policy** | เก็บและใช้ข้อมูลส่วนบุคคลอย่างไร (สอดคล้อง PDPA) |
+| **Change Management Policy** | ขั้นตอนขออนุมัติการเปลี่ยนแปลงระบบ |
+
+> 📌 พนักงานอยากใช้มือถือส่วนตัวทำงาน → ให้อ่าน **BYOD Policy**
+
+### Security Awareness Training
+
+- เป็นกระบวนการ**ต่อเนื่อง** ไม่ใช่อบรมครั้งเดียว
+- ควรมีทั้ง phishing *(การหลอกให้กรอกข้อมูล/คลิกลิงก์อันตราย)* simulation, การรายงานเหตุ และหลัก social engineering *(การหลอกคนด้วยจิตวิทยาให้เปิดเผยข้อมูลหรือทำตาม)*
+- อัปเดตเนื้อหาเสมอ เพราะภัยคุกคามเปลี่ยนตลอด
+
+### 🗝️ ศัพท์สอบ
+
+| คำ | ภาษาไทย | จำว่า |
+|---|---|---|
+| Baseline | ค่าตั้งมาตรฐานขั้นต่ำ | จุดอ้างอิงเพื่อเทียบ |
+| Inventory | ทะเบียนทรัพย์สิน | ขั้น Identification |
+| Version control | การควบคุมเวอร์ชัน | รู้ว่าแก้อะไร เมื่อไร โดยใคร |
+| MDM | ระบบจัดการอุปกรณ์มือถือ | ใช้คุม BYOD |
+| CIS Benchmark | แนวทาง hardening มาตรฐาน | ใช้ทำ baseline |
+
+---
+
+## 11. เรื่องที่คนมักเข้าใจผิด
 
 | ❌ | ✅ |
 |---|---|
@@ -224,7 +283,7 @@
 
 ---
 
-## 11. Cheat Sheet
+## 12. Cheat Sheet
 
 ```
 ITIL 4: Incident (กู้เร็ว) · Problem (root cause, known error) · Change Enablement · Service Request · CMDB
@@ -240,7 +299,7 @@ Blameless: แก้ที่ระบบ ไม่ใช่โทษคน
 
 ---
 
-## 12. แบบทดสอบ 10 ข้อ
+## 13. แบบทดสอบ 10 ข้อ
 
 1. Incident กับ Problem management ต่างกันอย่างไร
 2. Standard, Normal, Emergency change ต่างกันอย่างไร

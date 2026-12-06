@@ -51,6 +51,7 @@
 | **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย |
 | **VoIP** | Voice over IP | โทรศัพท์ผ่านเครือข่าย IP |
 | **QoS** | Quality of Service | การจัดลำดับความสำคัญของ traffic |
+| **Rogue AP** | — | AP ที่ถูกต่อเข้าเครือข่ายโดยไม่ได้รับอนุญาต |
 | **ACL** | Access Control List | รายการกฎอนุญาต/ปฏิเสธ traffic |
 
 <!-- glossary:end -->

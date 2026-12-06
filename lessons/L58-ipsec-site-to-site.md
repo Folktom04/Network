@@ -15,6 +15,7 @@
 | **IKE** | Internet Key Exchange | ขั้นตอนเจรจาและแลกกุญแจของ IPsec |
 | **DH** | Diffie-Hellman | วิธีแลกกุญแจลับผ่านช่องทางเปิด |
 | **Cloud** | — | บริการ server/เครือข่าย/ซอฟต์แวร์ผ่านอินเทอร์เน็ตแบบจ่ายตามใช้ |
+| **Authentication** | — | การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง |
 | **UDP** | User Datagram Protocol | protocol ส่งข้อมูลแบบเร็ว ไม่รับประกันการถึง |
 | **NAT** | Network Address Translation | แปลง IP ภายในเป็น IP สาธารณะ (หรือกลับกัน) |
 | **ESP** | Encapsulating Security Payload | ส่วนของ IPsec ที่เข้ารหัสข้อมูล |

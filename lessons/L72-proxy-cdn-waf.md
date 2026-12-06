@@ -28,11 +28,13 @@
 | **URL** | Uniform Resource Locator | ที่อยู่ของหน้าเว็บ/ทรัพยากร |
 | **DHCP** | Dynamic Host Configuration Protocol | แจก IP และค่าเครือข่ายให้เครื่องอัตโนมัติ |
 | **DNS** | Domain Name System | ระบบแปลงชื่อโดเมนเป็น IP |
+| **SaaS** | Software as a Service | ใช้ซอฟต์แวร์สำเร็จรูปผ่านอินเทอร์เน็ต เช่น Microsoft 365 |
 | **CASB** | Cloud Access Security Broker | ตัวควบคุมการใช้ SaaS/cloud |
 | **SSE** | Security Service Edge | ส่วนความปลอดภัยของ SASE บน cloud |
 | **Load Balancer** | — | อุปกรณ์กระจายผู้ใช้ไปยัง server หลายตัว |
 | **Certificate** | — | ใบรับรองดิจิทัลยืนยันตัวตนของเว็บ/เครื่อง |
 | **Topology** | — | รูปแบบการเชื่อมต่อของอุปกรณ์ในเครือข่าย |
+| **Authentication** | — | การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง |
 | **ZTNA** | Zero Trust Network Access | ให้สิทธิ์เข้าเฉพาะแอปที่อนุญาตหลังตรวจตัวตน/อุปกรณ์ |
 | **Latency** | — | เวลาหน่วงที่ข้อมูลใช้เดินทางจากต้นทางถึงปลายทาง |
 | **TLS** | Transport Layer Security | การเข้ารหัสการเชื่อมต่อ (รุ่นใหม่ของ SSL) |
@@ -45,6 +47,7 @@
 | **Firewall** | — | อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย |
 | **L7** | Layer 7 (Application) | ชั้นแอปพลิเคชัน เช่น HTTP, DNS |
 | **API** | Application Programming Interface | ช่องทางให้โปรแกรมสั่งงาน/ดึงข้อมูลจากระบบ |
+| **False positive** | — | แจ้งเตือนผิด ปกติดีแต่ระบบว่าเป็นภัย |
 | **Defense in depth** | — | การป้องกันหลายชั้นซ้อนกัน |
 | **SNI** | Server Name Indication | ชื่อเว็บที่ client บอกตอนเริ่ม TLS |
 | **Spine-Leaf** | — | โครงสร้าง data center ที่ leaf ทุกตัวต่อ spine ทุกตัว |
@@ -206,7 +209,7 @@ server {
 - ผลิตภัณฑ์: Cloudflare WAF, AWS *(ผู้ให้บริการ cloud ของ Amazon)* WAF, Azure *(ผู้ให้บริการ cloud ของ Microsoft)* WAF (Front Door/App Gateway *(อุปกรณ์ที่เป็นทางออกไปยังเครือข่ายอื่น)*), Akamai, F5 Advanced WAF, FortiWeb, Imperva, ModSecurity/Coraza (open source)
 
 ### การใช้ WAF ให้ได้ผล
-- เริ่มใน **detection/log mode** → ปรับ (tuning) false positive → เปลี่ยนเป็น **block**
+- เริ่มใน **detection/log mode** → ปรับ (tuning) false positive *(แจ้งเตือนผิด ปกติดีแต่ระบบว่าเป็นภัย)* → เปลี่ยนเป็น **block**
 - ปรับ **paranoia level/threshold** ตามความเสี่ยงของแอป
 - ⚠️ **WAF ไม่ได้แทน secure coding** — เป็นชั้นป้องกันเพิ่ม (defense in depth)
 

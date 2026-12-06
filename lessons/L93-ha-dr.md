@@ -1,6 +1,6 @@
 # บทเรียน Level 93 — High Availability & Disaster Recovery (ฉบับละเอียด)
 
-> อ่านจบแล้วจะ: คำนวณ availability (MTBF/MTTR, ต่ออนุกรม/ขนาน) · ใส่ redundancy ทุกชั้นอย่างมีเหตุผล · เข้าใจ failure domain, blast radius, shared fate · กำหนด RPO/RTO · ออกแบบ DR site (hot/warm/cold) · active-active vs active-standby · ใช้กลไก fast convergence (BFD, NSF/GR, ISSU) · ทำ FMEA · ทดสอบ failover (game day/chaos)
+> อ่านจบแล้วจะ: คำนวณ availability (MTBF/MTTR, ต่ออนุกรม/ขนาน) · ใส่ redundancy ทุกชั้นอย่างมีเหตุผล · เข้าใจ failure domain, blast radius, shared fate · กำหนด RPO/RTO · ออกแบบ DR site (hot/warm/cold) · active-active vs active-standby · ใช้กลไก fast convergence (BFD, NSF/GR, ISSU) · ทำ FMEA · ทดสอบ failover (game day/chaos) · เข้าใจศัพท์และหัวข้อสอบ **ISC2 CC Domain 2** ที่เกี่ยวกับบทนี้
 
 <!-- glossary:start -->
 
@@ -14,6 +14,7 @@
 | **Convergence** | — | เวลาที่ทุก router รู้เส้นทางใหม่ตรงกันหลังมีการเปลี่ยนแปลง |
 | **BFD** | Bidirectional Forwarding Detection | ตรวจลิงก์เสียในระดับมิลลิวินาที |
 | **Failover** | — | การสลับไปใช้ตัวสำรองอัตโนมัติเมื่อตัวหลักเสีย |
+| **ISC2** | — | องค์กรออกใบรับรองด้านความมั่นคงปลอดภัยไซเบอร์ — CC, SSCP, CISSP |
 | **Switch** | — | อุปกรณ์เชื่อมเครื่องในวงเดียวกัน ส่งต่อตาม MAC address (L2) |
 | **MTBF** | Mean Time Between Failures | เวลาเฉลี่ยระหว่างการเสียแต่ละครั้ง |
 | **MTTR** | Mean Time To Repair/Recover | เวลาเฉลี่ยในการกู้ระบบ |
@@ -59,12 +60,24 @@
 | **Bandwidth** | — | ความจุสูงสุดของลิงก์ที่ส่งข้อมูลได้ต่อวินาที |
 | **Latency** | — | เวลาหน่วงที่ข้อมูลใช้เดินทางจากต้นทางถึงปลายทาง |
 | **RTT** | Round-Trip Time | เวลาไป-กลับของข้อมูลระหว่างสองจุด |
+| **Hot site** | — | ศูนย์สำรองที่พร้อมเกือบทั้งหมด กู้ได้เร็ว ราคาแพง |
+| **Warm site** | — | ศูนย์สำรองที่มีอุปกรณ์บางส่วน กู้ได้ในหลักชั่วโมงถึงวัน |
+| **Cold site** | — | ศูนย์สำรองที่มีแค่สถานที่ ไฟ แอร์ กู้ช้าแต่ถูก |
 | **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย |
 | **TTL** | Time To Live | ตัวนับที่ลดลงทุก hop ป้องกัน packet วนไม่รู้จบ |
 | **HSRP** | Hot Standby Router Protocol | gateway สำรองแบบ active/standby ของ Cisco |
 | **HTTP** | HyperText Transfer Protocol | protocol ของเว็บ |
 | **Containerlab** | — | เครื่องมือสร้าง lab เครือข่ายด้วย container |
 | **OOB** | Out-of-Band | เครือข่ายจัดการแยกต่างหาก ใช้ได้แม้เครือข่ายหลักล่ม |
+| **BCP** | Business Continuity Plan | แผนให้งานธุรกิจสำคัญดำเนินต่อได้ระหว่างวิกฤต |
+| **MTD** | Maximum Tolerable Downtime | เวลาหยุดชะงักนานที่สุดที่ธุรกิจยอมได้ |
+| **WRT** | Work Recovery Time | เวลาตรวจข้อมูล/ทดสอบหลังระบบกลับมาก่อนเปิดใช้จริง |
+| **MBCO** | Minimum Business Continuity Objective | ระดับบริการขั้นต่ำที่ต้องรักษาไว้ระหว่างวิกฤต |
+| **Fault tolerance** | — | ความสามารถทำงานต่อได้ทันทีแม้ชิ้นส่วนเสีย — downtime เป็นศูนย์ |
+| **SPOF** | Single Point of Failure | จุดเดียวที่ถ้าเสียทั้งระบบล่ม |
+| **Load Balancer** | — | อุปกรณ์กระจายผู้ใช้ไปยัง server หลายตัว |
+| **Tabletop** | — | การซ้อมแผนโดยนั่งคุยตามสถานการณ์สมมติ |
+| **DRP** | Disaster Recovery Plan | แผนกู้คืนระบบ IT หลังภัยพิบัติ |
 
 <!-- glossary:end -->
 
@@ -282,7 +295,81 @@
 
 ---
 
-## 12. เรื่องที่คนมักเข้าใจผิด
+## 12. ISC2 CC — BCP Lifecycle, BIA, ตัวชี้วัด และการทดสอบแผน
+
+> 🎯 ตรงกับ **ISC2 CC Domain 2 (Business Continuity & Disaster Recovery)**
+
+### BCP — แผนให้ธุรกิจเดินต่อ
+
+- **เป้าหมาย** — งานธุรกิจที่สำคัญ (critical **business** functions) ยังทำงานได้ระหว่างภัยพิบัติหรือการหยุดชะงัก
+- **หลักข้อแรก** — **ความปลอดภัยของคนมาก่อน (people first)** ทรัพย์สินมาทีหลัง
+- **ภัยที่ต้องวางแผนรับ**:
+  - ภัยธรรมชาติ: น้ำท่วม แผ่นดินไหว
+  - ภัยจากคน: โจมตีไซเบอร์ ความผิดพลาด
+  - ภัยสิ่งแวดล้อม: ไฟดับ ไฟไหม้
+
+**วงจร BCP 5 ขั้น**
+1. **Analysis** — ระบุกระบวนการธุรกิจและสิ่งที่พึ่งพา ประเมินความเสี่ยง ทำ **BIA**
+2. **Design** — ออกแบบกลยุทธ์กู้คืนจากผล BIA กำหนดบทบาท และสถานที่ทำงานสำรอง
+3. **Implementation** — เขียนแผน BCP/DRP ติดตั้งระบบ backup อบรมคน
+4. **Testing** — ซ้อมแผน ทดสอบ failover *(การสลับไปใช้ตัวสำรองอัตโนมัติเมื่อตัวหลักเสีย)* หาจุดอ่อน
+5. **Maintenance** — ทบทวนแผนเมื่อองค์กรหรือเทคโนโลยีเปลี่ยน อบรมต่อเนื่อง
+
+**BIA (Business Impact Analysis)** = หาว่ากระบวนการไหนสำคัญ ถ้าหยุดจะเสียหายเท่าไร และหยุดได้นานสุดเท่าไร → ได้ค่า MTD *(Maximum Tolerable Downtime: เวลาหยุดชะงักนานที่สุดที่ธุรกิจยอมได้)*, RTO *(Recovery Time Objective: ต้องกู้ระบบให้กลับมาภายในเวลาเท่าไร)*, RPO *(Recovery Point Objective: ข้อมูลหายได้มากสุดเท่าไร (ย้อนเวลา))* ออกมา
+
+### ตัวชี้วัดที่ต้องจำ
+
+| ตัวย่อ | ชื่อเต็ม | ความหมาย |
+|---|---|---|
+| **MTD** | Maximum Tolerable Downtime | หยุดได้**นานที่สุด**ก่อนธุรกิจเสียหายรุนแรง |
+| **RTO** | Recovery Time Objective | เป้าเวลาที่**ระบบ**ต้องกลับมา |
+| **WRT** | Work Recovery Time | เวลาตรวจข้อมูลและทดสอบหลังระบบกลับมา ก่อนเปิดให้ใช้จริง |
+| **RPO** | Recovery Point Objective | ยอม**ข้อมูลหาย**ย้อนหลังได้กี่นาที/ชั่วโมง → กำหนดความถี่ backup |
+| **MBCO** | Minimum Business Continuity Objective | ระดับบริการขั้นต่ำที่ต้องรักษาไว้ระหว่างวิกฤต |
+| **MTBF** | Mean Time Between Failures | เวลาเฉลี่ยระหว่างการเสีย (ยิ่งนานยิ่งดี) |
+| **MTTR** | Mean Time To Repair/Recover | เวลาเฉลี่ยในการซ่อม (ยิ่งสั้นยิ่งดี) |
+
+> 📌 สูตร: **MTD ≥ RTO + WRT** · RTO = **เวลา** ส่วน RPO = **ข้อมูล**
+
+### Recovery Site
+
+| Site | พร้อมแค่ไหน | กู้เร็ว | ราคา |
+|---|---|---|---|
+| **Cold** | มีแค่ห้อง ไฟ และแอร์ | ช้า (วัน–สัปดาห์) | ถูก |
+| **Warm** | มีฮาร์ดแวร์บางส่วน ข้อมูลไม่ล่าสุด | กลาง (ชั่วโมง–วัน) | กลาง |
+| **Hot** | พร้อมเกือบทั้งหมด ข้อมูลซิงก์ต่อเนื่อง | เร็ว (นาที–ชั่วโมง) | แพง |
+
+### Redundancy vs High Availability vs Fault Tolerance vs Resiliency
+
+| แนวคิด | ความหมาย | Downtime | ตัวอย่าง |
+|---|---|---|---|
+| **Redundancy** | มี**ของสำรอง** ลดจุดเสียจุดเดียว (SPOF) | อาจต้องสลับเอง/รอ | RAID, PSU คู่, server สำรอง |
+| **High Availability** | ออกแบบให้หยุดให้น้อยที่สุดด้วย **failover/load balance** | น้อยมาก (failover สั้น ๆ) | cluster, load balancer, active-passive DB |
+| **Fault Tolerance** | ทำงาน**ต่อได้ทันที** แม้ชิ้นส่วนเสีย | **เป็นศูนย์** | active-active, fault-tolerant server |
+| **Resiliency** | **ฟื้นตัวเร็ว**หลังถูกรบกวน | — | DR site, geo-replication |
+
+### การทดสอบ BCP/DRP (เบา → หนัก)
+
+1. **Checklist / Read-through** — แจกแผนให้อ่านตรวจ
+2. **Tabletop *(การซ้อมแผนโดยนั่งคุยตามสถานการณ์สมมติ)* / Walk-through** — นั่งโต๊ะคุยตามสถานการณ์สมมติ
+3. **Simulation** — จำลองเหตุการณ์ให้ทีมลงมือตอบสนอง
+4. **Parallel** — เปิดระบบที่ DR site คู่ขนานจริง โดย**ไม่หยุด**ระบบหลัก
+5. **Full interruption** — **ปิดระบบหลักจริง** แล้วย้ายไป DR (เสี่ยงที่สุด สมจริงที่สุด)
+
+### 🗝️ ศัพท์สอบ
+
+| คำ | ภาษาไทย | จำว่า |
+|---|---|---|
+| BCP | แผนความต่อเนื่องทางธุรกิจ | ธุรกิจเดินต่อ |
+| DRP | แผนกู้คืนระบบ | IT กลับมา |
+| SPOF | จุดล้มเหลวจุดเดียว | ตัวเดียวพัง ทั้งระบบล่ม |
+| Failover | การสลับไปใช้ตัวสำรอง | |
+| COOP | แผนการดำเนินงานต่อเนื่อง (ภาครัฐ) | หนึ่งในแผนย่อยของ BCP |
+| Occupant Emergency Plan | แผนอพยพ/ดูแลคนในอาคาร | คนมาก่อน |
+
+---
+
+## 13. เรื่องที่คนมักเข้าใจผิด
 
 | ❌ | ✅ |
 |---|---|
@@ -294,7 +381,7 @@
 
 ---
 
-## 13. Cheat Sheet
+## 14. Cheat Sheet
 
 ```
 A = MTBF/(MTBF+MTTR) · MTTR สำคัญ (อะไหล่, support, runbook)
@@ -311,14 +398,14 @@ FMEA · Game day · Chaos · "ไม่ทดสอบ = ไม่มี"
 
 ---
 
-## 14. แบบทดสอบ 10 ข้อ
+## 15. แบบทดสอบ 10 ข้อ
 
 1. Availability คำนวณจาก MTBF *(เวลาเฉลี่ยระหว่างการเสียแต่ละครั้ง)* และ MTTR *(เวลาเฉลี่ยในการกู้ระบบ)* อย่างไร และทำไม MTTR สำคัญ
 2. อุปกรณ์ 3 ตัว availability 99.9% ต่ออนุกรม รวมเท่าไร
 3. Firewall *(อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย)* 2 ตัว availability 99% ทำงานขนาน รวมเท่าไร
 4. Shared fate คืออะไร ยกตัวอย่าง 3 อย่าง
-5. RPO *(Recovery Point Objective: ข้อมูลหายได้มากสุดเท่าไร (ย้อนเวลา))* กับ RTO *(Recovery Time Objective: ต้องกู้ระบบให้กลับมาภายในเวลาเท่าไร)* ต่างกันอย่างไร ใครควรกำหนด
-6. Hot, warm, cold site ต่างกันอย่างไร
+5. RPO *(ข้อมูลหายได้มากสุดเท่าไร (ย้อนเวลา))* กับ RTO *(ต้องกู้ระบบให้กลับมาภายในเวลาเท่าไร)* ต่างกันอย่างไร ใครควรกำหนด
+6. Hot, warm, cold site *(ศูนย์สำรองที่มีแค่สถานที่ ไฟ แอร์ กู้ช้าแต่ถูก)* ต่างกันอย่างไร
 7. ทำไม active-active สองตัวไม่ควรใช้เกิน 50% ต่อตัว
 8. Split-brain คืออะไร ป้องกันอย่างไร
 9. BFD *(Bidirectional Forwarding Detection: ตรวจลิงก์เสียในระดับมิลลิวินาที)* ช่วย HA *(High Availability: การออกแบบให้ระบบพร้อมใช้งานต่อเนื่องแม้บางส่วนเสีย)* อย่างไร

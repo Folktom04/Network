@@ -1,6 +1,6 @@
 # 📚 อภิธานศัพท์ A–Z (Glossary)
 
-> ศัพท์เฉพาะ 447 คำที่ใช้ในบทเรียน Level 1–100 พร้อมชื่อเต็ม ความหมายสั้น ๆ และบทที่พบ
+> ศัพท์เฉพาะ 536 คำที่ใช้ในบทเรียน Level 1–100 พร้อมชื่อเต็ม ความหมายสั้น ๆ และบทที่พบ
 > (บทแรกที่พบเป็นลิงก์) · ไฟล์นี้สร้างอัตโนมัติจาก [`glossary.yaml`](glossary.yaml) ด้วย `python3 scripts/glossary.py` — แก้คำอธิบายที่ glossary.yaml แล้วรันใหม่
 
 [#](#ตัวเลข) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z)
@@ -17,24 +17,30 @@
 | คำ | ชื่อเต็ม | ความหมาย | พบในบท |
 |---|---|---|---|
 | **AAA** | Authentication, Authorization, Accounting | ยืนยันตัวตน กำหนดสิทธิ์ และบันทึกการใช้งาน | [L40](lessons/L40-campus-design.md), L55, L56, L61, L69, L92 …(+1) |
+| **ABAC** | Attribute-Based Access Control | ให้สิทธิ์ตามคุณสมบัติของผู้ใช้ อุปกรณ์ เวลา สถานที่ | [L61](lessons/L61-security-fundamentals.md) |
 | **ABR** | Area Border Router | router OSPF ที่อยู่ระหว่าง area | [L46](lessons/L46-ospf-multi-area.md) |
 | **Access port** | — | พอร์ต switch ที่อยู่ใน VLAN เดียว (ต่อเครื่องผู้ใช้) | [L31](lessons/L31-switch-mac-table.md), L32, L36, L38, L63, L75 |
+| **Accountability** | — | ภาระรับผิดชอบ ติดตามได้ว่าใครทำอะไรจาก log | [L56](lessons/L56-aaa-radius-tacacs.md), L61, L68 |
 | **ACK** | — | แฟล็ก TCP ยืนยันว่าได้รับข้อมูลแล้ว | [L01](lessons/L01-network-basics.md), L13, L14, L23, L24, L70 …(+3) |
-| **ACL** | Access Control List | รายการกฎอนุญาต/ปฏิเสธ traffic | [L05](lessons/L05-network-devices.md), L29, L34, L40, L45, L50 …(+18) |
+| **ACL** | Access Control List | รายการกฎอนุญาต/ปฏิเสธ traffic | [L05](lessons/L05-network-devices.md), L29, L34, L40, L45, L50 …(+19) |
 | **Administrative Distance** | — | ค่าความน่าเชื่อถือของแหล่ง route ยิ่งน้อยยิ่งเชื่อ | [L41](lessons/L41-routing-table-static.md) |
 | **ADR** | Architecture Decision Record | บันทึกการตัดสินใจทางสถาปัตยกรรมพร้อมเหตุผล | [L92](lessons/L92-network-design-methodology.md), L100 |
 | **AES** | Advanced Encryption Standard | อัลกอริทึมเข้ารหัสมาตรฐาน | [L20](lessons/L20-http-https-tls.md), L55, L65 |
 | **Ansible** | — | เครื่องมือ automation ที่เขียนขั้นตอนเป็นไฟล์ YAML | [L33](lessons/L33-trunk-8021q.md), L39, L81, L82, L85, L89 …(+1) |
 | **Anycast** | — | IP เดียวกันอยู่หลายที่ ผู้ใช้ไปถึงจุดที่ใกล้ที่สุด | [L08](lessons/L08-ipv4-addressing.md), L16, L18, L40, L50, L70 …(+5) |
-| **AP** | Access Point | อุปกรณ์ปล่อยสัญญาณ Wi-Fi ให้เครื่องเชื่อมต่อ | [L01](lessons/L01-network-basics.md), L04, L05, L15, L31, L32 …(+16) |
-| **API** | Application Programming Interface | ช่องทางให้โปรแกรมสั่งงาน/ดึงข้อมูลจากระบบ | [L20](lessons/L20-http-https-tls.md), L25, L29, L65, L66, L71 …(+12) |
+| **AP** | Access Point | อุปกรณ์ปล่อยสัญญาณ Wi-Fi ให้เครื่องเชื่อมต่อ | [L01](lessons/L01-network-basics.md), L04, L05, L15, L31, L32 …(+14) |
+| **API** | Application Programming Interface | ช่องทางให้โปรแกรมสั่งงาน/ดึงข้อมูลจากระบบ | [L20](lessons/L20-http-https-tls.md), L25, L29, L65, L66, L68 …(+13) |
 | **APIPA** | Automatic Private IP Addressing | IP 169.254.x.x ที่ Windows ตั้งเองเมื่อขอ DHCP ไม่ได้ | [L08](lessons/L08-ipv4-addressing.md), L15 |
-| **ARP** | Address Resolution Protocol | หา MAC address จาก IP ในวงเดียวกัน | [L02](lessons/L02-osi-model.md), L03, L05, L06, L07, L08 …(+26) |
+| **ARP** | Address Resolution Protocol | หา MAC address จาก IP ในวงเดียวกัน | [L02](lessons/L02-osi-model.md), L03, L05, L06, L07, L08 …(+27) |
 | **AS-path prepend** | — | เพิ่ม AS ซ้ำใน BGP ให้เส้นทางดูไกลขึ้น | [L49](lessons/L49-bgp-path-selection-policy.md), L79 |
 | **ASBR** | Autonomous System Boundary Router | router OSPF ที่นำ route จากภายนอกเข้ามา | [L46](lessons/L46-ospf-multi-area.md) |
 | **ASIC** | Application-Specific Integrated Circuit | ชิปเฉพาะที่ประมวลผล packet ได้เร็วมาก | [L34](lessons/L34-inter-vlan-routing.md), L43, L87, L88, L97 |
 | **ASN** | Autonomous System Number | หมายเลของค์กรในระบบ BGP | [L43](lessons/L43-dynamic-routing-concepts.md), L48, L49, L73, L79, L92 |
+| **Attack surface** | — | ช่องทางทั้งหมดที่ระบบถูกโจมตีได้ ยิ่งเปิด service มากยิ่งกว้าง | [L14](lessons/L14-udp-ports.md), L61 |
+| **AUP** | Acceptable Use Policy | นโยบายการใช้ทรัพยากร IT ขององค์กรที่ยอมรับได้ | [L95](lessons/L95-change-itil-documentation.md) |
+| **Authentication** | — | การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง | [L20](lessons/L20-http-https-tls.md), L43, L44, L45, L47, L55 …(+9) |
 | **Authoritative** | — | DNS server ที่เป็นเจ้าของข้อมูลของโดเมนนั้น | [L16](lessons/L16-dns.md), L25 |
+| **Authorization** | — | การกำหนดสิทธิ์ว่าทำอะไรได้บ้างหลังยืนยันตัวตนแล้ว | [L49](lessons/L49-bgp-path-selection-policy.md), L56, L59, L61, L66, L69 …(+2) |
 | **AWS** | Amazon Web Services | ผู้ให้บริการ cloud ของ Amazon | [L48](lessons/L48-bgp-basics.md), L67, L68, L70, L71, L72 …(+9) |
 | **AZ** | Availability Zone | ศูนย์ข้อมูลแยกกันภายในภูมิภาคเดียวของ cloud | [L71](lessons/L71-load-balancing.md), L78, L79, L93 |
 | **Azure** | — | ผู้ให้บริการ cloud ของ Microsoft | [L48](lessons/L48-bgp-basics.md), L67, L68, L70, L71, L72 …(+8) |
@@ -45,19 +51,23 @@
 |---|---|---|---|
 | **Bandwidth** | — | ความจุสูงสุดของลิงก์ที่ส่งข้อมูลได้ต่อวินาที | [L01](lessons/L01-network-basics.md), L25, L26, L30, L35, L36 …(+27) |
 | **Batfish** | — | เครื่องมือวิเคราะห์ config เครือข่ายแบบออฟไลน์ | [L84](lessons/L84-git-cicd-netdevops.md), L88, L100 |
+| **BCP** | Business Continuity Plan | แผนให้งานธุรกิจสำคัญดำเนินต่อได้ระหว่างวิกฤต | [L49](lessons/L49-bgp-path-selection-policy.md), L70, L93 |
 | **BDP** | Bandwidth-Delay Product | ปริมาณข้อมูลที่อยู่ระหว่างทางได้ = bandwidth × RTT | [L13](lessons/L13-tcp.md), L90 |
 | **BDR** | Backup Designated Router | router สำรองของ DR ใน OSPF | [L45](lessons/L45-ospf-single-area.md) |
 | **BFD** | Bidirectional Forwarding Detection | ตรวจลิงก์เสียในระดับมิลลิวินาที | [L28](lessons/L28-network-labs.md), L40, L43, L46, L79, L93 …(+1) |
 | **BGP** | Border Gateway Protocol | routing protocol ระหว่างองค์กร/ISP ที่อินเทอร์เน็ตใช้ | [L02](lessons/L02-osi-model.md), L03, L14, L28, L41, L42 …(+26) |
 | **BIA** | Business Impact Analysis | การวิเคราะห์ผลกระทบต่อธุรกิจเมื่อระบบหยุด | [L07](lessons/L07-mac-ethernet.md), L93 |
+| **Bollard** | — | เสากั้นกันรถพุ่งชน แต่ให้คนเดินผ่านได้ | [L61](lessons/L61-security-fundamentals.md) |
 | **Botnet** | — | เครือข่ายเครื่องที่ถูกยึดและสั่งการโดยผู้โจมตี | [L70](lessons/L70-incident-response-ddos.md) |
 | **BPDU** | Bridge Protocol Data Unit | ข้อความที่ switch แลกกันใน STP | [L35](lessons/L35-stp.md), L36, L63 |
 | **BPDU Guard** | — | ปิดพอร์ตทันทีถ้าเจอ switch แปลกปลอม | [L29](lessons/L29-cisco-ios-basics.md), L35, L36, L40, L63 |
 | **Broadcast** | — | การส่งถึงทุกเครื่องในวงเดียวกัน | [L05](lessons/L05-network-devices.md), L07, L08, L09, L10, L11 …(+21) |
 | **Broadcast domain** | — | บริเวณที่ broadcast ไปถึง (ปกติเท่ากับ VLAN) | [L05](lessons/L05-network-devices.md), L11, L32, L34, L97, L99 |
 | **Broadcast storm** | — | broadcast วนไม่หยุดจน network ล่ม (มักเกิดจาก loop) | [L31](lessons/L31-switch-mac-table.md), L35 |
+| **Brownout** | — | แรงดันไฟตกเป็นเวลานาน | [L73](lessons/L73-dc-spine-leaf.md), L100 |
 | **BSSID** | — | MAC address ของคลื่น Wi-Fi แต่ละตัวบน AP | [L51](lessons/L51-wireless-basics.md) |
 | **Bufferbloat** | — | buffer ใหญ่เกินจน latency พุ่งเมื่อลิงก์เต็ม | [L90](lessons/L90-performance-testing.md) |
+| **BYOD** | Bring Your Own Device | การใช้อุปกรณ์ส่วนตัวทำงาน | [L66](lessons/L66-8021x-nac-zero-trust.md), L95 |
 
 ## C
 
@@ -76,22 +86,29 @@
 | **CE** | Customer Edge | router ของลูกค้าที่ต่อกับผู้ให้บริการ | [L57](lessons/L57-wan-technologies.md), L97 |
 | **Certificate** | — | ใบรับรองดิจิทัลยืนยันตัวตนของเว็บ/เครื่อง | [L02](lessons/L02-osi-model.md), L20, L25, L52, L55, L56 …(+10) |
 | **CGNAT** | Carrier-Grade NAT | NAT ระดับผู้ให้บริการ ลูกค้าหลายรายใช้ IP สาธารณะร่วมกัน | [L08](lessons/L08-ipv4-addressing.md), L17, L57 |
+| **Chain of custody** | — | บันทึกการครอบครองหลักฐานทุกช่วง เพื่อให้ใช้ในศาลได้ | [L70](lessons/L70-incident-response-ddos.md) |
 | **CI/CD** | Continuous Integration / Continuous Delivery | การทดสอบและนำขึ้นระบบอัตโนมัติ | [L83](lessons/L83-network-apis.md), L84 |
-| **CIA** | Confidentiality, Integrity, Availability | หลักความปลอดภัย 3 ด้าน: ลับ ถูกต้อง พร้อมใช้ | [L61](lessons/L61-security-fundamentals.md) |
+| **CIA** | Confidentiality, Integrity, Availability | หลักความปลอดภัย 3 ด้าน: ลับ ถูกต้อง พร้อมใช้ | [L61](lessons/L61-security-fundamentals.md), L70 |
 | **CIDR** | Classless Inter-Domain Routing | การเขียนขนาดวงแบบ /24 แทน subnet mask | [L06](lessons/L06-binary-hex.md), L08, L09, L10, L18, L53 …(+4) |
+| **CISSP** | Certified Information Systems Security Professional | ใบรับรองระดับสูงด้าน security ของ ISC2 | [L99](lessons/L99-career-cert-interview.md) |
 | **CLI** | Command Line Interface | การสั่งงานด้วยการพิมพ์คำสั่ง | [L22](lessons/L22-wireshark.md), L23, L28, L29, L54, L60 …(+5) |
 | **Client-Server** | — | รูปแบบที่เครื่องลูกข่ายขอบริการจากเครื่องแม่ข่าย | [L01](lessons/L01-network-basics.md) |
-| **Cloud** | — | บริการ server/เครือข่าย/ซอฟต์แวร์ผ่านอินเทอร์เน็ตแบบจ่ายตามใช้ | [L01](lessons/L01-network-basics.md), L05, L12, L26, L28, L40 …(+35) |
+| **Cloud** | — | บริการ server/เครือข่าย/ซอฟต์แวร์ผ่านอินเทอร์เน็ตแบบจ่ายตามใช้ | [L01](lessons/L01-network-basics.md), L05, L12, L26, L28, L40 …(+37) |
 | **CMDB** | Configuration Management Database | ฐานข้อมูลรายการอุปกรณ์/ระบบและความสัมพันธ์ | [L89](lessons/L89-netbox-source-of-truth.md), L95 |
 | **CNAME** | — | DNS record ที่ชี้ชื่อหนึ่งไปอีกชื่อ | [L16](lessons/L16-dns.md), L77 |
 | **CNI** | Container Network Interface | ปลั๊กอินที่ทำ network ให้ container/Kubernetes | [L75](lessons/L75-virtualization-networking.md), L77, L80, L88 |
+| **Code of Ethics** | — | จรรยาบรรณวิชาชีพ ของ ISC2 มี 4 Canons | [L61](lessons/L61-security-fundamentals.md) |
+| **Cold site** | — | ศูนย์สำรองที่มีแค่สถานที่ ไฟ แอร์ กู้ช้าแต่ถูก | [L93](lessons/L93-ha-dr.md) |
 | **Collision domain** | — | บริเวณที่สัญญาณชนกันได้ | [L05](lessons/L05-network-devices.md) |
+| **Compensating control** | — | มาตรการทดแทนเมื่อ control หลักทำไม่ได้หรือแพงเกินไป | [L61](lessons/L61-security-fundamentals.md) |
 | **Container** | — | การรันแอปแบบแยกส่วนเบากว่า VM (ใช้ kernel ร่วม) | [L23](lessons/L23-tcpdump.md), L26, L28, L67, L75, L76 …(+4) |
 | **Containerlab** | — | เครื่องมือสร้าง lab เครือข่ายด้วย container | [L27](lessons/L27-windows-networking.md), L28, L81, L84, L93, L97 |
+| **Containment** | — | การจำกัดวงความเสียหายของเหตุการณ์ | [L70](lessons/L70-incident-response-ddos.md) |
 | **Control plane** | — | ส่วนที่คิดและตัดสินใจ (routing protocol) | [L37](lessons/L37-etherchannel-lacp.md), L40, L43, L60, L74, L77 …(+6) |
 | **Convergence** | — | เวลาที่ทุก router รู้เส้นทางใหม่ตรงกันหลังมีการเปลี่ยนแปลง | [L43](lessons/L43-dynamic-routing-concepts.md), L47, L74, L93 |
 | **CoS** | Class of Service | ค่าความสำคัญใน VLAN tag (L2) | [L07](lessons/L07-mac-ethernet.md), L32, L33, L54 |
 | **CPE** | Customer Premises Equipment | อุปกรณ์ของผู้ให้บริการที่ติดตั้งฝั่งลูกค้า | [L57](lessons/L57-wan-technologies.md) |
+| **CPTED** | Crime Prevention Through Environmental Design | การออกแบบสภาพแวดล้อมเพื่อป้องกันอาชญากรรม | [L61](lessons/L61-security-fundamentals.md) |
 | **CRC** | Cyclic Redundancy Check | การตรวจความเสียหายของ frame | [L02](lessons/L02-osi-model.md), L04, L07, L29, L31, L90 …(+1) |
 | **CVE** | Common Vulnerabilities and Exposures | รหัสอ้างอิงช่องโหว่ที่เปิดเผยแล้ว | [L24](lessons/L24-nmap-discovery.md), L61, L64, L69 |
 | **CVSS** | — | คะแนนความรุนแรงของช่องโหว่ 0–10 | [L61](lessons/L61-security-fundamentals.md), L69 |
@@ -100,14 +117,19 @@
 
 | คำ | ชื่อเต็ม | ความหมาย | พบในบท |
 |---|---|---|---|
-| **DAC** | Direct Attach Copper | สายทองแดงพร้อมหัว SFP ใช้ระยะสั้นในตู้ | [L04](lessons/L04-cabling-physical.md), L98 |
-| **DAI** | Dynamic ARP Inspection | ป้องกันการปลอม ARP บน switch | [L11](lessons/L11-arp.md), L61, L63 |
+| **DAC** | Direct Attach Copper | สายทองแดงพร้อมหัว SFP ใช้ระยะสั้นในตู้ | [L04](lessons/L04-cabling-physical.md), L61, L98 |
+| **DAI** | Dynamic ARP Inspection | ป้องกันการปลอม ARP บน switch | [L11](lessons/L11-arp.md), L61, L63, L64 |
+| **Data at rest** | — | ข้อมูลที่ถูกเก็บอยู่ในสื่อบันทึก | [L65](lessons/L65-crypto-pki.md) |
+| **Data in transit** | — | ข้อมูลที่กำลังส่งผ่านเครือข่าย | [L65](lessons/L65-crypto-pki.md) |
+| **Data in use** | — | ข้อมูลที่กำลังถูกประมวลผลในหน่วยความจำ | [L65](lessons/L65-crypto-pki.md) |
 | **Data plane** | — | ส่วนที่ส่ง packet จริง | [L43](lessons/L43-dynamic-routing-concepts.md), L60, L74, L80, L88, L93 …(+1) |
+| **Data remanence** | — | ข้อมูลที่ยังตกค้างในสื่อหลังลบแบบธรรมดา | [L65](lessons/L65-crypto-pki.md) |
 | **Datagram** | — | หน่วยข้อมูลของ UDP ที่ Layer 4 | [L02](lessons/L02-osi-model.md), L14 |
-| **DDoS** | Distributed Denial of Service | การโจมตีด้วย traffic มหาศาลจนบริการล่ม | [L49](lessons/L49-bgp-path-selection-policy.md), L61, L62, L69, L70, L71 …(+4) |
+| **DDoS** | Distributed Denial of Service | การโจมตีด้วย traffic มหาศาลจนบริการล่ม | [L49](lessons/L49-bgp-path-selection-policy.md), L61, L62, L64, L69, L70 …(+5) |
 | **Default gateway** | — | ประตูออกนอกวง (มักเป็น IP ของ router) | [L02](lessons/L02-osi-model.md), L03, L08, L11, L15, L19 …(+5) |
 | **Default route** | — | เส้นทาง 0.0.0.0/0 ใช้เมื่อไม่มีเส้นทางที่ตรงกว่า | [L08](lessons/L08-ipv4-addressing.md), L41, L42, L43, L46, L49 …(+5) |
 | **Defense in depth** | — | การป้องกันหลายชั้นซ้อนกัน | [L61](lessons/L61-security-fundamentals.md), L72 |
+| **Degaussing** | — | ลบข้อมูลด้วยสนามแม่เหล็กแรงสูง — ใช้กับสื่อแม่เหล็ก ไม่ใช้กับ SSD | [L65](lessons/L65-crypto-pki.md) |
 | **DH** | Diffie-Hellman | วิธีแลกกุญแจลับผ่านช่องทางเปิด | [L58](lessons/L58-ipsec-site-to-site.md), L65 |
 | **DHCP** | Dynamic Host Configuration Protocol | แจก IP และค่าเครือข่ายให้เครื่องอัตโนมัติ | [L02](lessons/L02-osi-model.md), L03, L05, L07, L08, L11 …(+31) |
 | **DHCP relay** | — | การส่งต่อคำขอ DHCP ข้ามวงไปยัง server | [L15](lessons/L15-dhcp.md), L32, L99 |
@@ -115,16 +137,20 @@
 | **DHCPv6** | — | DHCP สำหรับ IPv6 | [L15](lessons/L15-dhcp.md), L18, L19, L63 |
 | **DIA** | Dedicated Internet Access | อินเทอร์เน็ตเฉพาะองค์กร มี SLA | [L57](lessons/L57-wan-technologies.md), L60, L92, L100 |
 | **Direct Connect** | — | วงจรส่วนตัวเชื่อมองค์กรกับ AWS | [L78](lessons/L78-cloud-aws-vpc.md), L79 |
-| **DLP** | Data Loss Prevention | ระบบป้องกันข้อมูลสำคัญรั่วไหล | [L59](lessons/L59-remote-access-vpn.md), L61, L62, L72 |
+| **Discretionary Access Control** | — | เจ้าของข้อมูลเป็นผู้กำหนดสิทธิ์ — DAC | [L61](lessons/L61-security-fundamentals.md) |
+| **DLP** | Data Loss Prevention | ระบบป้องกันข้อมูลสำคัญรั่วไหล | [L59](lessons/L59-remote-access-vpn.md), L61, L62, L65, L68, L72 |
 | **DMVPN** | Dynamic Multipoint VPN | VPN ที่สาขาสร้างอุโมงค์หากันได้เอง (Cisco) | [L57](lessons/L57-wan-technologies.md), L58 |
 | **DMZ** | Demilitarized Zone | โซนกลางสำหรับ server ที่เปิดให้ภายนอกเข้าถึง | [L05](lessons/L05-network-devices.md), L34, L38, L39, L62, L64 …(+5) |
 | **DNAT** | Destination NAT | แปลง IP ปลายทาง (เช่น เปิดบริการให้ภายนอก) | [L17](lessons/L17-nat-pat.md), L76, L77 |
 | **DNS** | Domain Name System | ระบบแปลงชื่อโดเมนเป็น IP | [L02](lessons/L02-osi-model.md), L03, L08, L11, L12, L14 …(+40) |
-| **DNSSEC** | — | การลงลายเซ็นข้อมูล DNS ป้องกันการปลอม | [L16](lessons/L16-dns.md) |
+| **DNSSEC** | — | การลงลายเซ็นข้อมูล DNS ป้องกันการปลอม | [L16](lessons/L16-dns.md), L64 |
 | **Docker** | — | แพลตฟอร์มสร้างและรัน container | [L75](lessons/L75-virtualization-networking.md), L76, L89 |
 | **DORA** | Discover-Offer-Request-Acknowledge | 4 ขั้นตอนการขอ IP จาก DHCP | [L15](lessons/L15-dhcp.md), L99 |
+| **DRP** | Disaster Recovery Plan | แผนกู้คืนระบบ IT หลังภัยพิบัติ | [L93](lessons/L93-ha-dr.md) |
 | **DSCP** | Differentiated Services Code Point | ค่าใน IP header บอกระดับความสำคัญของ traffic | [L54](lessons/L54-qos.md), L91, L92, L97, L98, L100 |
 | **DTP** | Dynamic Trunking Protocol | protocol ของ Cisco ตกลงเปิด trunk อัตโนมัติ (ควรปิด) | [L32](lessons/L32-vlan.md), L33, L63 |
+| **Due care** | — | ความระมัดระวังตามสมควร — ลงมือทำสิ่งที่ควรทำ | [L61](lessons/L61-security-fundamentals.md) |
+| **Due diligence** | — | การตรวจสอบศึกษาอย่างรอบคอบก่อนตัดสินใจ | [L61](lessons/L61-security-fundamentals.md) |
 
 ## E
 
@@ -141,10 +167,12 @@
 | **EIGRP** | Enhanced Interior Gateway Routing Protocol | routing protocol ของ Cisco | [L41](lessons/L41-routing-table-static.md), L43, L44, L46, L47, L49 …(+1) |
 | **Encapsulation** | — | การห่อข้อมูลด้วย header ของแต่ละ layer ก่อนส่ง | [L02](lessons/L02-osi-model.md), L34, L74, L88 |
 | **EoL** | End of Life | ผู้ผลิตหยุดสนับสนุนอุปกรณ์รุ่นนั้น | [L69](lessons/L69-pentest-authorized.md), L94 |
+| **Eradication** | — | การกำจัดต้นเหตุของเหตุการณ์ออกจากระบบ | [L70](lessons/L70-incident-response-ddos.md) |
 | **ESP** | Encapsulating Security Payload | ส่วนของ IPsec ที่เข้ารหัสข้อมูล | [L17](lessons/L17-nat-pat.md), L58, L59 |
 | **EtherChannel** | — | การรวมหลายลิงก์เป็นลิงก์เดียว | [L26](lessons/L26-linux-networking.md), L31, L36, L37, L40, L43 …(+3) |
 | **EUI-64** | — | วิธีสร้างส่วน host ของ IPv6 จาก MAC address | [L19](lessons/L19-ipv6-slaac-ndp.md) |
 | **EVE-NG** | — | แพลตฟอร์มจำลองเครือข่ายหลายยี่ห้อสำหรับฝึก | [L27](lessons/L27-windows-networking.md), L28 |
+| **Evil twin** | — | AP ปลอมที่ตั้งชื่อ SSID เหมือนของจริงเพื่อหลอกให้เชื่อมต่อ | [L66](lessons/L66-8021x-nac-zero-trust.md) |
 | **EVPN** | Ethernet VPN | ใช้ BGP แจ้งข้อมูล MAC/IP ให้ VXLAN | [L28](lessons/L28-network-labs.md), L48, L73, L74, L75, L94 …(+1) |
 | **ExpressRoute** | — | วงจรส่วนตัวเชื่อมองค์กรกับ Azure | [L48](lessons/L48-bgp-basics.md), L78, L79 |
 
@@ -153,16 +181,21 @@
 | คำ | ชื่อเต็ม | ความหมาย | พบในบท |
 |---|---|---|---|
 | **Failover** | — | การสลับไปใช้ตัวสำรองอัตโนมัติเมื่อตัวหลักเสีย | [L11](lessons/L11-arp.md), L15, L17, L27, L40, L42 …(+13) |
+| **False negative** | — | ภัยจริงแต่ระบบตรวจไม่พบ — อันตรายกว่า false positive | [L64](lessons/L64-ids-ips.md) |
+| **False positive** | — | แจ้งเตือนผิด ปกติดีแต่ระบบว่าเป็นภัย | [L64](lessons/L64-ids-ips.md), L68, L69, L72 |
+| **Fault tolerance** | — | ความสามารถทำงานต่อได้ทันทีแม้ชิ้นส่วนเสีย — downtime เป็นศูนย์ | [L75](lessons/L75-virtualization-networking.md), L93 |
 | **FCS** | Frame Check Sequence | ค่าท้าย frame สำหรับตรวจว่าข้อมูลเสียหายไหม | [L07](lessons/L07-mac-ethernet.md), L31 |
+| **FDE** | Full Disk Encryption | เข้ารหัสทั้งดิสก์ ป้องกันข้อมูลเมื่อเครื่องหาย | [L65](lessons/L65-crypto-pki.md) |
 | **FHRP** | First Hop Redundancy Protocol | กลุ่ม protocol ทำ gateway สำรอง | [L40](lessons/L40-campus-design.md), L50, L74 |
 | **FIB** | Forwarding Information Base | ตารางที่ใช้ส่ง packet จริงใน hardware | [L43](lessons/L43-dynamic-routing-concepts.md), L88 |
 | **Fiber** | — | สายใยแก้วนำแสง ส่งได้ไกลและเร็ว | [L01](lessons/L01-network-basics.md), L03, L04, L40, L43, L98 …(+1) |
 | **FIN** | — | แฟล็ก TCP ปิดการเชื่อมต่อแบบปกติ | [L13](lessons/L13-tcp.md), L23 |
 | **Firewall** | — | อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย | [L01](lessons/L01-network-basics.md), L02, L05, L11, L12, L13 …(+57) |
 | **Floating static** | — | static route สำรองที่ใช้เมื่อเส้นทางหลักหาย | [L41](lessons/L41-routing-table-static.md), L42 |
+| **FM-200** | — | ก๊าซดับเพลิงแบบ clean agent ไม่ทำให้อุปกรณ์เปียก | [L73](lessons/L73-dc-spine-leaf.md) |
 | **FQDN** | Fully Qualified Domain Name | ชื่อเต็มของเครื่อง เช่น www.example.com | [L16](lessons/L16-dns.md), L58, L77 |
 | **Frame** | — | หน่วยข้อมูลที่ Layer 2 (มี MAC address) | [L02](lessons/L02-osi-model.md), L03, L05, L06, L07, L11 …(+16) |
-| **FTP** | File Transfer Protocol | protocol โอนไฟล์ (ไม่เข้ารหัส) | [L03](lessons/L03-tcp-ip-model.md), L13, L14, L17 |
+| **FTP** | File Transfer Protocol | protocol โอนไฟล์ (ไม่เข้ารหัส) | [L03](lessons/L03-tcp-ip-model.md), L13, L14, L17, L68 |
 | **Full duplex** | — | ส่งและรับได้พร้อมกัน | [L05](lessons/L05-network-devices.md), L07, L13, L36, L51 |
 
 ## G
@@ -171,12 +204,14 @@
 |---|---|---|---|
 | **Gateway** | — | อุปกรณ์ที่เป็นทางออกไปยังเครือข่ายอื่น | [L02](lessons/L02-osi-model.md), L05, L06, L07, L08, L11 …(+44) |
 | **GCP** | Google Cloud Platform | ผู้ให้บริการ cloud ของ Google | [L71](lessons/L71-load-balancing.md), L78, L79 |
+| **GDPR** | General Data Protection Regulation | กฎหมายคุ้มครองข้อมูลส่วนบุคคลของสหภาพยุโรป | [L61](lessons/L61-security-fundamentals.md) |
 | **Git** | — | ระบบเก็บประวัติการแก้ไขไฟล์/โค้ด | [L28](lessons/L28-network-labs.md), L81, L82, L83, L84, L85 …(+5) |
 | **GLBP** | Gateway Load Balancing Protocol | gateway สำรองที่กระจายโหลดด้วย (Cisco) | [L49](lessons/L49-bgp-path-selection-policy.md), L50 |
 | **gNMI** | — | protocol จัดการและดึง telemetry ผ่าน gRPC | [L73](lessons/L73-dc-spine-leaf.md), L82, L83, L88, L90, L98 |
 | **GNS3** | — | โปรแกรมจำลองเครือข่ายสำหรับฝึก | [L27](lessons/L27-windows-networking.md), L28 |
 | **GPU** | Graphics Processing Unit | หน่วยประมวลผลกราฟิก ใช้เทรน AI | [L73](lessons/L73-dc-spine-leaf.md), L98 |
 | **Grafana** | — | เครื่องมือทำ dashboard กราฟ | [L55](lessons/L55-ntp-syslog-snmp.md), L80, L86, L100 |
+| **GRC** | Governance, Risk, Compliance | การบริหารธรรมาภิบาล ความเสี่ยง และการปฏิบัติตามข้อกำหนดร่วมกัน | [L61](lessons/L61-security-fundamentals.md) |
 | **GRE** | Generic Routing Encapsulation | อุโมงค์ห่อ packet แบบไม่เข้ารหัส | [L18](lessons/L18-ipv6-basics.md), L57, L58 |
 | **GSLB** | Global Server Load Balancing | กระจายผู้ใช้ไปหลาย data center ด้วย DNS | [L71](lessons/L71-load-balancing.md), L93 |
 | **GUI** | Graphical User Interface | หน้าจอแบบกราฟิกให้คลิกใช้งาน | [L21](lessons/L21-os-network-commands.md), L23, L24, L28, L29, L75 …(+2) |
@@ -187,15 +222,19 @@
 |---|---|---|---|
 | **HA** | High Availability | การออกแบบให้ระบบพร้อมใช้งานต่อเนื่องแม้บางส่วนเสีย | [L34](lessons/L34-inter-vlan-routing.md), L40, L52, L58, L62, L64 …(+10) |
 | **Half duplex** | — | ส่งหรือรับได้ทีละทาง | [L05](lessons/L05-network-devices.md), L07, L51 |
+| **Hardening** | — | การเสริมความปลอดภัยระบบ เช่น ปิด service ที่ไม่ใช้ เปลี่ยนค่าเริ่มต้น | [L14](lessons/L14-udp-ports.md), L29, L59, L61, L67, L68 …(+7) |
 | **Hash** | — | ค่าสรุปคงที่ที่คำนวณจากข้อมูล ใช้ตรวจความถูกต้องหรือเลือกลิงก์/เส้นทาง | [L14](lessons/L14-udp-ports.md), L29, L37, L43, L61, L64 …(+13) |
-| **Header** | — | ส่วนหัวของข้อมูลที่บอกที่อยู่และวิธีจัดการ | [L01](lessons/L01-network-basics.md), L02, L03, L12, L13, L14 …(+19) |
+| **Header** | — | ส่วนหัวของข้อมูลที่บอกที่อยู่และวิธีจัดการ | [L01](lessons/L01-network-basics.md), L02, L03, L12, L13, L14 …(+20) |
 | **Health check** | — | การตรวจเป็นระยะว่า server ยังพร้อมให้บริการ | [L21](lessons/L21-os-network-commands.md), L71, L78 |
+| **HIPAA** | Health Insurance Portability and Accountability Act | กฎหมายสหรัฐฯ คุ้มครองข้อมูลสุขภาพ | [L61](lessons/L61-security-fundamentals.md) |
 | **HLD** | High-Level Design | เอกสารออกแบบภาพรวม (ทำอะไร/ทำไม) | [L92](lessons/L92-network-design-methodology.md), L100 |
 | **Hop** | — | การผ่านอุปกรณ์ L3 (router) หนึ่งครั้งระหว่างทาง | [L01](lessons/L01-network-basics.md), L02, L07, L12, L18, L28 …(+19) |
+| **Hot site** | — | ศูนย์สำรองที่พร้อมเกือบทั้งหมด กู้ได้เร็ว ราคาแพง | [L93](lessons/L93-ha-dr.md) |
 | **HSRP** | Hot Standby Router Protocol | gateway สำรองแบบ active/standby ของ Cisco | [L36](lessons/L36-rstp-mst-stp-toolkit.md), L49, L50, L74, L91, L93 |
 | **HTTP** | HyperText Transfer Protocol | protocol ของเว็บ | [L01](lessons/L01-network-basics.md), L02, L03, L14, L19, L20 …(+14) |
-| **HTTPS** | — | HTTP ที่เข้ารหัสด้วย TLS | [L11](lessons/L11-arp.md), L14, L16, L19, L20, L22 …(+8) |
+| **HTTPS** | — | HTTP ที่เข้ารหัสด้วย TLS | [L11](lessons/L11-arp.md), L14, L16, L19, L20, L22 …(+9) |
 | **Hub** | — | อุปกรณ์รุ่นเก่าที่กระจายสัญญาณไปทุกพอร์ต | [L01](lessons/L01-network-basics.md), L02, L05, L07, L31, L36 …(+8) |
+| **HVAC** | Heating, Ventilation, and Air Conditioning | ระบบปรับอากาศ ควบคุมอุณหภูมิและความชื้นในห้อง server | [L73](lessons/L73-dc-spine-leaf.md) |
 | **Hybrid cloud** | — | การใช้ on-premises ร่วมกับ cloud | [L48](lessons/L48-bgp-basics.md), L79 |
 | **Hypervisor** | — | ซอฟต์แวร์ที่รันเครื่องเสมือนหลายเครื่องบนเครื่องจริง | [L28](lessons/L28-network-labs.md), L33, L67, L73, L74, L75 …(+2) |
 
@@ -203,13 +242,14 @@
 
 | คำ | ชื่อเต็ม | ความหมาย | พบในบท |
 |---|---|---|---|
+| **IaaS** | Infrastructure as a Service | เช่าโครงสร้างพื้นฐาน ลูกค้าดูแลตั้งแต่ OS ขึ้นไป | [L60](lessons/L60-sdwan-sase.md), L78 |
 | **IaC** | Infrastructure as Code | การกำหนดโครงสร้างระบบด้วยโค้ด | [L79](lessons/L79-hybrid-multicloud.md), L85 |
 | **iBGP** | — | BGP ภายใน AS เดียวกัน | [L41](lessons/L41-routing-table-static.md), L48, L49, L73, L97, L99 |
 | **ICMP** | Internet Control Message Protocol | protocol แจ้งสถานะ/ข้อผิดพลาด ใช้กับ ping | [L02](lessons/L02-osi-model.md), L03, L11, L12, L14, L18 …(+8) |
 | **ICMPv6** | — | ICMP ของ IPv6 (รวม NDP ด้วย ห้ามบล็อกทั้งหมด) | [L11](lessons/L11-arp.md), L12, L18, L19, L53, L91 |
 | **ICS** | Industrial Control System | ระบบควบคุมอุตสาหกรรม | [L19](lessons/L19-ipv6-slaac-ndp.md) |
 | **Idempotent** | — | รันซ้ำกี่ครั้งก็ได้ผลเหมือนเดิม | [L81](lessons/L81-python-for-network.md), L82 |
-| **IDS** | Intrusion Detection System | ระบบตรวจจับการบุกรุก (แจ้งเตือน) | [L64](lessons/L64-ids-ips.md), L73, L78, L100 |
+| **IDS** | Intrusion Detection System | ระบบตรวจจับการบุกรุก (แจ้งเตือน) | [L61](lessons/L61-security-fundamentals.md), L64, L73, L78, L100 |
 | **IEEE** | — | องค์กรกำหนดมาตรฐาน เช่น Ethernet และ Wi-Fi | [L01](lessons/L01-network-basics.md), L03, L33, L35, L36, L37 …(+2) |
 | **IETF** | — | องค์กรกำหนดมาตรฐาน protocol อินเทอร์เน็ต | [L03](lessons/L03-tcp-ip-model.md), L83, L87 |
 | **IGMP** | Internet Group Management Protocol | protocol ที่เครื่องใช้สมัครรับ multicast | [L31](lessons/L31-switch-mac-table.md), L96 |
@@ -217,7 +257,7 @@
 | **IKE** | Internet Key Exchange | ขั้นตอนเจรจาและแลกกุญแจของ IPsec | [L14](lessons/L14-udp-ports.md), L58, L79 |
 | **Inter-VLAN routing** | — | การ route ข้าม VLAN | [L33](lessons/L33-trunk-8021q.md), L34 |
 | **IOS** | Cisco Internetwork Operating System | ระบบปฏิบัติการของอุปกรณ์ Cisco | [L15](lessons/L15-dhcp.md), L17, L28, L29, L44, L79 …(+3) |
-| **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย | [L01](lessons/L01-network-basics.md), L02, L03, L04, L05, L06 …(+77) |
+| **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย | [L01](lessons/L01-network-basics.md), L02, L03, L04, L05, L06 …(+79) |
 | **IP SLA** | — | การ probe ตรวจคุณภาพเส้นทางบน router | [L41](lessons/L41-routing-table-static.md), L42, L58, L100 |
 | **IPAM** | IP Address Management | ระบบจัดการและจองการใช้ IP | [L08](lessons/L08-ipv4-addressing.md), L10, L39, L77, L78, L79 …(+4) |
 | **iperf3** | — | เครื่องมือวัดความเร็วระหว่างสองเครื่อง | [L01](lessons/L01-network-basics.md), L25, L90 |
@@ -226,10 +266,12 @@
 | **IPsec** | — | ชุด protocol เข้ารหัสระดับ IP ใช้ทำ VPN | [L03](lessons/L03-tcp-ip-model.md), L14, L17, L18, L57, L58 …(+6) |
 | **IPv4** | — | IP แบบ 32 บิต เช่น 192.168.1.10 | [L02](lessons/L02-osi-model.md), L03, L06, L07, L08, L16 …(+14) |
 | **IPv6** | — | IP แบบ 128 บิต เช่น 2001:db8::1 | [L02](lessons/L02-osi-model.md), L03, L06, L07, L11, L12 …(+20) |
-| **IR** | Incident Response | กระบวนการรับมือเหตุการณ์ด้านความปลอดภัย | [L70](lessons/L70-incident-response-ddos.md), L100 |
+| **IR** | Incident Response | กระบวนการรับมือเหตุการณ์ด้านความปลอดภัย | [L61](lessons/L61-security-fundamentals.md), L70, L100 |
 | **IS-IS** | — | routing protocol แบบ link-state นิยมในผู้ให้บริการ | [L28](lessons/L28-network-labs.md), L41, L43, L73, L97 |
+| **ISC2** | — | องค์กรออกใบรับรองด้านความมั่นคงปลอดภัยไซเบอร์ — CC, SSCP, CISSP | [L14](lessons/L14-udp-ports.md), L56, L61, L64, L65, L68 …(+7) |
+| **ISO/IEC 27001** | — | มาตรฐานสากลระบบบริหารความมั่นคงปลอดภัยสารสนเทศ — ISMS | [L03](lessons/L03-tcp-ip-model.md), L56, L61, L68, L92, L99 |
 | **ISP** | Internet Service Provider | ผู้ให้บริการอินเทอร์เน็ต | [L01](lessons/L01-network-basics.md), L03, L04, L08, L10, L16 …(+29) |
-| **ITIL** | — | กรอบแนวปฏิบัติการบริหารบริการ IT | [L94](lessons/L94-capacity-cost-vendor.md), L95 |
+| **ITIL** | — | กรอบแนวปฏิบัติการบริหารบริการ IT | [L70](lessons/L70-incident-response-ddos.md), L94, L95 |
 
 ## J
 
@@ -262,11 +304,11 @@
 | **LDAP** | Lightweight Directory Access Protocol | protocol อ่านข้อมูลผู้ใช้จาก directory | [L14](lessons/L14-udp-ports.md), L27 |
 | **LDP** | Label Distribution Protocol | protocol แจก label ใน MPLS | [L97](lessons/L97-mpls-segment-routing.md) |
 | **Leased line** | — | วงจรเช่าส่วนตัวระหว่างสองจุด | [L01](lessons/L01-network-basics.md), L57 |
-| **Least privilege** | — | ให้สิทธิ์เท่าที่จำเป็นเท่านั้น | [L14](lessons/L14-udp-ports.md), L59, L61, L66, L69, L92 |
+| **Least privilege** | — | ให้สิทธิ์เท่าที่จำเป็นเท่านั้น | [L14](lessons/L14-udp-ports.md), L56, L59, L61, L66, L69 …(+1) |
 | **Link-local** | — | address ที่ใช้ได้เฉพาะในลิงก์เดียวกัน (IPv6 fe80::) | [L08](lessons/L08-ipv4-addressing.md), L18, L19, L73, L96 |
 | **LLD** | Low-Level Design | เอกสารออกแบบรายละเอียด (IP, พอร์ต, config) | [L92](lessons/L92-network-design-methodology.md), L100 |
 | **LLDP** | Link Layer Discovery Protocol | protocol มาตรฐานบอกข้อมูลอุปกรณ์ข้างเคียง | [L07](lessons/L07-mac-ethernet.md), L38, L39, L89 |
-| **Load Balancer** | — | อุปกรณ์กระจายผู้ใช้ไปยัง server หลายตัว | [L02](lessons/L02-osi-model.md), L05, L71, L72, L73, L75 …(+5) |
+| **Load Balancer** | — | อุปกรณ์กระจายผู้ใช้ไปยัง server หลายตัว | [L02](lessons/L02-osi-model.md), L05, L71, L72, L73, L75 …(+6) |
 | **Local Preference** | — | ค่าใน BGP เลือกทางออกภายใน AS (สูงดีกว่า) | [L49](lessons/L49-bgp-path-selection-policy.md), L79 |
 | **Longest prefix match** | — | กฎเลือกเส้นทางที่เจาะจงที่สุด | [L41](lessons/L41-routing-table-static.md), L78 |
 | **Loopback** | — | interface เสมือนที่ไม่มีวันล่ม ใช้อ้างอิงอุปกรณ์ | [L08](lessons/L08-ipv4-addressing.md), L17, L18, L19, L43, L45 …(+6) |
@@ -278,43 +320,54 @@
 | คำ | ชื่อเต็ม | ความหมาย | พบในบท |
 |---|---|---|---|
 | **MAB** | MAC Authentication Bypass | ยืนยันอุปกรณ์ด้วย MAC เมื่อทำ 802.1X ไม่ได้ | [L66](lessons/L66-8021x-nac-zero-trust.md), L100 |
-| **MAC** | Media Access Control address | หมายเลขประจำการ์ดเครือข่าย 48 บิต | [L02](lessons/L02-osi-model.md), L03, L05, L06, L07, L08 …(+30) |
+| **MAC** | Media Access Control address | หมายเลขประจำการ์ดเครือข่าย 48 บิต | [L02](lessons/L02-osi-model.md), L03, L05, L06, L07, L08 …(+32) |
 | **MAC address table** | — | ตารางใน switch จับคู่ MAC กับพอร์ต | [L30](lessons/L30-troubleshooting-methodology.md), L31 |
 | **MAN** | Metropolitan Area Network | เครือข่ายระดับเมือง | [L01](lessons/L01-network-basics.md) |
 | **Management plane** | — | ส่วนที่ใช้จัดการอุปกรณ์ (SSH, SNMP) | [L43](lessons/L43-dynamic-routing-concepts.md), L55, L60, L67, L70, L75 …(+3) |
+| **Mandatory Access Control** | — | ระบบกำหนดสิทธิ์โดยเทียบ label ของข้อมูลกับ clearance ของบุคคล | [L61](lessons/L61-security-fundamentals.md) |
+| **Mandatory vacation** | — | บังคับลาพักร้อนให้คนอื่นทำงานแทน เพื่อจับการทุจริต | [L61](lessons/L61-security-fundamentals.md) |
+| **Mantrap** | — | ห้องสองประตูที่เปิดได้ทีละบาน กันการเดินตามเข้าไป | [L61](lessons/L61-security-fundamentals.md) |
+| **MBCO** | Minimum Business Continuity Objective | ระดับบริการขั้นต่ำที่ต้องรักษาไว้ระหว่างวิกฤต | [L93](lessons/L93-ha-dr.md) |
+| **MDM** | Mobile Device Management | ระบบจัดการและบังคับนโยบายอุปกรณ์มือถือ | [L66](lessons/L66-8021x-nac-zero-trust.md), L95 |
 | **mDNS** | Multicast DNS | การค้นหาอุปกรณ์ในวงเดียวกันโดยไม่ต้องมี DNS server | [L96](lessons/L96-multicast.md) |
 | **MED** | Multi-Exit Discriminator | ค่าใน BGP บอกเพื่อนบ้านว่าควรเข้าทางไหน | [L49](lessons/L49-bgp-path-selection-policy.md), L79, L99 |
 | **Metric** | — | ค่าต้นทุนของเส้นทาง ยิ่งน้อยยิ่งดี | [L41](lessons/L41-routing-table-static.md), L42, L43, L44, L45, L46 …(+5) |
 | **Metro Ethernet** | — | วงจร Ethernet ระดับเมืองจากผู้ให้บริการ | [L01](lessons/L01-network-basics.md), L33, L57 |
-| **MFA** | Multi-Factor Authentication | การยืนยันตัวตนหลายปัจจัย เช่น รหัส + มือถือ | [L14](lessons/L14-udp-ports.md), L55, L56, L59, L61, L66 …(+2) |
+| **MFA** | Multi-Factor Authentication | การยืนยันตัวตนหลายปัจจัย เช่น รหัส + มือถือ | [L14](lessons/L14-udp-ports.md), L55, L56, L59, L61, L64 …(+4) |
 | **MIB** | Management Information Base | โครงสร้างข้อมูลที่อ่านได้ผ่าน SNMP | [L55](lessons/L55-ntp-syslog-snmp.md) |
 | **Micro-segmentation** | — | การแบ่งโซนละเอียดถึงระดับแต่ละเครื่อง/แอป | [L66](lessons/L66-8021x-nac-zero-trust.md), L67, L75 |
 | **Microburst** | — | traffic พุ่งสั้น ๆ ระดับมิลลิวินาทีจน buffer ล้น | [L31](lessons/L31-switch-mac-table.md), L55, L83, L86, L90, L98 |
 | **MIMO** | Multiple-Input Multiple-Output | การใช้หลายเสาอากาศส่ง/รับพร้อมกัน | [L51](lessons/L51-wireless-basics.md) |
-| **MITM** | Man-in-the-Middle | การโจมตีโดยแทรกตัวกลางดักข้อมูล | [L11](lessons/L11-arp.md), L19, L61, L63, L69, L83 |
+| **MITM** | Man-in-the-Middle | การโจมตีโดยแทรกตัวกลางดักข้อมูล | [L11](lessons/L11-arp.md), L19, L61, L63, L64, L69 …(+1) |
 | **MLAG** | Multi-chassis Link Aggregation | รวมลิงก์จากสอง switch ให้เครื่องเห็นเป็นลิงก์เดียว | [L37](lessons/L37-etherchannel-lacp.md), L40, L73, L74 |
+| **MOA** | Memorandum of Agreement | บันทึกข้อตกลงที่ระบุหน้าที่และเงื่อนไขละเอียดกว่า MOU | [L94](lessons/L94-capacity-cost-vendor.md) |
 | **Modem** | — | อุปกรณ์แปลงสัญญาณระหว่างสายผู้ให้บริการกับเครือข่ายภายใน | [L05](lessons/L05-network-devices.md), L90 |
+| **MOU** | Memorandum of Understanding | บันทึกความเข้าใจ แสดงเจตนาร่วมมือ โดยทั่วไปไม่ผูกพันทางกฎหมาย | [L94](lessons/L94-capacity-cost-vendor.md) |
 | **MPLS** | Multiprotocol Label Switching | เทคโนโลยีส่งข้อมูลด้วย label ของผู้ให้บริการ | [L01](lessons/L01-network-basics.md), L02, L07, L42, L48, L54 …(+9) |
+| **MSP** | Managed Service Provider | บริษัทภายนอกที่ดูแลระบบ IT แทนลูกค้า | [L78](lessons/L78-cloud-aws-vpc.md), L99 |
 | **MSS** | Maximum Segment Size | ขนาดข้อมูลสูงสุดใน TCP segment หนึ่ง | [L13](lessons/L13-tcp.md), L57, L79, L91 |
 | **MST** | Multiple Spanning Tree | STP ที่จัดกลุ่ม VLAN เป็น instance | [L35](lessons/L35-stp.md), L36 |
 | **MTBF** | Mean Time Between Failures | เวลาเฉลี่ยระหว่างการเสียแต่ละครั้ง | [L86](lessons/L86-monitoring-observability.md), L93 |
+| **MTD** | Maximum Tolerable Downtime | เวลาหยุดชะงักนานที่สุดที่ธุรกิจยอมได้ | [L93](lessons/L93-ha-dr.md) |
 | **MTTD** | Mean Time To Detect | เวลาเฉลี่ยกว่าจะตรวจพบปัญหา | [L70](lessons/L70-incident-response-ddos.md), L86 |
 | **MTTR** | Mean Time To Repair/Recover | เวลาเฉลี่ยในการกู้ระบบ | [L57](lessons/L57-wan-technologies.md), L70, L86, L93, L94 |
 | **MTU** | Maximum Transmission Unit | ขนาด packet ใหญ่สุดที่ส่งได้บนลิงก์ | [L07](lessons/L07-mac-ethernet.md), L12, L13, L18, L22, L31 …(+15) |
 | **Multi-mode** | — | ไฟเบอร์แกนใหญ่ ใช้ระยะสั้นในอาคาร | [L04](lessons/L04-cabling-physical.md) |
+| **Multi-tenant** | — | ลูกค้าหลายรายใช้ทรัพยากรชุดเดียวกัน | [L67](lessons/L67-segmentation-dmz.md), L74, L78 |
 | **Multicast** | — | การส่งถึงกลุ่มเครื่องที่สมัครรับเท่านั้น | [L07](lessons/L07-mac-ethernet.md), L08, L11, L14, L18, L19 …(+11) |
 
 ## N
 
 | คำ | ชื่อเต็ม | ความหมาย | พบในบท |
 |---|---|---|---|
-| **NAC** | Network Access Control | ระบบควบคุมว่าใคร/อุปกรณ์อะไรเข้าเครือข่ายได้ | [L38](lessons/L38-port-security.md), L56, L63, L65, L66, L70 …(+3) |
+| **NAC** | Network Access Control | ระบบควบคุมว่าใคร/อุปกรณ์อะไรเข้าเครือข่ายได้ | [L38](lessons/L38-port-security.md), L56, L63, L64, L65, L66 …(+4) |
 | **NACL** | Network ACL | firewall ระดับ subnet บน AWS | [L78](lessons/L78-cloud-aws-vpc.md) |
 | **NAPALM** | — | ไลบรารี Python จัดการอุปกรณ์หลายยี่ห้อด้วยคำสั่งเดียวกัน | [L81](lessons/L81-python-for-network.md), L84, L89 |
 | **NAT** | Network Address Translation | แปลง IP ภายในเป็น IP สาธารณะ (หรือกลับกัน) | [L02](lessons/L02-osi-model.md), L03, L05, L08, L16, L17 …(+18) |
 | **Native VLAN** | — | VLAN ที่วิ่งบน trunk แบบไม่มี tag | [L32](lessons/L32-vlan.md), L33, L37, L39, L63, L99 |
 | **NDP** | Neighbor Discovery Protocol | ทำหน้าที่แทน ARP และหา router ใน IPv6 | [L11](lessons/L11-arp.md), L12, L18, L19, L53, L63 …(+1) |
 | **NDR** | Network Detection and Response | ระบบตรวจจับภัยจาก traffic เครือข่าย | [L64](lessons/L64-ids-ips.md), L66, L68, L87 |
+| **Need to know** | — | หลักให้เข้าถึงเฉพาะข้อมูลที่งานต้องใช้จริง | [L56](lessons/L56-aaa-radius-tacacs.md), L61 |
 | **NetBox** | — | ระบบเก็บข้อมูลอุปกรณ์และ IP เป็นแหล่งข้อมูลจริง | [L10](lessons/L10-vlsm-cidr-summarization.md), L39, L73, L79, L82, L83 …(+7) |
 | **NETCONF** | — | protocol จัดการ config อุปกรณ์ผ่าน XML/SSH | [L14](lessons/L14-udp-ports.md), L43, L55, L81, L82, L83 …(+2) |
 | **NetFlow** | — | ข้อมูลสรุปการไหลของ traffic (ใครคุยกับใคร เท่าไร) | [L14](lessons/L14-udp-ports.md), L70, L75, L86, L87, L92 |
@@ -324,9 +377,11 @@
 | **NFV** | Network Functions Virtualization | การรันอุปกรณ์เครือข่ายเป็นซอฟต์แวร์บน VM | [L75](lessons/L75-virtualization-networking.md) |
 | **NGFW** | Next-Generation Firewall | firewall ที่ตรวจถึงระดับแอป มี IPS/URL filter | [L05](lessons/L05-network-devices.md), L14, L16, L53, L57, L60 …(+10) |
 | **NIC** | Network Interface Card | การ์ดเครือข่ายของเครื่อง | [L07](lessons/L07-mac-ethernet.md), L21, L26, L27, L31, L37 …(+5) |
+| **NIST** | National Institute of Standards and Technology | สถาบันมาตรฐานสหรัฐฯ ผู้ออกเอกสาร SP 800 ด้าน security | [L61](lessons/L61-security-fundamentals.md), L65, L66, L69, L70 |
 | **Nmap** | — | โปรแกรมสแกนหาเครื่องและ port ที่เปิด | [L23](lessons/L23-tcpdump.md), L24, L66, L69, L100 |
 | **NMS** | Network Management System | ระบบ monitor และจัดการเครือข่าย | [L39](lessons/L39-cdp-lldp-documentation.md), L55, L83, L86 |
 | **NOC** | Network Operations Center | ศูนย์เฝ้าระวังและดูแลเครือข่าย | [L56](lessons/L56-aaa-radius-tacacs.md), L95 |
+| **Non-repudiation** | — | การป้องกันไม่ให้ปฏิเสธภายหลังว่าไม่ได้ทำ เช่น ด้วย digital signature | [L56](lessons/L56-aaa-radius-tacacs.md), L61, L65 |
 | **Nornir** | — | framework Python รัน automation กับอุปกรณ์จำนวนมาก | [L81](lessons/L81-python-for-network.md), L82, L84, L89 |
 | **NSSA** | Not-So-Stubby Area | area พิเศษของ OSPF ที่รับ route ภายนอกได้บางแบบ | [L46](lessons/L46-ospf-multi-area.md) |
 | **NTP** | Network Time Protocol | ตั้งเวลาอุปกรณ์ให้ตรงกัน | [L03](lessons/L03-tcp-ip-model.md), L14, L15, L22, L27, L40 …(+12) |
@@ -341,7 +396,7 @@
 | **ONT** | Optical Network Terminal | อุปกรณ์ปลายทางไฟเบอร์ของผู้ให้บริการ | [L05](lessons/L05-network-devices.md) |
 | **OOB** | Out-of-Band | เครือข่ายจัดการแยกต่างหาก ใช้ได้แม้เครือข่ายหลักล่ม | [L67](lessons/L67-segmentation-dmz.md), L73, L75, L86, L93 |
 | **OPEX** | Operating Expenditure | ค่าใช้จ่ายดำเนินงานต่อเนื่อง | [L92](lessons/L92-network-design-methodology.md), L94, L100 |
-| **OS** | Operating System | ระบบปฏิบัติการ | [L12](lessons/L12-icmp-ping-traceroute.md), L14, L20, L21, L24, L28 …(+9) |
+| **OS** | Operating System | ระบบปฏิบัติการ | [L12](lessons/L12-icmp-ping-traceroute.md), L14, L20, L21, L24, L28 …(+10) |
 | **OSI** | Open Systems Interconnection model | แบบจำลอง 7 ชั้นสำหรับอธิบายการสื่อสารในเครือข่าย | [L01](lessons/L01-network-basics.md), L02, L03, L30, L99 |
 | **OSPF** | Open Shortest Path First | routing protocol แบบ link-state ใช้ในองค์กร | [L02](lessons/L02-osi-model.md), L03, L08, L28, L41, L42 …(+16) |
 | **OSPFv3** | — | OSPF สำหรับ IPv6 | [L18](lessons/L18-ipv6-basics.md), L45, L96 |
@@ -354,21 +409,27 @@
 
 | คำ | ชื่อเต็ม | ความหมาย | พบในบท |
 |---|---|---|---|
+| **PaaS** | Platform as a Service | เช่าแพลตฟอร์มพร้อม OS/runtime ลูกค้าดูแลแอปและข้อมูล | [L78](lessons/L78-cloud-aws-vpc.md) |
 | **Packet** | — | หน่วยข้อมูลที่ Layer 3 (มี IP address) | [L01](lessons/L01-network-basics.md), L02, L05, L07, L12, L13 …(+38) |
 | **Packet loss** | — | การที่ข้อมูลบางส่วนสูญหายระหว่างทาง | [L01](lessons/L01-network-basics.md), L12, L13, L22, L25, L57 …(+4) |
 | **Packet Tracer** | — | โปรแกรมจำลองเครือข่ายของ Cisco สำหรับเรียน | [L27](lessons/L27-windows-networking.md), L28 |
+| **PAM** | Privileged Access Management | ระบบจัดการและบันทึกการใช้บัญชีสิทธิ์สูง | [L56](lessons/L56-aaa-radius-tacacs.md), L67 |
 | **PAN** | Personal Area Network | เครือข่ายส่วนตัวระยะใกล้มาก เช่น Bluetooth | [L01](lessons/L01-network-basics.md) |
 | **PAT** | Port Address Translation | NAT แบบหลายเครื่องใช้ IP สาธารณะเดียวโดยแยกด้วย port | [L16](lessons/L16-dns.md), L17, L58 |
+| **Patch management** | — | กระบวนการติดตาม ทดสอบ และติดตั้งแพตช์ปิดช่องโหว่ | [L95](lessons/L95-change-itil-documentation.md) |
 | **Payload** | — | ตัวข้อมูลจริงที่ถูกขนส่ง (ไม่รวม header) | [L07](lessons/L07-mac-ethernet.md), L17, L23, L56, L64, L68 …(+2) |
 | **PBR** | Policy-Based Routing | การเลือกเส้นทางตามนโยบาย ไม่ใช่ตามปลายทางอย่างเดียว | [L26](lessons/L26-linux-networking.md), L42, L53 |
-| **PDPA** | — | พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคลของไทย | [L22](lessons/L22-wireshark.md), L61, L68, L69, L70, L87 …(+3) |
-| **PDU** | Protocol Data Unit | หน่วยข้อมูลของแต่ละ layer เช่น frame, packet, segment | [L02](lessons/L02-osi-model.md), L93, L100 |
+| **PCI DSS** | Payment Card Industry Data Security Standard | มาตรฐานความปลอดภัยข้อมูลบัตรชำระเงิน | [L56](lessons/L56-aaa-radius-tacacs.md), L61, L67, L68, L92 |
+| **PDPA** | — | พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคลของไทย | [L22](lessons/L22-wireshark.md), L61, L68, L69, L70, L87 …(+4) |
+| **PDU** | Protocol Data Unit | หน่วยข้อมูลของแต่ละ layer เช่น frame, packet, segment | [L02](lessons/L02-osi-model.md), L73, L93, L100 |
 | **PE** | Provider Edge | router ขอบของผู้ให้บริการที่ต่อกับลูกค้า | [L57](lessons/L57-wan-technologies.md), L97 |
 | **PEAP** | — | EAP ที่ใช้ username/password ในอุโมงค์ TLS | [L66](lessons/L66-8021x-nac-zero-trust.md), L100 |
 | **Peer-to-Peer** | — | รูปแบบที่ทุกเครื่องเป็นทั้งผู้ให้และผู้ใช้บริการ | [L01](lessons/L01-network-basics.md), L17, L34, L36, L45, L92 |
 | **Pentest** | — | การทดสอบเจาะระบบที่ได้รับอนุญาต | [L69](lessons/L69-pentest-authorized.md) |
 | **PFC** | Priority Flow Control | การสั่งหยุดส่งชั่วคราวตามคลาส ทำ Ethernet ไม่ทิ้ง packet | [L98](lessons/L98-ai-hpc-networking.md) |
-| **Phishing** | — | การหลอกให้กรอกข้อมูล/คลิกลิงก์อันตราย | [L20](lessons/L20-http-https-tls.md), L59, L61, L62, L68, L69 …(+1) |
+| **Phishing** | — | การหลอกให้กรอกข้อมูล/คลิกลิงก์อันตราย | [L20](lessons/L20-http-https-tls.md), L59, L61, L62, L64, L68 …(+3) |
+| **PIA** | Privacy Impact Assessment | การประเมินผลกระทบด้านความเป็นส่วนตัว | [L61](lessons/L61-security-fundamentals.md) |
+| **PII** | Personally Identifiable Information | ข้อมูลที่ระบุตัวบุคคลได้ เช่น ชื่อ เลขบัตรประชาชน | [L61](lessons/L61-security-fundamentals.md) |
 | **PIM** | Protocol Independent Multicast | routing protocol สำหรับ multicast | [L96](lessons/L96-multicast.md) |
 | **PKI** | Public Key Infrastructure | ระบบออกและจัดการใบรับรองดิจิทัล | [L59](lessons/L59-remote-access-vpn.md), L64, L65, L66, L67, L100 |
 | **Playbook** | — | ไฟล์ขั้นตอนการทำงานของ Ansible | [L68](lessons/L68-siem-logging.md), L70, L82, L100 |
@@ -383,6 +444,8 @@
 | **Post-mortem** | — | การทบทวนเหตุการณ์หลังแก้ไขเพื่อป้องกันเกิดซ้ำ | [L91](lessons/L91-advanced-troubleshooting.md), L95, L99 |
 | **PowerShell** | — | shell/ภาษา script ของ Windows | [L14](lessons/L14-udp-ports.md), L16, L21, L26, L27 |
 | **Prefix-list** | — | รายการกรองช่วง IP สำหรับ routing | [L43](lessons/L43-dynamic-routing-concepts.md), L48, L49, L79, L100 |
+| **Privacy by Design** | — | ฝังการปกป้องข้อมูลส่วนบุคคลไว้ตั้งแต่ขั้นออกแบบระบบ | [L61](lessons/L61-security-fundamentals.md) |
+| **Privilege creep** | — | สิทธิ์สะสมเกินจำเป็นเมื่อย้ายตำแหน่งแล้วไม่ถอนสิทธิ์เดิม | [L56](lessons/L56-aaa-radius-tacacs.md) |
 | **Prometheus** | — | ระบบเก็บและแจ้งเตือนจากข้อมูล metric | [L86](lessons/L86-monitoring-observability.md), L100 |
 | **Protocol** | — | ข้อตกลง/กติกาที่อุปกรณ์ใช้สื่อสารกัน | [L01](lessons/L01-network-basics.md), L02, L03, L08, L11, L12 …(+43) |
 | **Proxy** | — | ตัวกลางที่รับ-ส่ง request แทนอีกฝ่าย | [L05](lessons/L05-network-devices.md), L11, L14, L20, L41, L58 …(+8) |
@@ -404,12 +467,13 @@
 | คำ | ชื่อเต็ม | ความหมาย | พบในบท |
 |---|---|---|---|
 | **RADIUS** | — | protocol ยืนยันตัวตนผู้ใช้จาก server กลาง (นิยมกับ Wi-Fi/VPN) | [L14](lessons/L14-udp-ports.md), L27, L52, L55, L56, L65 …(+4) |
-| **Ransomware** | — | มัลแวร์เข้ารหัสไฟล์แล้วเรียกค่าไถ่ | [L14](lessons/L14-udp-ports.md), L59, L61, L67, L70, L100 |
-| **RBAC** | Role-Based Access Control | กำหนดสิทธิ์ตามบทบาท | [L80](lessons/L80-service-mesh-ebpf.md), L82, L83, L89 |
+| **Ransomware** | — | มัลแวร์เข้ารหัสไฟล์แล้วเรียกค่าไถ่ | [L14](lessons/L14-udp-ports.md), L59, L61, L64, L67, L70 …(+1) |
+| **RBAC** | Role-Based Access Control | กำหนดสิทธิ์ตามบทบาท | [L61](lessons/L61-security-fundamentals.md), L80, L82, L83, L89 |
 | **RDMA** | Remote Direct Memory Access | ส่งข้อมูลระหว่างหน่วยความจำของเครื่องโดยตรง ไม่ผ่าน CPU | [L75](lessons/L75-virtualization-networking.md), L98 |
 | **RDP** | Remote Desktop Protocol | การควบคุมหน้าจอ Windows ระยะไกล | [L02](lessons/L02-osi-model.md), L03, L13, L14, L61, L67 …(+2) |
 | **Redundancy** | — | การมีอุปกรณ์/เส้นทางสำรองเผื่อตัวหลักเสีย | [L01](lessons/L01-network-basics.md), L16, L26, L35, L40, L49 …(+10) |
-| **Resolver** | — | DNS server ที่ไล่ถามแทนเครื่องผู้ใช้ | [L16](lessons/L16-dns.md), L25, L26, L27, L71, L78 …(+2) |
+| **Residual risk** | — | ความเสี่ยงที่เหลืออยู่หลังใส่มาตรการควบคุมแล้ว | [L61](lessons/L61-security-fundamentals.md) |
+| **Resolver** | — | DNS server ที่ไล่ถามแทนเครื่องผู้ใช้ | [L16](lessons/L16-dns.md), L25, L26, L27, L64, L71 …(+3) |
 | **REST** | — | รูปแบบ API ผ่าน HTTP ที่นิยมที่สุด | [L82](lessons/L82-ansible-network.md), L83, L88, L89 |
 | **RESTCONF** | — | protocol จัดการ config อุปกรณ์แบบ REST | [L82](lessons/L82-ansible-network.md), L83 |
 | **Reverse proxy** | — | ตัวกลางหน้า server รับ request จากภายนอกแทน server | [L67](lessons/L67-segmentation-dmz.md), L70, L71, L72, L76 |
@@ -418,9 +482,13 @@
 | **RFP** | Request for Proposal | เอกสารขอข้อเสนอจากผู้ขาย | [L94](lessons/L94-capacity-cost-vendor.md) |
 | **RIB** | Routing Information Base | ตาราง route ที่ control plane คำนวณ | [L43](lessons/L43-dynamic-routing-concepts.md), L79 |
 | **RIP** | Routing Information Protocol | routing protocol รุ่นเก่า นับจำนวน hop | [L41](lessons/L41-routing-table-static.md), L43, L44, L97 |
+| **Risk appetite** | — | ระดับความเสี่ยงที่องค์กรยินดีรับเพื่อบรรลุเป้าหมาย | [L61](lessons/L61-security-fundamentals.md) |
+| **Risk capacity** | — | ความเสี่ยงสูงสุดที่องค์กรรับไหวก่อนเสียหายร้ายแรง | [L61](lessons/L61-security-fundamentals.md) |
+| **Risk tolerance** | — | ช่วงเบี่ยงเบนจาก risk appetite ที่ยังยอมรับได้ | [L61](lessons/L61-security-fundamentals.md) |
 | **RJ45** | — | หัวเสียบสาย LAN มาตรฐาน 8 ขา | [L04](lessons/L04-cabling-physical.md) |
 | **Roaming** | — | การย้ายการเชื่อมต่อจาก AP หนึ่งไปอีกตัวขณะเคลื่อนที่ | [L05](lessons/L05-network-devices.md), L31, L51, L52, L100 |
 | **RoCE** | — | RDMA ผ่าน Ethernet ใช้ใน cluster AI | [L98](lessons/L98-ai-hpc-networking.md) |
+| **Rogue AP** | — | AP ที่ถูกต่อเข้าเครือข่ายโดยไม่ได้รับอนุญาต | [L52](lessons/L52-wlan-enterprise.md), L61, L63 |
 | **Root bridge** | — | switch ศูนย์กลางที่ STP เลือก | [L35](lessons/L35-stp.md), L39, L63 |
 | **Route reflector** | — | router BGP ที่สะท้อน route ลดจำนวน session | [L48](lessons/L48-bgp-basics.md), L97 |
 | **Route-map** | — | นโยบายกรอง/แก้ไขเส้นทาง | [L42](lessons/L42-default-floating-ipsla.md), L49, L53 |
@@ -436,47 +504,56 @@
 | **RTO** | Recovery Time Objective | ต้องกู้ระบบให้กลับมาภายในเวลาเท่าไร | [L13](lessons/L13-tcp.md), L93, L100 |
 | **RTP** | Real-time Transport Protocol | protocol ส่งเสียง/วิดีโอแบบเรียลไทม์ | [L03](lessons/L03-tcp-ip-model.md), L47 |
 | **RTT** | Round-Trip Time | เวลาไป-กลับของข้อมูลระหว่างสองจุด | [L01](lessons/L01-network-basics.md), L12, L13, L20, L22, L23 …(+2) |
+| **Rule-Based Access Control** | — | ให้สิทธิ์ตามกฎเงื่อนไข IF/THEN เช่น firewall rule | [L61](lessons/L61-security-fundamentals.md) |
 | **Runbook** | — | คู่มือขั้นตอนปฏิบัติสำหรับงาน/เหตุการณ์เฉพาะ | [L39](lessons/L39-cdp-lldp-documentation.md), L86, L93, L95, L99, L100 |
 
 ## S
 
 | คำ | ชื่อเต็ม | ความหมาย | พบในบท |
 |---|---|---|---|
+| **SaaS** | Software as a Service | ใช้ซอฟต์แวร์สำเร็จรูปผ่านอินเทอร์เน็ต เช่น Microsoft 365 | [L57](lessons/L57-wan-technologies.md), L59, L60, L72, L78, L86 …(+1) |
+| **Sanitization** | — | การทำให้สื่อไม่มีข้อมูลเหลือ — Clear / Purge / Destroy | [L65](lessons/L65-crypto-pki.md) |
 | **SASE** | Secure Access Service Edge | รวมเครือข่ายและความปลอดภัยเป็นบริการบน cloud | [L57](lessons/L57-wan-technologies.md), L59, L60, L94, L100 |
 | **Scrubbing** | — | บริการกรอง traffic โจมตีออกก่อนถึงองค์กร | [L61](lessons/L61-security-fundamentals.md), L70 |
 | **SD-WAN** | Software-Defined WAN | การจัดการหลายลิงก์ WAN แบบอัตโนมัติจากศูนย์กลาง | [L01](lessons/L01-network-basics.md), L42, L43, L48, L57, L58 …(+12) |
 | **SDN** | Software-Defined Networking | การควบคุมเครือข่ายจากซอฟต์แวร์/controller ศูนย์กลาง | [L43](lessons/L43-dynamic-routing-concepts.md), L75, L87, L88, L97 |
+| **Security awareness** | — | การสร้างความตระหนักด้านความปลอดภัยให้พนักงาน | [L61](lessons/L61-security-fundamentals.md), L95 |
 | **Security Group** | — | firewall ระดับเครื่องบน cloud | [L62](lessons/L62-firewall-ngfw.md), L66, L67, L78, L85 |
 | **Segment Routing** | — | การกำหนดเส้นทางโดยใส่รายการจุดผ่านไว้ใน packet | [L96](lessons/L96-multicast.md), L97 |
-| **Segmentation** | — | การแบ่งเครือข่ายเป็นโซนเพื่อจำกัดการเข้าถึง | [L02](lessons/L02-osi-model.md), L40, L60, L61, L62, L66 …(+5) |
+| **Segmentation** | — | การแบ่งเครือข่ายเป็นโซนเพื่อจำกัดการเข้าถึง | [L02](lessons/L02-osi-model.md), L40, L60, L61, L62, L64 …(+6) |
+| **Separation of Duties** | — | แบ่งงานสำคัญให้หลายคน ไม่ให้คนเดียวทำครบวงจรจนทุจริตได้ | [L56](lessons/L56-aaa-radius-tacacs.md), L61 |
 | **Service mesh** | — | ชั้นจัดการการสื่อสารระหว่าง microservice (mTLS, routing) | [L77](lessons/L77-kubernetes-networking.md), L79, L80 |
 | **sFlow** | — | การสุ่มเก็บตัวอย่าง packet จาก switch เพื่อวิเคราะห์ traffic | [L86](lessons/L86-monitoring-observability.md), L87 |
 | **SFP** | Small Form-factor Pluggable | โมดูลเสียบพอร์ตสำหรับสายไฟเบอร์/ทองแดง | [L02](lessons/L02-osi-model.md), L04, L29 |
 | **SFTP** | SSH File Transfer Protocol | การโอนไฟล์ผ่าน SSH แบบเข้ารหัส | [L14](lessons/L14-udp-ports.md) |
 | **SHA** | Secure Hash Algorithm | อัลกอริทึม hash มาตรฐาน | [L55](lessons/L55-ntp-syslog-snmp.md) |
 | **Shaping** | — | การจำกัดความเร็วโดยพักส่วนที่เกินไว้ส่งทีหลัง | [L54](lessons/L54-qos.md) |
+| **Shared responsibility** | — | การแบ่งหน้าที่ด้านความปลอดภัยระหว่างผู้ให้บริการ cloud กับลูกค้า | [L78](lessons/L78-cloud-aws-vpc.md) |
+| **Side-channel** | — | การโจมตีที่ล้วงความลับจากผลข้างเคียง เช่น เวลา การใช้ไฟ คลื่นแม่เหล็ก | [L64](lessons/L64-ids-ips.md) |
 | **SIEM** | Security Information and Event Management | ระบบรวมและวิเคราะห์ log ด้านความปลอดภัย | [L55](lessons/L55-ntp-syslog-snmp.md), L56, L59, L61, L64, L66 …(+9) |
 | **Single-mode** | — | ไฟเบอร์แกนเล็ก ส่งได้ไกลหลายสิบ กม. | [L04](lessons/L04-cabling-physical.md) |
 | **SIP** | Session Initiation Protocol | protocol ตั้งค่าการโทร VoIP | [L14](lessons/L14-udp-ports.md), L17, L54, L100 |
 | **Site survey** | — | การสำรวจพื้นที่วางตำแหน่ง AP และวัดสัญญาณ | [L51](lessons/L51-wireless-basics.md), L52, L92 |
-| **SLA** | Service Level Agreement | ข้อตกลงระดับบริการ เช่น uptime ที่รับประกัน | [L42](lessons/L42-default-floating-ipsla.md), L50, L57, L60, L79, L86 …(+4) |
+| **SLA** | Service Level Agreement | ข้อตกลงระดับบริการ เช่น uptime ที่รับประกัน | [L42](lessons/L42-default-floating-ipsla.md), L50, L57, L60, L78, L79 …(+5) |
 | **SLAAC** | Stateless Address Autoconfiguration | วิธีที่เครื่อง IPv6 ตั้ง IP เองจาก router | [L15](lessons/L15-dhcp.md), L18, L19 |
 | **SLO** | Service Level Objective | เป้าหมายระดับบริการภายในองค์กร | [L86](lessons/L86-monitoring-observability.md), L100 |
 | **SMB** | Server Message Block | protocol แชร์ไฟล์/เครื่องพิมพ์ของ Windows | [L02](lessons/L02-osi-model.md), L13, L14, L27, L67, L69 …(+2) |
+| **Smishing** | — | phishing ทาง SMS | [L64](lessons/L64-ids-ips.md) |
 | **SMTP** | Simple Mail Transfer Protocol | protocol ส่งอีเมล | [L02](lessons/L02-osi-model.md), L03, L14 |
 | **SNAT** | Source NAT | แปลง IP ต้นทาง | [L17](lessons/L17-nat-pat.md), L71, L77, L91 |
 | **SNI** | Server Name Indication | ชื่อเว็บที่ client บอกตอนเริ่ม TLS | [L20](lessons/L20-http-https-tls.md), L22, L25, L64, L72, L87 …(+1) |
 | **SNMP** | Simple Network Management Protocol | protocol สำหรับ monitor/อ่านข้อมูลอุปกรณ์ | [L02](lessons/L02-osi-model.md), L03, L05, L14, L43, L53 …(+10) |
-| **SNMPv3** | — | SNMP รุ่นที่มีการยืนยันตัวตนและเข้ารหัส | [L55](lessons/L55-ntp-syslog-snmp.md), L65, L69, L83, L86, L100 |
+| **SNMPv3** | — | SNMP รุ่นที่มีการยืนยันตัวตนและเข้ารหัส | [L14](lessons/L14-udp-ports.md), L55, L65, L69, L83, L86 …(+1) |
 | **SNR** | Signal-to-Noise Ratio | สัญญาณเทียบกับสัญญาณรบกวน ยิ่งสูงยิ่งดี | [L51](lessons/L51-wireless-basics.md), L52 |
-| **SOC** | Security Operations Center | ทีม/ศูนย์เฝ้าระวังความปลอดภัย | [L68](lessons/L68-siem-logging.md) |
+| **SOC** | Security Operations Center | ทีม/ศูนย์เฝ้าระวังความปลอดภัย | [L68](lessons/L68-siem-logging.md), L70 |
+| **Social engineering** | — | การหลอกคนด้วยจิตวิทยาให้เปิดเผยข้อมูลหรือทำตาม | [L61](lessons/L61-security-fundamentals.md), L69, L95 |
 | **Socket** | — | จุดเชื่อมต่อ = IP + port | [L13](lessons/L13-tcp.md), L14, L21, L80, L90 |
 | **Source of Truth** | — | แหล่งข้อมูลอ้างอิงหลักที่ถือว่าถูกต้องที่สุด | [L39](lessons/L39-cdp-lldp-documentation.md), L73, L88, L89 |
 | **SPAN** | Switched Port Analyzer | การ copy traffic ของพอร์ตไปยังพอร์ตที่ต่อเครื่องจับ packet | [L22](lessons/L22-wireshark.md), L37, L64 |
 | **SPF** | Shortest Path First | อัลกอริทึมคำนวณเส้นทางสั้นสุดของ OSPF | [L16](lessons/L16-dns.md), L43, L45, L46 |
 | **Spine-Leaf** | — | โครงสร้าง data center ที่ leaf ทุกตัวต่อ spine ทุกตัว | [L01](lessons/L01-network-basics.md), L43, L72, L73, L92, L98 |
 | **Split tunnel** | — | VPN ที่ส่งเฉพาะ traffic องค์กรเข้าอุโมงค์ | [L59](lessons/L59-remote-access-vpn.md) |
-| **SPOF** | Single Point of Failure | จุดเดียวที่ถ้าเสียทั้งระบบล่ม | [L37](lessons/L37-etherchannel-lacp.md), L40, L92, L100 |
+| **SPOF** | Single Point of Failure | จุดเดียวที่ถ้าเสียทั้งระบบล่ม | [L37](lessons/L37-etherchannel-lacp.md), L40, L92, L93, L100 |
 | **SSE** | Security Service Edge | ส่วนความปลอดภัยของ SASE บน cloud | [L60](lessons/L60-sdwan-sase.md), L72, L92 |
 | **SSH** | Secure Shell | การเข้าจัดการเครื่องระยะไกลแบบเข้ารหัส | [L02](lessons/L02-osi-model.md), L03, L11, L13, L14, L23 …(+17) |
 | **SSID** | Service Set Identifier | ชื่อเครือข่าย Wi-Fi | [L05](lessons/L05-network-devices.md), L33, L51, L52, L83, L92 …(+1) |
@@ -500,7 +577,9 @@
 
 | คำ | ชื่อเต็ม | ความหมาย | พบในบท |
 |---|---|---|---|
+| **Tabletop** | — | การซ้อมแผนโดยนั่งคุยตามสถานการณ์สมมติ | [L70](lessons/L70-incident-response-ddos.md), L93 |
 | **TACACS+** | — | protocol ยืนยันตัวตนผู้ดูแลอุปกรณ์และบันทึกคำสั่ง | [L14](lessons/L14-udp-ports.md), L40, L55, L56, L68, L100 |
+| **Tailgating** | — | การเดินตามคนที่มีสิทธิ์เข้าพื้นที่หวงห้าม | [L61](lessons/L61-security-fundamentals.md) |
 | **TAP** | Test Access Point | อุปกรณ์แยกสัญญาณเพื่อจับ packet โดยไม่รบกวนลิงก์ | [L22](lessons/L22-wireshark.md), L64, L91 |
 | **TCAM** | Ternary Content-Addressable Memory | หน่วยความจำ hardware สำหรับค้นหา route/ACL เร็วมาก | [L91](lessons/L91-advanced-troubleshooting.md) |
 | **TCO** | Total Cost of Ownership | ต้นทุนรวมตลอดอายุการใช้งาน | [L92](lessons/L92-network-design-methodology.md), L94, L100 |
@@ -513,12 +592,18 @@
 | **TextFSM** | — | ตัวแปลง output คำสั่งให้เป็นข้อมูลมีโครงสร้าง | [L81](lessons/L81-python-for-network.md) |
 | **TFTP** | Trivial FTP | โอนไฟล์แบบง่ายมาก ไม่มีรหัสผ่าน | [L14](lessons/L14-udp-ports.md), L15 |
 | **TGW** | Transit Gateway | router กลางเชื่อมหลาย VPC และ on-premises บน AWS | [L78](lessons/L78-cloud-aws-vpc.md), L79, L85, L91, L94, L100 |
+| **Threat actor** | — | ผู้ก่อภัย — ใครเป็นคนโจมตี | [L61](lessons/L61-security-fundamentals.md) |
+| **Threat vector** | — | ช่องทางที่ใช้โจมตี เช่น อีเมล phishing | [L61](lessons/L61-security-fundamentals.md) |
 | **Three-way handshake** | — | การเปิด TCP ด้วย SYN → SYN-ACK → ACK | [L03](lessons/L03-tcp-ip-model.md), L13 |
 | **Throughput** | — | ปริมาณข้อมูลที่ส่งได้จริงต่อวินาที | [L01](lessons/L01-network-basics.md), L07, L13, L51, L52, L62 …(+6) |
 | **TLS** | Transport Layer Security | การเข้ารหัสการเชื่อมต่อ (รุ่นใหม่ของ SSL) | [L02](lessons/L02-osi-model.md), L03, L14, L16, L19, L20 …(+16) |
 | **Topology** | — | รูปแบบการเชื่อมต่อของอุปกรณ์ในเครือข่าย | [L01](lessons/L01-network-basics.md), L28, L30, L35, L36, L39 …(+14) |
+| **Trojan** | — | มัลแวร์ปลอมเป็นโปรแกรมดี มักเปิด backdoor ให้ควบคุมระยะไกล | [L64](lessons/L64-ids-ips.md) |
 | **Trunk** | — | ลิงก์ที่ขน traffic หลาย VLAN พร้อมกันด้วย tag | [L15](lessons/L15-dhcp.md), L26, L29, L32, L33, L34 …(+11) |
 | **TTL** | Time To Live | ตัวนับที่ลดลงทุก hop ป้องกัน packet วนไม่รู้จบ | [L12](lessons/L12-icmp-ping-traceroute.md), L16, L18, L25, L34, L35 …(+6) |
+| **Turnstile** | — | ประตูหมุนให้ผ่านได้ทีละคน | [L61](lessons/L61-security-fundamentals.md) |
+| **Two-person control** | — | ต้องใช้สองคนร่วมกันจึงทำการกระทำอ่อนไหวได้ | [L61](lessons/L61-security-fundamentals.md) |
+| **Two-person integrity** | — | ต้องมีสองคนอยู่ด้วยกันจึงเข้าพื้นที่อ่อนไหวได้ | [L61](lessons/L61-security-fundamentals.md) |
 
 ## U
 
@@ -528,7 +613,7 @@
 | **Underlay** | — | เครือข่ายจริงที่รองรับ overlay | [L40](lessons/L40-campus-design.md), L57, L60, L73, L74, L79 …(+4) |
 | **Unicast** | — | การส่งจากหนึ่งเครื่องไปหนึ่งเครื่อง | [L07](lessons/L07-mac-ethernet.md), L08, L11, L15, L18, L31 …(+6) |
 | **Uplink** | — | ลิงก์จาก switch ขึ้นไปยัง switch ชั้นบน | [L05](lessons/L05-network-devices.md), L15, L30, L31, L36, L39 …(+12) |
-| **UPS** | Uninterruptible Power Supply | เครื่องสำรองไฟ | [L40](lessons/L40-campus-design.md), L93 |
+| **UPS** | Uninterruptible Power Supply | เครื่องสำรองไฟ | [L40](lessons/L40-campus-design.md), L73, L93 |
 | **URL** | Uniform Resource Locator | ที่อยู่ของหน้าเว็บ/ทรัพยากร | [L02](lessons/L02-osi-model.md), L05, L18, L20, L62, L68 …(+4) |
 | **UTP** | Unshielded Twisted Pair | สาย LAN ทองแดงแบบไม่มีชีลด์ | [L02](lessons/L02-osi-model.md), L04 |
 
@@ -537,13 +622,14 @@
 | คำ | ชื่อเต็ม | ความหมาย | พบในบท |
 |---|---|---|---|
 | **VIP** | Virtual IP | IP เสมือนที่ผู้ใช้เชื่อมต่อ (เช่น บน load balancer) | [L17](lessons/L17-nat-pat.md), L50, L62, L71, L77 |
-| **VLAN** | Virtual LAN | การแบ่ง switch เป็นหลายเครือข่ายเสมือนที่แยกกัน | [L01](lessons/L01-network-basics.md), L02, L03, L05, L07, L08 …(+45) |
+| **Vishing** | — | phishing ทางโทรศัพท์ | [L64](lessons/L64-ids-ips.md) |
+| **VLAN** | Virtual LAN | การแบ่ง switch เป็นหลายเครือข่ายเสมือนที่แยกกัน | [L01](lessons/L01-network-basics.md), L02, L03, L05, L07, L08 …(+46) |
 | **VLSM** | Variable Length Subnet Mask | การแบ่ง subnet ขนาดต่างกันตามความต้องการ | [L09](lessons/L09-subnetting.md), L10, L44, L47 |
-| **VM** | Virtual Machine | เครื่องเสมือนที่รันบน hypervisor | [L01](lessons/L01-network-basics.md), L11, L23, L26, L28, L31 …(+15) |
+| **VM** | Virtual Machine | เครื่องเสมือนที่รันบน hypervisor | [L01](lessons/L01-network-basics.md), L11, L23, L26, L28, L31 …(+17) |
 | **VNI** | VXLAN Network Identifier | หมายเลขเครือข่ายใน VXLAN (คล้าย VLAN ID) | [L74](lessons/L74-vxlan-evpn.md) |
 | **VoIP** | Voice over IP | โทรศัพท์ผ่านเครือข่าย IP | [L01](lessons/L01-network-basics.md), L03, L14, L25, L51, L52 …(+3) |
 | **VPC** | Virtual Private Cloud | เครือข่ายส่วนตัวเสมือนบน cloud | [L77](lessons/L77-kubernetes-networking.md), L78, L79, L80, L83, L85 …(+5) |
-| **VPN** | Virtual Private Network | อุโมงค์เข้ารหัสผ่านเครือข่ายสาธารณะ | [L01](lessons/L01-network-basics.md), L05, L10, L11, L12, L14 …(+38) |
+| **VPN** | Virtual Private Network | อุโมงค์เข้ารหัสผ่านเครือข่ายสาธารณะ | [L01](lessons/L01-network-basics.md), L05, L10, L11, L12, L14 …(+39) |
 | **VRF** | Virtual Routing and Forwarding | routing table แยกหลายชุดบนอุปกรณ์เดียว | [L39](lessons/L39-cdp-lldp-documentation.md), L57, L67, L74, L97 |
 | **VRRP** | Virtual Router Redundancy Protocol | gateway สำรองแบบมาตรฐาน | [L49](lessons/L49-bgp-path-selection-policy.md), L50, L71, L96 |
 | **vSwitch** | — | switch เสมือนภายใน hypervisor | [L39](lessons/L39-cdp-lldp-documentation.md), L75, L76, L88 |
@@ -557,13 +643,15 @@
 |---|---|---|---|
 | **WAF** | Web Application Firewall | firewall สำหรับป้องกันการโจมตีเว็บ (L7) | [L62](lessons/L62-firewall-ngfw.md), L70, L71, L72, L78, L85 |
 | **WAN** | Wide Area Network | เครือข่ายระยะไกล เชื่อมหลายพื้นที่/สาขาผ่านผู้ให้บริการ | [L01](lessons/L01-network-basics.md), L05, L08, L10, L17, L28 …(+15) |
+| **Warm site** | — | ศูนย์สำรองที่มีอุปกรณ์บางส่วน กู้ได้ในหลักชั่วโมงถึงวัน | [L93](lessons/L93-ha-dr.md) |
 | **Wi-Fi** | — | เครือข่ายไร้สายตามมาตรฐาน IEEE 802.11 | [L01](lessons/L01-network-basics.md), L02, L03, L04, L05, L07 …(+26) |
 | **WireGuard** | — | VPN รุ่นใหม่ เรียบง่ายและเร็ว | [L14](lessons/L14-udp-ports.md), L59 |
-| **Wireshark** | — | โปรแกรมจับและวิเคราะห์ packet | [L06](lessons/L06-binary-hex.md), L07, L11, L13, L21, L22 …(+2) |
+| **Wireshark** | — | โปรแกรมจับและวิเคราะห์ packet | [L06](lessons/L06-binary-hex.md), L07, L11, L13, L14, L21 …(+3) |
 | **WLAN** | Wireless LAN | LAN แบบไร้สาย (Wi-Fi) | [L01](lessons/L01-network-basics.md), L51, L52 |
 | **WLC** | Wireless LAN Controller | ตัวควบคุมจัดการ AP จำนวนมากจากศูนย์กลาง | [L05](lessons/L05-network-devices.md), L40, L52 |
 | **WPA2** | Wi-Fi Protected Access 2 | มาตรฐานความปลอดภัย Wi-Fi รุ่นเดิม | [L52](lessons/L52-wlan-enterprise.md) |
 | **WPA3** | Wi-Fi Protected Access 3 | มาตรฐานความปลอดภัย Wi-Fi รุ่นใหม่ | [L51](lessons/L51-wireless-basics.md), L52, L65, L99 |
+| **WRT** | Work Recovery Time | เวลาตรวจข้อมูล/ทดสอบหลังระบบกลับมาก่อนเปิดใช้จริง | [L93](lessons/L93-ha-dr.md) |
 
 ## X
 
@@ -584,6 +672,7 @@
 |---|---|---|---|
 | **Zabbix** | — | ระบบ monitoring แบบ open source | [L39](lessons/L39-cdp-lldp-documentation.md), L86 |
 | **Zero Trust** | — | แนวคิดไม่ไว้ใจโดยปริยาย ตรวจสอบทุกครั้ง | [L59](lessons/L59-remote-access-vpn.md), L61, L65, L66, L77, L79 …(+3) |
+| **Zero-day** | — | ช่องโหว่ที่ยังไม่เป็นที่รู้จักหรือยังไม่มี patch | [L61](lessons/L61-security-fundamentals.md), L64, L70 |
 | **ZTNA** | Zero Trust Network Access | ให้สิทธิ์เข้าเฉพาะแอปที่อนุญาตหลังตรวจตัวตน/อุปกรณ์ | [L59](lessons/L59-remote-access-vpn.md), L60, L66, L72, L79, L100 |
 | **ZTP** | Zero Touch Provisioning | ตั้งค่าอุปกรณ์ใหม่อัตโนมัติตอนเสียบใช้งาน | [L60](lessons/L60-sdwan-sase.md), L73 |
 

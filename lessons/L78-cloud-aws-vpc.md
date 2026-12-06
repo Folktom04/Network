@@ -1,6 +1,6 @@
 # บทเรียน Level 78 — Cloud Networking (AWS VPC) (ฉบับละเอียด)
 
-> อ่านจบแล้วจะ: เข้าใจโครงสร้าง Region/AZ · VPC, subnet, route table · Internet Gateway vs NAT Gateway · Security Group vs NACL · VPC endpoints · VPC peering vs Transit Gateway · ELB · Route 53 · Flow Logs · เทียบกับ Azure/GCP · ออกแบบ VPC 3-tier ด้วย Terraform · ระวังค่าใช้จ่าย data transfer
+> อ่านจบแล้วจะ: เข้าใจโครงสร้าง Region/AZ · VPC, subnet, route table · Internet Gateway vs NAT Gateway · Security Group vs NACL · VPC endpoints · VPC peering vs Transit Gateway · ELB · Route 53 · Flow Logs · เทียบกับ Azure/GCP · ออกแบบ VPC 3-tier ด้วย Terraform · ระวังค่าใช้จ่าย data transfer · เข้าใจศัพท์และหัวข้อสอบ **ISC2 CC Domain 4** ที่เกี่ยวกับบทนี้
 
 <!-- glossary:start -->
 
@@ -19,6 +19,7 @@
 | **Security Group** | — | firewall ระดับเครื่องบน cloud |
 | **NACL** | Network ACL | firewall ระดับ subnet บน AWS |
 | **Terraform** | — | เครื่องมือสร้างโครงสร้างพื้นฐานจากโค้ด (IaC) |
+| **ISC2** | — | องค์กรออกใบรับรองด้านความมั่นคงปลอดภัยไซเบอร์ — CC, SSCP, CISSP |
 | **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย |
 | **Firewall** | — | อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย |
 | **DNS** | Domain Name System | ระบบแปลงชื่อโดเมนเป็น IP |
@@ -56,6 +57,15 @@
 | **Azure** | — | ผู้ให้บริการ cloud ของ Microsoft |
 | **GCP** | Google Cloud Platform | ผู้ให้บริการ cloud ของ Google |
 | **ExpressRoute** | — | วงจรส่วนตัวเชื่อมองค์กรกับ Azure |
+| **Shared responsibility** | — | การแบ่งหน้าที่ด้านความปลอดภัยระหว่างผู้ให้บริการ cloud กับลูกค้า |
+| **SLA** | Service Level Agreement | ข้อตกลงระดับบริการ เช่น uptime ที่รับประกัน |
+| **MSP** | Managed Service Provider | บริษัทภายนอกที่ดูแลระบบ IT แทนลูกค้า |
+| **Multi-tenant** | — | ลูกค้าหลายรายใช้ทรัพยากรชุดเดียวกัน |
+| **IaaS** | Infrastructure as a Service | เช่าโครงสร้างพื้นฐาน ลูกค้าดูแลตั้งแต่ OS ขึ้นไป |
+| **OS** | Operating System | ระบบปฏิบัติการ |
+| **VM** | Virtual Machine | เครื่องเสมือนที่รันบน hypervisor |
+| **PaaS** | Platform as a Service | เช่าแพลตฟอร์มพร้อม OS/runtime ลูกค้าดูแลแอปและข้อมูล |
+| **SaaS** | Software as a Service | ใช้ซอฟต์แวร์สำเร็จรูปผ่านอินเทอร์เน็ต เช่น Microsoft 365 |
 
 <!-- glossary:end -->
 
@@ -279,7 +289,52 @@ resource "aws_security_group" "db" {
 
 ---
 
-## 12. เรื่องที่คนมักเข้าใจผิด
+## 12. ISC2 CC — Cloud Models, Shared Responsibility, SLA และ MSP
+
+> 🎯 ตรงกับ **ISC2 CC Domain 4.3 (Cloud)**
+
+### Deployment Model — cloud ของใคร
+
+| Model | ลักษณะ |
+|---|---|
+| **Public** | ผู้ให้บริการสร้างโครงสร้างขนาดใหญ่ ให้หลายลูกค้าเช่าร่วมกัน (**multi-tenant**) เช่น AWS, Azure, GCP |
+| **Private** | องค์กรเดียวใช้ (สร้างเองหรือจ้างคนอื่นดูแล) |
+| **Hybrid** | ผสม private + public เช่น ข้อมูลอ่อนไหวไว้ private ที่เหลือไว้ public |
+| **Community** | ใช้ร่วมกันเฉพาะกลุ่มองค์กรที่มีข้อกำหนดเหมือนกัน เช่น หน่วยงานรัฐ หรือกลุ่มโรงพยาบาล |
+
+### Service Model — ผู้ให้บริการดูแลถึงชั้นไหน
+
+| Model | ผู้ให้บริการดูแล | ลูกค้าดูแล | ตัวอย่าง |
+|---|---|---|---|
+| **IaaS** | ฮาร์ดแวร์ เครือข่าย virtualization | **OS** ขึ้นไป (patch OS, firewall ใน OS, แอป, ข้อมูล) | AWS EC2, Azure VM |
+| **PaaS** | ถึง OS + runtime | แอปพลิเคชันและข้อมูล | Azure App Service, Google App Engine |
+| **SaaS** | ทั้งหมดถึงตัวแอป | **ข้อมูล บัญชีผู้ใช้ และการตั้งค่าสิทธิ์** | Microsoft 365, Gmail, Dropbox |
+
+### Shared Responsibility Model
+
+- ความปลอดภัยบน cloud **แบ่งกัน**ระหว่างผู้ให้บริการและลูกค้า
+- ยิ่งจาก IaaS → PaaS → SaaS ภาระของลูกค้ายิ่ง**น้อยลง**
+- แต่ **ข้อมูลและการจัดการตัวตน (identity) เป็นความรับผิดชอบของลูกค้าเสมอ**
+
+> 💡 ผู้ให้บริการดูแล "ความปลอดภัย **ของ** cloud" ลูกค้าดูแล "ความปลอดภัย **ใน** cloud"
+
+### SLA และ MSP
+
+- **SLA** (Service-Level Agreement) — สัญญาระดับบริการ ระบุ uptime (เช่น 99.9%), ประสิทธิภาพ, ช่องทางซัพพอร์ต และ**ค่าปรับ/service credit** เมื่อทำไม่ได้ตามสัญญา
+- **MSP** (Managed Service Provider) — บริษัทภายนอกที่ดูแลระบบ IT/cloud แทนลูกค้า เช่น เฝ้าระวัง, patch, ดูแล firewall
+
+### 🗝️ ศัพท์สอบ
+
+| คำ | ภาษาไทย | จำว่า |
+|---|---|---|
+| Multi-tenancy | ผู้เช่าหลายรายใช้ทรัพยากรร่วม | ต้องแยกข้อมูลกันให้ดี |
+| Elasticity | ขยาย/ลดทรัพยากรอัตโนมัติ | VM ถูกสร้าง/ลบบ่อย → ต้องล้างข้อมูลตกค้าง |
+| Vendor lock-in | การติดกับผู้ให้บริการรายเดียว | ย้ายออกยาก |
+| Uptime 99.9% | ดับได้ ~8.76 ชม./ปี | 99.99% ≈ 52.6 นาที/ปี |
+
+---
+
+## 13. เรื่องที่คนมักเข้าใจผิด
 
 | ❌ | ✅ |
 |---|---|
@@ -291,7 +346,7 @@ resource "aws_security_group" "db" {
 
 ---
 
-## 13. Cheat Sheet
+## 14. Cheat Sheet
 
 ```
 Region > AZ (≥2 AZ เพื่อ HA) · VPC CIDR ไม่ชน on-prem · subnet อยู่ AZ เดียว · AWS สงวน 5 IP
@@ -308,7 +363,7 @@ IaC: Terraform plan → PR review → apply
 
 ---
 
-## 14. แบบทดสอบ 10 ข้อ
+## 15. แบบทดสอบ 10 ข้อ
 
 1. Region และ AZ *(ศูนย์ข้อมูลแยกกันภายในภูมิภาคเดียวของ cloud)* ต่างกันอย่างไร ทำไมต้องวางระบบอย่างน้อย 2 AZ
 2. อะไรทำให้ subnet *(วงเครือข่ายย่อยที่แบ่งจาก IP วงใหญ่)* เป็น public subnet

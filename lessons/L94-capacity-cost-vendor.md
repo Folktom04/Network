@@ -1,6 +1,6 @@
 # บทเรียน Level 94 — Capacity Planning, Cost & Vendor Management (ฉบับละเอียด)
 
-> อ่านจบแล้วจะ: วางแผน capacity (baseline → trend → forecast → upgrade trigger) · คำนวณ lead time · ประเมิน TCO (CAPEX/OPEX) · จัดการ lifecycle (EoS/EoL, refresh) · ทำ RFI/RFP/RFQ, POC, evaluation matrix · เจรจาและจัดการ SLA กับ ISP/vendor · เขียน business case ให้ผู้บริหารเข้าใจ
+> อ่านจบแล้วจะ: วางแผน capacity (baseline → trend → forecast → upgrade trigger) · คำนวณ lead time · ประเมิน TCO (CAPEX/OPEX) · จัดการ lifecycle (EoS/EoL, refresh) · ทำ RFI/RFP/RFQ, POC, evaluation matrix · เจรจาและจัดการ SLA กับ ISP/vendor · เขียน business case ให้ผู้บริหารเข้าใจ · เข้าใจศัพท์และหัวข้อสอบ **ISC2 CC Domain 4** ที่เกี่ยวกับบทนี้
 
 <!-- glossary:start -->
 
@@ -13,6 +13,7 @@
 | **TCO** | Total Cost of Ownership | ต้นทุนรวมตลอดอายุการใช้งาน |
 | **POC** | Proof of Concept | การทดลองใช้งานจริงเพื่อพิสูจน์ก่อนซื้อ |
 | **SLA** | Service Level Agreement | ข้อตกลงระดับบริการ เช่น uptime ที่รับประกัน |
+| **ISC2** | — | องค์กรออกใบรับรองด้านความมั่นคงปลอดภัยไซเบอร์ — CC, SSCP, CISSP |
 | **Firewall** | — | อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย |
 | **Throughput** | — | ปริมาณข้อมูลที่ส่งได้จริงต่อวินาที |
 | **VPN** | Virtual Private Network | อุโมงค์เข้ารหัสผ่านเครือข่ายสาธารณะ |
@@ -31,6 +32,7 @@
 | **QoS** | Quality of Service | การจัดลำดับความสำคัญของ traffic |
 | **WAN** | Wide Area Network | เครือข่ายระยะไกล เชื่อมหลายพื้นที่/สาขาผ่านผู้ให้บริการ |
 | **SD-WAN** | Software-Defined WAN | การจัดการหลายลิงก์ WAN แบบอัตโนมัติจากศูนย์กลาง |
+| **SaaS** | Software as a Service | ใช้ซอฟต์แวร์สำเร็จรูปผ่านอินเทอร์เน็ต เช่น Microsoft 365 |
 | **CAPEX** | Capital Expenditure | เงินลงทุนซื้อสินทรัพย์ |
 | **OPEX** | Operating Expenditure | ค่าใช้จ่ายดำเนินงานต่อเนื่อง |
 | **ISP** | Internet Service Provider | ผู้ให้บริการอินเทอร์เน็ต |
@@ -47,6 +49,8 @@
 | **Failover** | — | การสลับไปใช้ตัวสำรองอัตโนมัติเมื่อตัวหลักเสีย |
 | **BGP** | Border Gateway Protocol | routing protocol ระหว่างองค์กร/ISP ที่อินเทอร์เน็ตใช้ |
 | **EVPN** | Ethernet VPN | ใช้ BGP แจ้งข้อมูล MAC/IP ให้ VXLAN |
+| **MOU** | Memorandum of Understanding | บันทึกความเข้าใจ แสดงเจตนาร่วมมือ โดยทั่วไปไม่ผูกพันทางกฎหมาย |
+| **MOA** | Memorandum of Agreement | บันทึกข้อตกลงที่ระบุหน้าที่และเงื่อนไขละเอียดกว่า MOU |
 | **Bandwidth** | — | ความจุสูงสุดของลิงก์ที่ส่งข้อมูลได้ต่อวินาที |
 | **ITIL** | — | กรอบแนวปฏิบัติการบริหารบริการ IT |
 
@@ -114,7 +118,7 @@
 ### ⑤ ทางเลือกนอกจาก "ซื้อเพิ่ม"
 - **Optimize:** QoS *(Quality of Service: การจัดลำดับความสำคัญของ traffic)*, ย้าย backup/update ไปนอกเวลา, ใช้ CDN/cache, WAN *(Wide Area Network: เครือข่ายระยะไกล เชื่อมหลายพื้นที่/สาขาผ่านผู้ให้บริการ)* optimization, local internet breakout (SD-WAN)
 - **ตรวจว่า traffic จำเป็นไหม** (flow analysis — Level 87): บางครั้งเป็นการ backup ผิดเวลา หรือ streaming ที่ไม่เกี่ยวกับงาน
-- **เปลี่ยนสถาปัตยกรรม:** SaaS ตรงจากสาขาแทน backhaul ไป HQ
+- **เปลี่ยนสถาปัตยกรรม:** SaaS *(Software as a Service: ใช้ซอฟต์แวร์สำเร็จรูปผ่านอินเทอร์เน็ต เช่น Microsoft 365)* ตรงจากสาขาแทน backhaul ไป HQ
 
 ---
 
@@ -265,7 +269,29 @@
 
 ---
 
-## 8. เรื่องที่คนมักเข้าใจผิด
+## 8. ISC2 CC — MOU, MOA และ SLA ต่างกันอย่างไร
+
+> 🎯 ตรงกับ **ISC2 CC Domain 4.3** — เอกสารข้อตกลงที่ต้องรู้จักเมื่อทำงานกับคู่ค้าและผู้ให้บริการ
+
+| เอกสาร | ความเป็นทางการ | ผูกพันทางกฎหมาย | ใช้เมื่อ |
+|---|---|---|---|
+| **MOU** Memorandum of Understanding | ต่ำ | ❌ โดยทั่วไปไม่ผูกพัน | แสดง**เจตนา**จะร่วมมือ เป็นจุดเริ่มเจรจา เช่น สองหน่วยงานตกลงจะทำโครงการ awareness ร่วมกัน |
+| **MOA** Memorandum of Agreement | กลาง–สูง | มักผูกพัน | ตกลง**รายละเอียด**หน้าที่ เงื่อนไข ระยะเวลา เช่น แลกเปลี่ยน threat intelligence |
+| **SLA** Service-Level Agreement | สูง | ✅ (ส่วนหนึ่งของสัญญา) | กำหนด**ระดับบริการ**ที่วัดผลได้ + ค่าปรับ |
+
+> 💡 MO**U** = **U**nderstanding (เข้าใจตรงกัน) → MO**A** = **A**greement (ตกลงรายละเอียด) → สัญญา + SLA
+
+### 🗝️ ศัพท์สอบ
+
+| คำ | ภาษาไทย | จำว่า |
+|---|---|---|
+| NDA | สัญญาไม่เปิดเผยข้อมูล | ทำก่อนแลกข้อมูลลับกับคู่ค้า |
+| Service credit | เครดิตชดเชย | ได้คืนเมื่อผู้ให้บริการทำไม่ถึง SLA |
+| Third-party risk | ความเสี่ยงจากผู้ให้บริการภายนอก | ต้องประเมินก่อนจ้าง |
+
+---
+
+## 9. เรื่องที่คนมักเข้าใจผิด
 
 | ❌ | ✅ |
 |---|---|
@@ -277,7 +303,7 @@
 
 ---
 
-## 9. Cheat Sheet
+## 10. Cheat Sheet
 
 ```
 Capacity: baseline (95th, discards, sessions, DHCP, ports, TCAM) → trend → forecast (+ข้อมูลธุรกิจ) → trigger → action
@@ -293,7 +319,7 @@ Business case: ปัญหา → ผลกระทบธุรกิจ → �
 
 ---
 
-## 10. แบบทดสอบ 10 ข้อ
+## 11. แบบทดสอบ 10 ข้อ
 
 1. ขั้นตอนของ capacity planning มีอะไรบ้าง
 2. ลิงก์ 200 Mbps ตอนนี้ 95th percentile = 150 Mbps โต 5%/เดือน lead time 4 เดือน ควรเริ่มดำเนินการหรือยัง

@@ -85,6 +85,7 @@
 | **PEAP** | — | EAP ที่ใช้ username/password ในอุโมงค์ TLS |
 | **MAB** | MAC Authentication Bypass | ยืนยันอุปกรณ์ด้วย MAC เมื่อทำ 802.1X ไม่ได้ |
 | **TACACS+** | — | protocol ยืนยันตัวตนผู้ดูแลอุปกรณ์และบันทึกคำสั่ง |
+| **Authorization** | — | การกำหนดสิทธิ์ว่าทำอะไรได้บ้างหลังยืนยันตัวตนแล้ว |
 | **Resolver** | — | DNS server ที่ไล่ถามแทนเครื่องผู้ใช้ |
 | **SVI** | Switch Virtual Interface | interface L3 ของ VLAN บน switch (เช่น Vlan10) |
 | **Syslog** | — | มาตรฐานการส่ง log จากอุปกรณ์ไปยัง server |
@@ -92,6 +93,7 @@
 | **VM** | Virtual Machine | เครื่องเสมือนที่รันบน hypervisor |
 | **Switch** | — | อุปกรณ์เชื่อมเครื่องในวงเดียวกัน ส่งต่อตาม MAC address (L2) |
 | **Management plane** | — | ส่วนที่ใช้จัดการอุปกรณ์ (SSH, SNMP) |
+| **Hardening** | — | การเสริมความปลอดภัยระบบ เช่น ปิด service ที่ไม่ใช้ เปลี่ยนค่าเริ่มต้น |
 | **SSH** | Secure Shell | การเข้าจัดการเครื่องระยะไกลแบบเข้ารหัส |
 | **AAA** | Authentication, Authorization, Accounting | ยืนยันตัวตน กำหนดสิทธิ์ และบันทึกการใช้งาน |
 | **SNMPv3** | — | SNMP รุ่นที่มีการยืนยันตัวตนและเข้ารหัส |
@@ -103,6 +105,7 @@
 | **SLO** | Service Level Objective | เป้าหมายระดับบริการภายในองค์กร |
 | **Jitter** | — | ความแปรปรวนของเวลาหน่วง ทำให้เสียง/วิดีโอกระตุก |
 | **Runbook** | — | คู่มือขั้นตอนปฏิบัติสำหรับงาน/เหตุการณ์เฉพาะ |
+| **Brownout** | — | แรงดันไฟตกเป็นเวลานาน |
 | **RTO** | Recovery Time Objective | ต้องกู้ระบบให้กลับมาภายในเวลาเท่าไร |
 | **PoE** | Power over Ethernet | จ่ายไฟผ่านสาย LAN ให้ AP/กล้อง/โทรศัพท์ |
 | **AP** | Access Point | อุปกรณ์ปล่อยสัญญาณ Wi-Fi ให้เครื่องเชื่อมต่อ |
@@ -293,7 +296,7 @@ SD-WAN: application-aware routing — voice ไปลิงก์ที่ jitte
 ### AAA/802.1X/NAC (L66)
 - RADIUS (ISE/ClearPass/FortiNAC/PacketFence) คู่ HA *(High Availability: การออกแบบให้ระบบพร้อมใช้งานต่อเนื่องแม้บางส่วนเสีย)*; EAP-TLS (cert จาก PKI *(Public Key Infrastructure: ระบบออกและจัดการใบรับรองดิจิทัล)* ภายใน) สำหรับเครื่องบริษัท, PEAP *(EAP ที่ใช้ username/password ในอุโมงค์ TLS)* เฉพาะช่วง transition
 - MAB *(MAC Authentication Bypass: ยืนยันอุปกรณ์ด้วย MAC เมื่อทำ 802.1X ไม่ได้)* + profiling สำหรับ printer/IoT/โทรศัพท์ → dynamic VLAN/dACL
-- TACACS+ *(protocol ยืนยันตัวตนผู้ดูแลอุปกรณ์และบันทึกคำสั่ง)* สำหรับ admin อุปกรณ์ (command authorization + accounting)
+- TACACS+ *(protocol ยืนยันตัวตนผู้ดูแลอุปกรณ์และบันทึกคำสั่ง)* สำหรับ admin อุปกรณ์ (command authorization *(การกำหนดสิทธิ์ว่าทำอะไรได้บ้างหลังยืนยันตัวตนแล้ว)* + accounting)
 
 ### Services (L15/16/55)
 - DNS: AD-integrated ×2 (HQ) + ×1 ต่อ region/AWS (Route 53 Resolver *(DNS server ที่ไล่ถามแทนเครื่องผู้ใช้)* endpoints สำหรับ hybrid)

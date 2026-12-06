@@ -23,6 +23,7 @@
 | **VLAN** | Virtual LAN | การแบ่ง switch เป็นหลายเครือข่ายเสมือนที่แยกกัน |
 | **Loopback** | — | interface เสมือนที่ไม่มีวันล่ม ใช้อ้างอิงอุปกรณ์ |
 | **Header** | — | ส่วนหัวของข้อมูลที่บอกที่อยู่และวิธีจัดการ |
+| **Authentication** | — | การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง |
 | **HTTPS** | — | HTTP ที่เข้ารหัสด้วย TLS |
 | **Cloud** | — | บริการ server/เครือข่าย/ซอฟต์แวร์ผ่านอินเทอร์เน็ตแบบจ่ายตามใช้ |
 | **GUI** | Graphical User Interface | หน้าจอแบบกราฟิกให้คลิกใช้งาน |
@@ -394,7 +395,7 @@ Controllers: Meraki, Catalyst Center, CloudVision, FortiManager, Panorama · web
 7. `https://<device>/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1`
 8. อุปกรณ์ push ข้อมูลเอง ความละเอียดสูง (วินาที/on-change), ข้อมูลมีโครงสร้างตาม YANG, encoding มีประสิทธิภาพ, ใช้ TLS *(Transport Layer Security: การเข้ารหัสการเชื่อมต่อ (รุ่นใหม่ของ SSL))*
 9. SAMPLE สำหรับค่าที่เปลี่ยนตลอด (counters/utilization); ON_CHANGE สำหรับสถานะ (interface up/down, BGP *(Border Gateway Protocol: routing protocol ระหว่างองค์กร/ISP ที่อินเทอร์เน็ตใช้)* state)
-10. Validate input เข้ม (allowlist VLAN/พอร์ต), authentication + RBAC *(กำหนดสิทธิ์ตามบทบาท)*, audit log, จำกัดสิ่งที่ทำได้, ใช้ HTTPS *(HTTP ที่เข้ารหัสด้วย TLS)*, เก็บ credential อุปกรณ์อย่างปลอดภัย
+10. Validate input เข้ม (allowlist VLAN/พอร์ต), authentication *(การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง)* + RBAC *(กำหนดสิทธิ์ตามบทบาท)*, audit log, จำกัดสิ่งที่ทำได้, ใช้ HTTPS *(HTTP ที่เข้ารหัสด้วย TLS)*, เก็บ credential อุปกรณ์อย่างปลอดภัย
 </details>
 
 ---

@@ -1,6 +1,6 @@
 # บทเรียน Level 68 — Logging, SIEM & Visibility (ฉบับละเอียด)
 
-> อ่านจบแล้วจะ: รู้ว่าต้องเก็บ log อะไรบ้างและเก็บนานเท่าไร · เข้าใจสถาปัตยกรรม SIEM (collect → parse → normalize → enrich → correlate → alert) · เขียน use case และ correlation rule · ตรวจจับ brute force, impossible travel, DNS tunneling, beaconing · คำนวณ EPS/storage · ใช้ threat intelligence
+> อ่านจบแล้วจะ: รู้ว่าต้องเก็บ log อะไรบ้างและเก็บนานเท่าไร · เข้าใจสถาปัตยกรรม SIEM (collect → parse → normalize → enrich → correlate → alert) · เขียน use case และ correlation rule · ตรวจจับ brute force, impossible travel, DNS tunneling, beaconing · คำนวณ EPS/storage · ใช้ threat intelligence · เข้าใจศัพท์และหัวข้อสอบ **ISC2 CC Domain 5** ที่เกี่ยวกับบทนี้
 
 <!-- glossary:start -->
 
@@ -12,8 +12,11 @@
 |---|---|---|
 | **SIEM** | Security Information and Event Management | ระบบรวมและวิเคราะห์ log ด้านความปลอดภัย |
 | **DNS** | Domain Name System | ระบบแปลงชื่อโดเมนเป็น IP |
+| **ISC2** | — | องค์กรออกใบรับรองด้านความมั่นคงปลอดภัยไซเบอร์ — CC, SSCP, CISSP |
 | **VPN** | Virtual Private Network | อุโมงค์เข้ารหัสผ่านเครือข่ายสาธารณะ |
 | **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย |
+| **ISO/IEC 27001** | — | มาตรฐานสากลระบบบริหารความมั่นคงปลอดภัยสารสนเทศ — ISMS |
+| **PCI DSS** | Payment Card Industry Data Security Standard | มาตรฐานความปลอดภัยข้อมูลบัตรชำระเงิน |
 | **Firewall** | — | อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย |
 | **TACACS+** | — | protocol ยืนยันตัวตนผู้ดูแลอุปกรณ์และบันทึกคำสั่ง |
 | **NGFW** | Next-Generation Firewall | firewall ที่ตรวจถึงระดับแอป มี IPS/URL filter |
@@ -34,11 +37,18 @@
 | **Azure** | — | ผู้ให้บริการ cloud ของ Microsoft |
 | **Jitter** | — | ความแปรปรวนของเวลาหน่วง ทำให้เสียง/วิดีโอกระตุก |
 | **XML** | Extensible Markup Language | รูปแบบข้อมูลแบบมีแท็ก |
+| **False positive** | — | แจ้งเตือนผิด ปกติดีแต่ระบบว่าเป็นภัย |
 | **Playbook** | — | ไฟล์ขั้นตอนการทำงานของ Ansible |
 | **Hash** | — | ค่าสรุปคงที่ที่คำนวณจากข้อมูล ใช้ตรวจความถูกต้องหรือเลือกลิงก์/เส้นทาง |
 | **NTP** | Network Time Protocol | ตั้งเวลาอุปกรณ์ให้ตรงกัน |
 | **PDPA** | — | พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคลของไทย |
 | **SOC** | Security Operations Center | ทีม/ศูนย์เฝ้าระวังความปลอดภัย |
+| **Hardening** | — | การเสริมความปลอดภัยระบบ เช่น ปิด service ที่ไม่ใช้ เปลี่ยนค่าเริ่มต้น |
+| **Accountability** | — | ภาระรับผิดชอบ ติดตามได้ว่าใครทำอะไรจาก log |
+| **Authentication** | — | การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง |
+| **DLP** | Data Loss Prevention | ระบบป้องกันข้อมูลสำคัญรั่วไหล |
+| **FTP** | File Transfer Protocol | protocol โอนไฟล์ (ไม่เข้ารหัส) |
+| **API** | Application Programming Interface | ช่องทางให้โปรแกรมสั่งงาน/ดึงข้อมูลจากระบบ |
 
 <!-- glossary:end -->
 
@@ -140,7 +150,7 @@ VPNLogs | where Result == "Success" | join kind=inner failures on SrcIP
 ## 5. Tuning และ Alert Quality
 
 - เริ่มจาก **use case ที่มีผลกระทบสูงและ log พร้อม** (10–20 use case แรก) ไม่ใช่เปิดทุก rule
-- วัด **false positive rate** ของแต่ละ rule → ปรับ threshold/whitelist (เช่น vulnerability scanner ของเราเอง)
+- วัด **false positive *(แจ้งเตือนผิด ปกติดีแต่ระบบว่าเป็นภัย)* rate** ของแต่ละ rule → ปรับ threshold/whitelist (เช่น vulnerability scanner ของเราเอง)
 - ทุก alert ควรมี **severity, คำอธิบาย, ขั้นตอนตรวจสอบ (playbook)**
 - รวม alert ที่เกี่ยวข้องเป็น **incident เดียว** ลดภาระ analyst
 - ทบทวน use case เป็นระยะ (ภัยเปลี่ยน ระบบเปลี่ยน)
@@ -192,7 +202,45 @@ VPNLogs | where Result == "Success" | join kind=inner failures on SrcIP
 
 ---
 
-## 10. เรื่องที่คนมักเข้าใจผิด
+## 10. ISC2 CC — Logging, Monitoring, Ingress และ Egress
+
+> 🎯 ตรงกับ **ISC2 CC Domain 5.2 (System hardening *(การเสริมความปลอดภัยระบบ เช่น ปิด service ที่ไม่ใช้ เปลี่ยนค่าเริ่มต้น)*: logging & monitoring)**
+
+### Log ช่วยได้ 3 อย่าง
+
+| เป้าหมาย | ความหมาย | ตัวอย่างคำถาม |
+|---|---|---|
+| **Accountability** (Identity attribution) | ระบุว่า **ใคร/อะไร** ทำ | "user ไหนลบไฟล์นี้" |
+| **Traceability** | **ต่อจุด** เหตุการณ์ที่เกี่ยวข้องกันเป็นลำดับ | "traffic พุ่งผิดปกติ เกี่ยวกับ event ไหนบ้าง" |
+| **Auditability** | **ตรวจสอบย้อนหลัง** อย่างเป็นระบบ | ผู้ตรวจสอบขอดูบันทึกการเปลี่ยนสิทธิ์ทั้งปี |
+
+### SIEM ทำ 2 งานหลัก
+
+1. **เก็บ log รวมศูนย์** อย่างปลอดภัย (แก้ไขย้อนหลังไม่ได้)
+2. **Correlation** — วิเคราะห์ log หลายแหล่งร่วมกันเพื่อหารูปแบบการโจมตี
+
+> 📌 "ต้องการ **รวม ปกป้อง และวิเคราะห์** log" → **SIEM** (ไม่ใช่ DBMS, NIDS หรือ IAM)
+
+### Ingress vs Egress Monitoring
+
+| | Ingress (ขาเข้า) | Egress (ขาออก) |
+|---|---|---|
+| เฝ้าอะไร | traffic และความพยายามเข้าถึง**จากนอกเข้าใน** | ข้อมูลที่**ไหลออก**จากองค์กร |
+| เครื่องมือ | firewall, IDS/IPS, gateway, anti-malware, remote authentication server, SIEM | **DLP** ตรวจ email + ไฟล์แนบ, USB, FTP, การโพสต์เว็บ, API |
+
+### 🗝️ ศัพท์สอบ
+
+| คำ | ภาษาไทย | จำว่า |
+|---|---|---|
+| Event | เหตุการณ์ใด ๆ ที่สังเกตได้ | login สำเร็จ 1 ครั้งก็เป็น event |
+| Audit trail | ร่องรอยการตรวจสอบ | log ที่เรียงเป็นลำดับเวลา |
+| Correlation | การเชื่อมโยงเหตุการณ์ | SIEM ทำ |
+| Exfiltration | การลักลอบนำข้อมูลออก | สิ่งที่ DLP/egress พยายามจับ |
+| Time synchronization | การตั้งเวลาให้ตรงกัน | ใช้ NTP — ถ้าเวลาไม่ตรง ต่อเหตุการณ์ไม่ได้ |
+
+---
+
+## 11. เรื่องที่คนมักเข้าใจผิด
 
 | ❌ | ✅ |
 |---|---|
@@ -204,7 +252,7 @@ VPNLogs | where Result == "Success" | join kind=inner failures on SrcIP
 
 ---
 
-## 11. Cheat Sheet
+## 12. Cheat Sheet
 
 ```
 แหล่งสำคัญ: Firewall (+NAT) · VPN · AD/IdP · EDR · DNS · Proxy · Email · DHCP · Network devices · Flow · Cloud
@@ -221,7 +269,7 @@ SOC (Tier 1-3) / MDR · SOAR = อัตโนมัติ
 
 ---
 
-## 12. แบบทดสอบ 10 ข้อ
+## 13. แบบทดสอบ 10 ข้อ
 
 1. เหตุผลในการรวบรวม log 4 ข้อ
 2. log ของแหล่งใดจำเป็นเพื่อระบุว่า IP *(protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย)* ภายในหนึ่ง ณ เวลาหนึ่งคือเครื่องของใคร

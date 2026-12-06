@@ -28,6 +28,7 @@
 | **VM** | Virtual Machine | เครื่องเสมือนที่รันบน hypervisor |
 | **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย |
 | **Subnet** | — | วงเครือข่ายย่อยที่แบ่งจาก IP วงใหญ่ |
+| **Multi-tenant** | — | ลูกค้าหลายรายใช้ทรัพยากรชุดเดียวกัน |
 | **VLAN** | Virtual LAN | การแบ่ง switch เป็นหลายเครือข่ายเสมือนที่แยกกัน |
 | **Frame** | — | หน่วยข้อมูลที่ Layer 2 (มี MAC address) |
 | **Packet** | — | หน่วยข้อมูลที่ Layer 3 (มี IP address) |
@@ -73,7 +74,7 @@
 จากบทที่ 73: fabric ใช้ **L3 *(Layer 3 (Network): ชั้นที่ส่งข้อมูลข้ามวงด้วย IP address (routing))* underlay** (ไม่มี STP *(Spanning Tree Protocol: protocol ปิดเส้นทางซ้ำเพื่อป้องกัน loop ใน L2)* ใช้ ECMP *(Equal-Cost Multi-Path: ใช้หลายเส้นทางที่ต้นทุนเท่ากันพร้อมกัน)* ได้ทุกเส้น) — แต่หลายงานยังต้องการ **L2 *(Layer 2 (Data Link): ชั้นที่ส่งข้อมูลในวงเดียวกันด้วย MAC address)* ข้าม rack**
 - VM *(Virtual Machine: เครื่องเสมือนที่รันบน hypervisor)* live migration (vMotion) ต้องใช้ IP *(Internet Protocol: protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย)* เดิมหลังย้ายไป rack อื่น
 - cluster/แอปเก่าที่ต้องการอยู่ subnet *(วงเครือข่ายย่อยที่แบ่งจาก IP วงใหญ่)* เดียวกัน
-- multi-tenant: ลูกค้า/แผนกหลายรายใช้ IP ซ้อนกันได้
+- multi-tenant *(ลูกค้าหลายรายใช้ทรัพยากรชุดเดียวกัน)*: ลูกค้า/แผนกหลายรายใช้ IP ซ้อนกันได้
 
 ข้อจำกัดของ VLAN *(Virtual LAN: การแบ่ง switch เป็นหลายเครือข่ายเสมือนที่แยกกัน)*: มีแค่ **4,094 ID** และต้องขยาย L2 (STP) ไปทั่ว DC
 
@@ -345,7 +346,7 @@ show nve peers / nve vni / bgp l2vpn evpn / l2route evpn mac
 
 <details><summary><b>เฉลย</b></summary>
 
-1. งานบางอย่างต้องการ L2 *(ชั้นที่ส่งข้อมูลในวงเดียวกันด้วย MAC address)* ข้าม rack (VM *(เครื่องเสมือนที่รันบน hypervisor)* mobility ใช้ IP *(protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย)* เดิม, cluster) และต้องการ multi-tenant โดยไม่ขยาย STP *(protocol ปิดเส้นทางซ้ำเพื่อป้องกัน loop ใน L2)*
+1. งานบางอย่างต้องการ L2 *(ชั้นที่ส่งข้อมูลในวงเดียวกันด้วย MAC address)* ข้าม rack (VM *(เครื่องเสมือนที่รันบน hypervisor)* mobility ใช้ IP *(protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย)* เดิม, cluster) และต้องการ multi-tenant *(ลูกค้าหลายรายใช้ทรัพยากรชุดเดียวกัน)* โดยไม่ขยาย STP *(protocol ปิดเส้นทางซ้ำเพื่อป้องกัน loop ใน L2)*
 2. 24 บิต ~16 ล้าน segment เทียบกับ VLAN 4,094
 3. เพื่อให้ ECMP *(ใช้หลายเส้นทางที่ต้นทุนเท่ากันพร้อมกัน)* ของ underlay ที่ hash จาก outer header *(ส่วนหัวของข้อมูลที่บอกที่อยู่และวิธีจัดการ)* กระจาย flow ต่าง ๆ ไปหลายเส้นทาง
 4. Packet *(หน่วยข้อมูลที่ Layer 3 (มี IP address))* ขนาดเต็มที่ห่อแล้วเกิน MTU ถูกทิ้ง — ping เล็กผ่าน แต่แอป/โอนไฟล์ค้าง

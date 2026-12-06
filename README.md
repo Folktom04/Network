@@ -18,6 +18,8 @@
 
 > 🎯 **เตรียมทำงานที่ ISC (isc-th.com)?** ดู **[ISC-Track](ISC-Track/README.md)**: Level 1–100 ที่จัดตามขอบเขตงานจริงของบริษัท ครอบคลุม Network, DC, Backup/DR, Security, HCI, Virtualization, Cloud, Mail, Big Data, HPC/AI, Support/MA, Outsourcing และ ISO 9001
 >
+> 🛡️ **เตรียมสอบ ISC2 Certified in Cybersecurity (CC)?** ดู **[CC-Track](CC-Track/README.md)**: แผนอ่าน 3 สัปดาห์ จับคู่ 5 Domain กับบทเรียน · [Physical Security](CC-Track/physical-security.md) · [คำศัพท์ต้องจำแยกตาม Domain](CC-Track/vocabulary.md) · [ข้อสอบฝึก 40 ข้อ](CC-Track/practice-questions.md) — บทที่มีหัวข้อ "ISC2 CC —" : L14, L56, L61, L64, L65, L68, L70, L73, L78, L93, L94, L95
+>
 > 🏢 **ต้องการเน้นงานบริษัท System Integrator?** ดู **[SI-Track](SI-Track/README.md)**: Level 1–100 ที่เน้น Data Center (Server, Storage SAN, HA Cluster), Cybersecurity (NGFW, Zero Trust Segmentation, เฝ้าระวังภัยคุกคาม), Cloud & HCI (HCI, Cloud Migration) และ Support 24x7 (ดูแลระบบฉุกเฉิน, Preventive Maintenance)
 
 ---

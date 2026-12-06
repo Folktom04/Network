@@ -17,16 +17,19 @@
 | **VPN** | Virtual Private Network | อุโมงค์เข้ารหัสผ่านเครือข่ายสาธารณะ |
 | **BGP** | Border Gateway Protocol | routing protocol ระหว่างองค์กร/ISP ที่อินเทอร์เน็ตใช้ |
 | **Cloud** | — | บริการ server/เครือข่าย/ซอฟต์แวร์ผ่านอินเทอร์เน็ตแบบจ่ายตามใช้ |
+| **MSP** | Managed Service Provider | บริษัทภายนอกที่ดูแลระบบ IT แทนลูกค้า |
 | **NGFW** | Next-Generation Firewall | firewall ที่ตรวจถึงระดับแอป มี IPS/URL filter |
 | **NAC** | Network Access Control | ระบบควบคุมว่าใคร/อุปกรณ์อะไรเข้าเครือข่ายได้ |
 | **Python** | — | ภาษาโปรแกรมที่นิยมใช้ทำ network automation |
 | **Ansible** | — | เครื่องมือ automation ที่เขียนขั้นตอนเป็นไฟล์ YAML |
 | **Git** | — | ระบบเก็บประวัติการแก้ไขไฟล์/โค้ด |
 | **API** | Application Programming Interface | ช่องทางให้โปรแกรมสั่งงาน/ดึงข้อมูลจากระบบ |
+| **ISC2** | — | องค์กรออกใบรับรองด้านความมั่นคงปลอดภัยไซเบอร์ — CC, SSCP, CISSP |
 | **CCNA** | — | ใบรับรองวิชาชีพเครือข่ายระดับต้นของ Cisco |
 | **AWS** | Amazon Web Services | ผู้ให้บริการ cloud ของ Amazon |
 | **Azure** | — | ผู้ให้บริการ cloud ของ Microsoft |
 | **CCNP** | — | ใบรับรองวิชาชีพเครือข่ายระดับกลางของ Cisco |
+| **CISSP** | Certified Information Systems Security Professional | ใบรับรองระดับสูงด้าน security ของ ISC2 |
 | **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย |
 | **Switch** | — | อุปกรณ์เชื่อมเครื่องในวงเดียวกัน ส่งต่อตาม MAC address (L2) |
 | **AP** | Access Point | อุปกรณ์ปล่อยสัญญาณ Wi-Fi ให้เครื่องเชื่อมต่อ |
@@ -73,6 +76,7 @@
 | **SNI** | Server Name Indication | ชื่อเว็บที่ client บอกตอนเริ่ม TLS |
 | **HTTP** | HyperText Transfer Protocol | protocol ของเว็บ |
 | **HA** | High Availability | การออกแบบให้ระบบพร้อมใช้งานต่อเนื่องแม้บางส่วนเสีย |
+| **ISO/IEC 27001** | — | มาตรฐานสากลระบบบริหารความมั่นคงปลอดภัยสารสนเทศ — ISMS |
 
 <!-- glossary:end -->
 
@@ -131,6 +135,7 @@
 | Cert | เหมาะกับ |
 |---|---|
 | **CompTIA Network+** | พื้นฐานแบบไม่ผูกยี่ห้อ |
+| **ISC2 CC** (Certified in Cybersecurity) | พื้นฐาน security แบบไม่ผูกยี่ห้อ — 5 Domain: Security Principles, BC/DR/IR, Access Controls, Network Security, Security Operations · ข้อสอบปรนัย ผ่านที่ 700/1000 · เหมาะเป็น cert แรกของสาย security (ดู [CC-Track](../CC-Track/README.md)) |
 | **Cisco CCNA** ⭐ | มาตรฐานอุตสาหกรรมสำหรับ network engineer ระดับเริ่มต้น — HR รู้จักมากที่สุด |
 | Juniper JNCIA-Junos | งานที่ใช้ Juniper/SP |
 | Fortinet FCA/FCF (NSE 1–3 เดิม) | พื้นฐาน security ของ Fortinet (ฟรีบางส่วน) |
@@ -141,7 +146,7 @@
 | สาย | Cert |
 |---|---|
 | Enterprise | **CCNP Enterprise** (ENCOR + concentration เช่น ENARSI, ENWLSI wireless), Aruba ACP/ACMP, Juniper JNCIS/JNCIP-ENT |
-| Security | **Fortinet FCP/FCSS** (ซึ่งแทนชื่อ NSE 4–7 เดิม), **Palo Alto PCNSE**, Check Point CCSA/CCSE, CCNP Security |
+| Security | ISC2 **SSCP** → **CISSP** (ต้องมีประสบการณ์ตามเงื่อนไขของ ISC2), CompTIA Security+, **Fortinet FCP/FCSS** (ซึ่งแทนชื่อ NSE 4–7 เดิม), **Palo Alto PCNSE**, Check Point CCSA/CCSE, CCNP Security |
 | Cloud | **AWS Certified Advanced Networking – Specialty**, Azure **AZ-700** (Network Engineer Associate), Google Professional Cloud Network Engineer |
 | Automation | **Cisco CCNP Automation** (เดิมชื่อ DevNet Professional), Red Hat Ansible (EX374/EX457) |
 | Data center | CCNP Data Center, Arista ACE, Juniper JNCIP-DC |
@@ -380,7 +385,7 @@ Behavioral = STAR (+ สิ่งที่เรียนรู้) · ถาม
 6. MTU *(Maximum Transmission Unit: ขนาด packet ใหญ่สุดที่ส่งได้บนลิงก์)* ไม่ตรงกันระหว่างสองฝั่ง (DBD ใหญ่เกิน), router-ID ซ้ำ, ปัญหา unicast/ACL
 7. DNS resolve → ARP *(Address Resolution Protocol: หา MAC address จาก IP ในวงเดียวกัน)* หา gateway *(อุปกรณ์ที่เป็นทางออกไปยังเครือข่ายอื่น)* → TCP (หรือ QUIC) handshake → TLS *(Transport Layer Security: การเข้ารหัสการเชื่อมต่อ (รุ่นใหม่ของ SSL))* handshake (SNI *(Server Name Indication: ชื่อเว็บที่ client บอกตอนเริ่ม TLS)*, cert) → ผ่าน switch/router/NAT/firewall/LB → HTTP *(HyperText Transfer Protocol: protocol ของเว็บ)* request/response → browser render
 8. ยกหลักฐานทักษะจริง: portfolio/โปรเจค, ตัวอย่างการแก้ปัญหาอย่างเป็นระบบ, automation, การสื่อสารและความรับผิดชอบ, ความพร้อมเรียนรู้ — เชื่อมโยงกับสิ่งที่ตำแหน่งต้องการ
-9. เช่น "Managed HA *(High Availability: การออกแบบให้ระบบพร้อมใช้งานต่อเนื่องแม้บางส่วนเสีย)* FortiGate pair for 800 users; redesigned 400+ legacy rules into zone-based policy, removing 35% unused rules and passing ISO 27001 audit with no findings"
+9. เช่น "Managed HA *(High Availability: การออกแบบให้ระบบพร้อมใช้งานต่อเนื่องแม้บางส่วนเสีย)* FortiGate pair for 800 users; redesigned 400+ legacy rules into zone-based policy, removing 35% unused rules and passing ISO 27001 *(มาตรฐานสากลระบบบริหารความมั่นคงปลอดภัยสารสนเทศ — ISMS)* audit with no findings"
 10. ดูประกาศงานเป้าหมายว่าขอ cert อะไรบ่อย, เลือกให้ตรงกับสายที่จะไปและเทคโนโลยีที่ใช้ในงาน, ตรวจชื่อ/รูปแบบล่าสุดที่เว็บทางการ, วางแผนพร้อม lab/โปรเจคในหัวข้อนั้น
 </details>
 

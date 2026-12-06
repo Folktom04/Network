@@ -1,6 +1,6 @@
 # บทเรียน Level 65 — Cryptography & PKI สำหรับ Network Engineer (ฉบับละเอียด)
 
-> อ่านจบแล้วจะ: เข้าใจ symmetric/asymmetric encryption, hash, HMAC, digital signature, key exchange · โครงสร้าง certificate X.509, CA, chain of trust · ขั้นตอนขอ cert (CSR) · CRL/OCSP · รูปแบบไฟล์ PEM/DER/PFX · ใช้ openssl จัดการ cert · ตั้ง internal CA และต่ออายุ cert อัตโนมัติ (ACME)
+> อ่านจบแล้วจะ: เข้าใจ symmetric/asymmetric encryption, hash, HMAC, digital signature, key exchange · โครงสร้าง certificate X.509, CA, chain of trust · ขั้นตอนขอ cert (CSR) · CRL/OCSP · รูปแบบไฟล์ PEM/DER/PFX · ใช้ openssl จัดการ cert · ตั้ง internal CA และต่ออายุ cert อัตโนมัติ (ACME) · เข้าใจศัพท์และหัวข้อสอบ **ISC2 CC Domain 5** ที่เกี่ยวกับบทนี้
 
 <!-- glossary:start -->
 
@@ -14,9 +14,11 @@
 | **Hash** | — | ค่าสรุปคงที่ที่คำนวณจากข้อมูล ใช้ตรวจความถูกต้องหรือเลือกลิงก์/เส้นทาง |
 | **Certificate** | — | ใบรับรองดิจิทัลยืนยันตัวตนของเว็บ/เครื่อง |
 | **CA** | Certificate Authority | หน่วยงานออกใบรับรอง (certificate) |
+| **ISC2** | — | องค์กรออกใบรับรองด้านความมั่นคงปลอดภัยไซเบอร์ — CC, SSCP, CISSP |
 | **API** | Application Programming Interface | ช่องทางให้โปรแกรมสั่งงาน/ดึงข้อมูลจากระบบ |
 | **IPsec** | — | ชุด protocol เข้ารหัสระดับ IP ใช้ทำ VPN |
 | **VPN** | Virtual Private Network | อุโมงค์เข้ารหัสผ่านเครือข่ายสาธารณะ |
+| **Authentication** | — | การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง |
 | **802.1X** | — | มาตรฐานยืนยันตัวตนก่อนให้เข้าเครือข่าย (สาย/Wi-Fi) |
 | **EAP-TLS** | — | EAP ที่ใช้ certificate ยืนยันตัวตน (ปลอดภัยที่สุด) |
 | **RADIUS** | — | protocol ยืนยันตัวตนผู้ใช้จาก server กลาง (นิยมกับ Wi-Fi/VPN) |
@@ -29,12 +31,25 @@
 | **AES** | Advanced Encryption Standard | อัลกอริทึมเข้ารหัสมาตรฐาน |
 | **DH** | Diffie-Hellman | วิธีแลกกุญแจลับผ่านช่องทางเปิด |
 | **Protocol** | — | ข้อตกลง/กติกาที่อุปกรณ์ใช้สื่อสารกัน |
+| **Non-repudiation** | — | การป้องกันไม่ให้ปฏิเสธภายหลังว่าไม่ได้ทำ เช่น ด้วย digital signature |
 | **DNS** | Domain Name System | ระบบแปลงชื่อโดเมนเป็น IP |
 | **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย |
 | **OCSP** | Online Certificate Status Protocol | ตรวจว่าใบรับรองถูกเพิกถอนหรือไม่ |
 | **TLS** | Transport Layer Security | การเข้ารหัสการเชื่อมต่อ (รุ่นใหม่ของ SSL) |
 | **Kubernetes** | — | ระบบจัดการ container จำนวนมากอัตโนมัติ |
+| **Data at rest** | — | ข้อมูลที่ถูกเก็บอยู่ในสื่อบันทึก |
+| **FDE** | Full Disk Encryption | เข้ารหัสทั้งดิสก์ ป้องกันข้อมูลเมื่อเครื่องหาย |
+| **Data in transit** | — | ข้อมูลที่กำลังส่งผ่านเครือข่าย |
+| **Data in use** | — | ข้อมูลที่กำลังถูกประมวลผลในหน่วยความจำ |
 | **HTTPS** | — | HTTP ที่เข้ารหัสด้วย TLS |
+| **DLP** | Data Loss Prevention | ระบบป้องกันข้อมูลสำคัญรั่วไหล |
+| **Header** | — | ส่วนหัวของข้อมูลที่บอกที่อยู่และวิธีจัดการ |
+| **NIST** | National Institute of Standards and Technology | สถาบันมาตรฐานสหรัฐฯ ผู้ออกเอกสาร SP 800 ด้าน security |
+| **Degaussing** | — | ลบข้อมูลด้วยสนามแม่เหล็กแรงสูง — ใช้กับสื่อแม่เหล็ก ไม่ใช้กับ SSD |
+| **Data remanence** | — | ข้อมูลที่ยังตกค้างในสื่อหลังลบแบบธรรมดา |
+| **VM** | Virtual Machine | เครื่องเสมือนที่รันบน hypervisor |
+| **Cloud** | — | บริการ server/เครือข่าย/ซอฟต์แวร์ผ่านอินเทอร์เน็ตแบบจ่ายตามใช้ |
+| **Sanitization** | — | การทำให้สื่อไม่มีข้อมูลเหลือ — Clear / Purge / Destroy |
 | **NAC** | Network Access Control | ระบบควบคุมว่าใคร/อุปกรณ์อะไรเข้าเครือข่ายได้ |
 | **Zero Trust** | — | แนวคิดไม่ไว้ใจโดยปริยาย ตรวจสอบทุกครั้ง |
 
@@ -46,7 +61,7 @@
 
 ใช้แทบทุกวันในงาน:
 - **HTTPS/TLS** (เว็บ, หน้า admin ของอุปกรณ์, API *(Application Programming Interface: ช่องทางให้โปรแกรมสั่งงาน/ดึงข้อมูลจากระบบ)*)
-- **IPsec *(ชุด protocol เข้ารหัสระดับ IP ใช้ทำ VPN)* VPN** (cert-based authentication)
+- **IPsec *(ชุด protocol เข้ารหัสระดับ IP ใช้ทำ VPN)* VPN** (cert-based authentication *(การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง)*)
 - **802.1X *(มาตรฐานยืนยันตัวตนก่อนให้เข้าเครือข่าย (สาย/Wi-Fi))* EAP-TLS** (cert ของผู้ใช้/เครื่อง และ RADIUS *(protocol ยืนยันตัวตนผู้ใช้จาก server กลาง (นิยมกับ Wi-Fi/VPN))* server)
 - **SSH** (host key, user key)
 - **SSL *(Secure Sockets Layer: ชื่อเดิมของ TLS (รุ่นเก่า เลิกใช้แล้ว))* inspection** บน firewall (CA *(Certificate Authority: หน่วยงานออกใบรับรอง (certificate))* ภายในที่ต้อง deploy ไปทุกเครื่อง)
@@ -113,7 +128,7 @@ hash + **กุญแจลับร่วม** → พิสูจน์ทั�
  ผู้ส่ง: hash(ข้อมูล) → เข้ารหัส hash ด้วย PRIVATE key ของตน = ลายเซ็น
  ผู้รับ: ถอดลายเซ็นด้วย PUBLIC key ของผู้ส่ง → เทียบกับ hash ที่คำนวณเอง → ตรงกัน = ของแท้ ไม่ถูกแก้
 ```
-ให้ **Authentication + Integrity + Non-repudiation** — ใช้ใน certificate *(ใบรับรองดิจิทัลยืนยันตัวตนของเว็บ/เครื่อง)*, code signing, firmware signing
+ให้ **Authentication + Integrity + Non-repudiation** *(การป้องกันไม่ให้ปฏิเสธภายหลังว่าไม่ได้ทำ เช่น ด้วย digital signature)* — ใช้ใน certificate *(ใบรับรองดิจิทัลยืนยันตัวตนของเว็บ/เครื่อง)*, code signing, firmware signing
 
 ---
 
@@ -231,7 +246,70 @@ echo | openssl s_client -connect vpn.company.example:443 -servername vpn.company
 
 ---
 
-## 10. เรื่องที่คนมักเข้าใจผิด
+## 10. ISC2 CC — Data Security: สถานะข้อมูล วงจรชีวิต การจัดชั้น และการทำลาย
+
+> 🎯 ตรงกับ **ISC2 CC Domain 5.1 (Understand data security)**
+
+### เป้าหมายของ Cryptography → เลือกเครื่องมือ
+
+| เป้าหมาย | ใช้อะไร |
+|---|---|
+| **Confidentiality** ความลับ | Encryption (symmetric เช่น AES — เร็ว ใช้เข้ารหัสข้อมูลจำนวนมาก) |
+| **Integrity** ความถูกต้อง | **Hash** (SHA-2, SHA-3) — ทางเดียว ย้อนกลับไม่ได้ |
+| **Authentication** ยืนยันผู้ส่ง | Asymmetric / digital signature |
+| **Non-repudiation** ปฏิเสธไม่ได้ | **Digital signature** = asymmetric + hash |
+
+> 📌 ส่งข้อมูลลับให้ใคร → เข้ารหัสด้วย **public key ของผู้รับ** · เซ็นเอกสาร → ใช้ **private key ของผู้ส่ง**
+
+### Data States — ข้อมูล 3 สถานะ
+
+| สถานะ | ตัวอย่าง | ป้องกันด้วย |
+|---|---|---|
+| **Data at Rest** (เก็บอยู่) | ไฟล์ในดิสก์, backup, มือถือ | **FDE** (Full Disk Encryption), file encryption |
+| **Data in Transit** (กำลังส่ง) | ข้อมูลวิ่งในเครือข่าย | TLS/HTTPS, **VPN** (ครอบทุกแอปพลิเคชัน), IPsec |
+| **Data in Use** (กำลังประมวลผล) | อยู่ใน RAM/CPU | access control เข้ม, memory encryption |
+
+- โน้ตบุ๊กถูกขโมยระหว่างเดินทาง → **FDE**
+- พนักงาน WFH ต้องการปกป้องข้อมูล**ทุกแอป** → **VPN** (HTTPS *(HTTP ที่เข้ารหัสด้วย TLS)* ป้องกันแค่เว็บ)
+- ปกป้องข้อมูล **ทุกสถานะ** และกันข้อมูลรั่วออกองค์กร → **DLP** *(Data Loss Prevention: ระบบป้องกันข้อมูลสำคัญรั่วไหล)*
+
+### Data Lifecycle — วงจรชีวิตข้อมูล
+
+**Create → Store → Use → Share → Archive → Destroy**
+- Create: สร้างใหม่หรือแก้ไข → ควรจัดชั้นข้อมูลตั้งแต่ตอนนี้
+- Archive: ไม่ใช้งานแล้วแต่ต้องเก็บตามระยะเวลา (retention)
+- Destroy: ลบทิ้งอย่างปลอดภัยเมื่อหมดความจำเป็น
+
+### Classification & Labeling — จัดชั้นและติดป้าย
+
+- ตัวอย่างชั้นของภาคเอกชน: **Highly Sensitive → Sensitive → Internal → Public**
+- ข้อมูลบัตรเครดิตลูกค้า = Highly Sensitive · นโยบายภายใน = Internal · ข่าวประชาสัมพันธ์ = Public
+- ชั้นข้อมูลจะกำหนด: ใครเข้าถึงได้ · ต้องเข้ารหัสไหม · เก็บนานเท่าไร · ใช้อย่างไร · ทำลายวิธีไหน
+- **Labeling** = ติดเครื่องหมายให้เห็นชั้นข้อมูลชัดเจน (ชื่อไฟล์, header *(ส่วนหัวของข้อมูลที่บอกที่อยู่และวิธีจัดการ)* เอกสาร, metadata, สติกเกอร์บนสื่อ)
+
+### ทำลายข้อมูลตาม NIST SP 800-88
+
+| วิธี | ทำอย่างไร | สื่อใช้ซ้ำได้? |
+|---|---|---|
+| **Clear** (ล้าง) | เขียนทับข้อมูล | ✅ |
+| **Purge** (กำจัด) | วิธีขั้นสูงกว่า เช่น crypto erase, **degaussing** (สนามแม่เหล็กแรงสูง) | ✅ (degauss แล้ว HDD มักใช้ไม่ได้) |
+| **Destroy** (ทำลาย) | บด หลอม เผา ย่อยทางกายภาพ | ❌ |
+
+> ⚠️ **Format ดิสก์ ≠ ลบข้อมูล** — ยังกู้คืนได้ · ปลอดภัยที่สุดแต่ยังอยากใช้ดิสก์ต่อ → **Purge**
+
+### 🗝️ ศัพท์สอบ
+
+| คำ | ภาษาไทย | จำว่า |
+|---|---|---|
+| Plaintext / Ciphertext | ข้อความต้นฉบับ / ข้อความเข้ารหัส | encrypt: plain → cipher |
+| Data remanence | ข้อมูลตกค้างในสื่อ | เหตุผลที่ต้อง sanitize ก่อนทิ้ง/ส่งต่อ (VM บน cloud ใช้ฮาร์ดแวร์ร่วมกัน → เสี่ยง Confidentiality) |
+| Sanitization | การทำให้สื่อสะอาด | Clear / Purge / Destroy |
+| Retention | ระยะเวลาเก็บรักษา | กำหนดตามกฎหมาย/นโยบาย |
+| Data owner / custodian | เจ้าของข้อมูล / ผู้ดูแลข้อมูล | owner ตัดสินชั้น, custodian (IT) ดูแลตามสั่ง |
+
+---
+
+## 11. เรื่องที่คนมักเข้าใจผิด
 
 | ❌ | ✅ |
 |---|---|
@@ -244,7 +322,7 @@ echo | openssl s_client -connect vpn.company.example:443 -servername vpn.company
 
 ---
 
-## 11. Cheat Sheet
+## 12. Cheat Sheet
 
 ```
 Symmetric (AES-GCM, ChaCha20): เร็ว · ปัญหาแจกกุญแจ
@@ -261,7 +339,7 @@ ACME ต่ออายุอัตโนมัติ · inventory + แจ้�
 
 ---
 
-## 12. แบบทดสอบ 10 ข้อ
+## 13. แบบทดสอบ 10 ข้อ
 
 1. Symmetric กับ asymmetric encryption ต่างกันอย่างไร TLS *(การเข้ารหัสการเชื่อมต่อ (รุ่นใหม่ของ SSL))* ใช้อย่างไหน
 2. Forward secrecy คืออะไร ได้จากอะไร

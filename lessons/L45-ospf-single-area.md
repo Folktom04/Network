@@ -24,6 +24,7 @@
 | **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย |
 | **Protocol** | — | ข้อตกลง/กติกาที่อุปกรณ์ใช้สื่อสารกัน |
 | **Multicast** | — | การส่งถึงกลุ่มเครื่องที่สมัครรับเท่านั้น |
+| **Authentication** | — | การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง |
 | **ECMP** | Equal-Cost Multi-Path | ใช้หลายเส้นทางที่ต้นทุนเท่ากันพร้อมกัน |
 | **Packet** | — | หน่วยข้อมูลที่ Layer 3 (มี IP address) |
 | **LSA** | Link-State Advertisement | ข้อความที่ OSPF แลกกันบอกสภาพลิงก์ |
@@ -49,7 +50,7 @@
 - **Metric *(ค่าต้นทุนของเส้นทาง ยิ่งน้อยยิ่งดี)* = cost** (คำนวณจาก bandwidth *(ความจุสูงสุดของลิงก์ที่ส่งข้อมูลได้ต่อวินาที)*)
 - **AD = 110** · IP *(Internet Protocol: protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย)* protocol *(ข้อตกลง/กติกาที่อุปกรณ์ใช้สื่อสารกัน)* **89** (ไม่ใช่ TCP/UDP)
 - Multicast *(การส่งถึงกลุ่มเครื่องที่สมัครรับเท่านั้น)*: **224.0.0.5** (All OSPF routers) · **224.0.0.6** (All DR/BDR)
-- Converge เร็ว, รองรับ VLSM/summarization, แบ่ง area ได้ (Level 46), authentication, ECMP *(Equal-Cost Multi-Path: ใช้หลายเส้นทางที่ต้นทุนเท่ากันพร้อมกัน)*
+- Converge เร็ว, รองรับ VLSM/summarization, แบ่ง area ได้ (Level 46), authentication *(การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง)*, ECMP *(Equal-Cost Multi-Path: ใช้หลายเส้นทางที่ต้นทุนเท่ากันพร้อมกัน)*
 
 ---
 
@@ -308,7 +309,7 @@ show ip ospf neighbor / interface brief / database · show ip route ospf
 2. ตั้งเองด้วย router-id → IP *(protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย)* สูงสุดของ loopback *(interface เสมือนที่ไม่มีวันล่ม ใช้อ้างอิงอุปกรณ์)* ที่ up → IP สูงสุดของ interface ที่ up
 3. Down → Init → 2-Way → ExStart → Exchange → Loading → Full
 4. MTU *(Maximum Transmission Unit: ขนาด packet ใหญ่สุดที่ส่งได้บนลิงก์)* mismatch
-5. Area ID, subnet/mask, hello/dead interval, authentication, stub flag (+ MTU, RID ไม่ซ้ำ)
+5. Area ID, subnet/mask, hello/dead interval, authentication *(การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง)*, stub flag (+ MTU, RID ไม่ซ้ำ)
 6. Interface priority สูงสุด ถ้าเท่ากัน Router ID สูงสุด — ไม่มี preemption
 7. ไม่ต้องเลือก DR/BDR ขึ้น Full เร็วขึ้น และลด LSA (type 2)
 8. 100 Mbps — ลิงก์ 100M ขึ้นไปได้ cost 1 เท่ากันหมด แยกความเร็วไม่ได้

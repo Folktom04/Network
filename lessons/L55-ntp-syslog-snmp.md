@@ -22,6 +22,7 @@
 | **TLS** | Transport Layer Security | การเข้ารหัสการเชื่อมต่อ (รุ่นใหม่ของ SSL) |
 | **MFA** | Multi-Factor Authentication | การยืนยันตัวตนหลายปัจจัย เช่น รหัส + มือถือ |
 | **UDP** | User Datagram Protocol | protocol ส่งข้อมูลแบบเร็ว ไม่รับประกันการถึง |
+| **Authentication** | — | การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง |
 | **SIEM** | Security Information and Event Management | ระบบรวมและวิเคราะห์ log ด้านความปลอดภัย |
 | **TCP** | Transmission Control Protocol | protocol ส่งข้อมูลแบบเชื่อถือได้ ครบ เรียงลำดับ |
 | **RFC** | Request for Comments | เอกสารมาตรฐานของอินเทอร์เน็ต (IETF) |
@@ -85,7 +86,7 @@
    (Windows ในโดเมน: sync จาก domain controller · PDC emulator sync จากแหล่งภายนอก)
 ```
 - ใช้ **อย่างน้อย 3–4 แหล่ง** เพื่อให้ NTP ตัดแหล่งที่ผิดปกติออกได้ (ถ้ามีแค่ 2 แหล่งที่ไม่ตรงกัน ไม่รู้ว่าเชื่อใคร)
-- ใช้ **authentication** ระหว่างอุปกรณ์กับ NTP ภายใน (ป้องกันการปลอมเวลา) · รุ่นใหม่มี **NTS (Network Time Security)**
+- ใช้ **authentication** *(การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง)* ระหว่างอุปกรณ์กับ NTP ภายใน (ป้องกันการปลอมเวลา) · รุ่นใหม่มี **NTS (Network Time Security)**
 - ตั้ง **timezone** ให้ถูกบนทุกอุปกรณ์ (ไทย UTC+7) หรือใช้ UTC ทั้งหมดแล้วแปลงใน SIEM (ทำให้เทียบข้ามประเทศง่าย)
 
 ```

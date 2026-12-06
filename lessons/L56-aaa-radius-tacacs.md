@@ -1,6 +1,6 @@
 # บทเรียน Level 56 — AAA: RADIUS & TACACS+ (ฉบับละเอียด)
 
-> อ่านจบแล้วจะ: เข้าใจ Authentication / Authorization / Accounting · เลือกระหว่าง RADIUS และ TACACS+ ได้ถูกงาน · ตั้งค่า AAA บน Cisco พร้อม local fallback · กำหนดสิทธิ์ตามบทบาท (privilege/command authorization) · เชื่อมกับ Active Directory · ทำ audit trail ว่าใครแก้อะไร
+> อ่านจบแล้วจะ: เข้าใจ Authentication / Authorization / Accounting · เลือกระหว่าง RADIUS และ TACACS+ ได้ถูกงาน · ตั้งค่า AAA บน Cisco พร้อม local fallback · กำหนดสิทธิ์ตามบทบาท (privilege/command authorization) · เชื่อมกับ Active Directory · ทำ audit trail ว่าใครแก้อะไร · เข้าใจศัพท์และหัวข้อสอบ **ISC2 CC Domain 3** ที่เกี่ยวกับบทนี้
 
 <!-- glossary:start -->
 
@@ -13,6 +13,9 @@
 | **AAA** | Authentication, Authorization, Accounting | ยืนยันตัวตน กำหนดสิทธิ์ และบันทึกการใช้งาน |
 | **RADIUS** | — | protocol ยืนยันตัวตนผู้ใช้จาก server กลาง (นิยมกับ Wi-Fi/VPN) |
 | **TACACS+** | — | protocol ยืนยันตัวตนผู้ดูแลอุปกรณ์และบันทึกคำสั่ง |
+| **Authentication** | — | การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง |
+| **Authorization** | — | การกำหนดสิทธิ์ว่าทำอะไรได้บ้างหลังยืนยันตัวตนแล้ว |
+| **ISC2** | — | องค์กรออกใบรับรองด้านความมั่นคงปลอดภัยไซเบอร์ — CC, SSCP, CISSP |
 | **Certificate** | — | ใบรับรองดิจิทัลยืนยันตัวตนของเว็บ/เครื่อง |
 | **MFA** | Multi-Factor Authentication | การยืนยันตัวตนหลายปัจจัย เช่น รหัส + มือถือ |
 | **Wi-Fi** | — | เครือข่ายไร้สายตามมาตรฐาน IEEE 802.11 |
@@ -26,8 +29,17 @@
 | **Payload** | — | ตัวข้อมูลจริงที่ถูกขนส่ง (ไม่รวม header) |
 | **NAC** | Network Access Control | ระบบควบคุมว่าใคร/อุปกรณ์อะไรเข้าเครือข่ายได้ |
 | **Cloud** | — | บริการ server/เครือข่าย/ซอฟต์แวร์ผ่านอินเทอร์เน็ตแบบจ่ายตามใช้ |
+| **PAM** | Privileged Access Management | ระบบจัดการและบันทึกการใช้บัญชีสิทธิ์สูง |
+| **ISO/IEC 27001** | — | มาตรฐานสากลระบบบริหารความมั่นคงปลอดภัยสารสนเทศ — ISMS |
+| **PCI DSS** | Payment Card Industry Data Security Standard | มาตรฐานความปลอดภัยข้อมูลบัตรชำระเงิน |
 | **SIEM** | Security Information and Event Management | ระบบรวมและวิเคราะห์ log ด้านความปลอดภัย |
 | **NTP** | Network Time Protocol | ตั้งเวลาอุปกรณ์ให้ตรงกัน |
+| **Least privilege** | — | ให้สิทธิ์เท่าที่จำเป็นเท่านั้น |
+| **Separation of Duties** | — | แบ่งงานสำคัญให้หลายคน ไม่ให้คนเดียวทำครบวงจรจนทุจริตได้ |
+| **Need to know** | — | หลักให้เข้าถึงเฉพาะข้อมูลที่งานต้องใช้จริง |
+| **Privilege creep** | — | สิทธิ์สะสมเกินจำเป็นเมื่อย้ายตำแหน่งแล้วไม่ถอนสิทธิ์เดิม |
+| **Accountability** | — | ภาระรับผิดชอบ ติดตามได้ว่าใครทำอะไรจาก log |
+| **Non-repudiation** | — | การป้องกันไม่ให้ปฏิเสธภายหลังว่าไม่ได้ทำ เช่น ด้วย digital signature |
 | **Packet** | — | หน่วยข้อมูลที่ Layer 3 (มี IP address) |
 | **Switch** | — | อุปกรณ์เชื่อมเครื่องในวงเดียวกัน ส่งต่อตาม MAC address (L2) |
 | **NOC** | Network Operations Center | ศูนย์เฝ้าระวังและดูแลเครือข่าย |
@@ -147,7 +159,7 @@ line vty 0 15
 ```
 - **Messages:** Access-Request → **Access-Accept / Access-Reject / Access-Challenge** (สำหรับ MFA/EAP)
 - **Attributes ที่ใช้ส่งสิทธิ์:** `Tunnel-Private-Group-ID` (VLAN), `Filter-Id`/dACL, `Class`, vendor-specific (VSA)
-- **CoA (Change of Authorization, UDP *(User Datagram Protocol: protocol ส่งข้อมูลแบบเร็ว ไม่รับประกันการถึง)* 3799/1700)** — server สั่งเปลี่ยนสิทธิ์ session ที่กำลังใช้อยู่ได้ (เช่น ย้ายเครื่องที่ติดมัลแวร์ไป quarantine)
+- **CoA (Change of Authorization *(การกำหนดสิทธิ์ว่าทำอะไรได้บ้างหลังยืนยันตัวตนแล้ว)*, UDP *(User Datagram Protocol: protocol ส่งข้อมูลแบบเร็ว ไม่รับประกันการถึง)* 3799/1700)** — server สั่งเปลี่ยนสิทธิ์ session ที่กำลังใช้อยู่ได้ (เช่น ย้ายเครื่องที่ติดมัลแวร์ไป quarantine)
 - **Shared secret** ระหว่าง NAS กับ server ต้องตรงกันและเดายาก
 - รายละเอียด 802.1X/NAC อยู่ใน Level 66
 
@@ -180,7 +192,7 @@ aaa accounting dot1x default start-stop group RAD-SERVERS
  2026-11-23 10:15:02 user=somchai device=BKK-CORE-01 priv=15 cmd="interface Vlan20"
  2026-11-23 10:15:09 user=somchai device=BKK-CORE-01 priv=15 cmd="shutdown"        ← เจอสาเหตุ outage
 ```
-- ใช้สืบสวนเหตุการณ์ ("ใครแก้อะไรก่อนระบบล่ม"), ตรวจสอบตามมาตรฐาน (ISO 27001, PCI DSS), เทียบกับ change ticket
+- ใช้สืบสวนเหตุการณ์ ("ใครแก้อะไรก่อนระบบล่ม"), ตรวจสอบตามมาตรฐาน (ISO 27001 *(มาตรฐานสากลระบบบริหารความมั่นคงปลอดภัยสารสนเทศ — ISMS)*, PCI DSS *(Payment Card Industry Data Security Standard: มาตรฐานความปลอดภัยข้อมูลบัตรชำระเงิน)*), เทียบกับ change ticket
 - ส่ง accounting/log เข้า SIEM *(Security Information and Event Management: ระบบรวมและวิเคราะห์ log ด้านความปลอดภัย)* แจ้งเตือนเมื่อมีการใช้ break-glass หรือคำสั่งอันตราย
 
 ---
@@ -203,7 +215,43 @@ debug aaa authentication / debug tacacs                 ! (lab/ช่วง main
 
 ---
 
-## 9. เรื่องที่คนมักเข้าใจผิด
+## 9. ISC2 CC — ประเภทบัญชีผู้ใช้ Least Privilege และ Segregation of Duties
+
+> 🎯 ตรงกับ **ISC2 CC Domain 3.2 (Logical Access Controls)**
+
+### หลักการให้สิทธิ์
+
+- **Least Privilege** — ให้สิทธิ์ **น้อยที่สุดเท่าที่จำเป็น** ต่อการทำงาน
+  - ถ้าพนักงานคิดร้าย ความเสียหายจำกัดอยู่แค่สิทธิ์ของตำแหน่งนั้น (นักบัญชีแก้หน้าเว็บบริษัทไม่ได้)
+  - ถ้าบัญชีถูกขโมย ผู้โจมตีได้สิทธิ์แค่ระดับผู้ใช้ทั่วไป
+- **Segregation / Separation of Duties (SoD)** — ห้ามคนเดียวถือสิทธิ์ 2 อย่างที่รวมกันแล้วทำเรื่องอ่อนไหวได้ เช่น คนออกใบสั่งซื้อ ≠ คนอนุมัติจ่ายเงิน → เป้าหมายหลักคือรักษา **Integrity** และกันทุจริต
+- **Need to Know** *(หลักให้เข้าถึงเฉพาะข้อมูลที่งานต้องใช้จริง)* — มีสิทธิ์แล้วก็ดูเฉพาะข้อมูลที่งานต้องใช้
+- **Privilege creep** *(สิทธิ์สะสมเกินจำเป็นเมื่อย้ายตำแหน่งแล้วไม่ถอนสิทธิ์เดิม)* — สิทธิ์สะสมเมื่อย้ายตำแหน่งแล้วไม่ถอนของเก่า → แก้ด้วย **access review** เป็นระยะ
+
+### ประเภทบัญชี
+
+| ประเภท | ใช้ทำอะไร | ข้อควรระวัง |
+|---|---|---|
+| **User account** | งานประจำวัน | แอดมินก็ต้องใช้บัญชีธรรมดาสำหรับงานทั่วไป |
+| **Administrator / Privileged** | งานที่ต้องสิทธิ์สูง | log ทุกคำสั่ง ยกระดับสิทธิ์เฉพาะตอนใช้ ดูแลด้วย **PAM** |
+| **Guest** | ผู้มาเยือนชั่วคราว เช่น Wi-Fi แขก | จำกัดเวลาและสิทธิ์ แยก VLAN |
+| **Shared / Generic** | หลายคนใช้บัญชีเดียว | ❌ ไม่ควรมี — สืบไม่ได้ว่าใครทำ ทุกคนอ้างได้ว่า "ไม่ใช่ฉัน" (เสีย accountability) |
+| **Service account** | ให้ระบบ/โปรแกรมรัน | สิทธิ์มักสูง ห้าม login แบบ interactive ไม่ให้คนรู้รหัสผ่าน หมุนรหัสอัตโนมัติ |
+
+> 💡 บัญชี shared ทำลาย **Non-repudiation** *(การป้องกันไม่ให้ปฏิเสธภายหลังว่าไม่ได้ทำ เช่น ด้วย digital signature)* และ **Accountability** โดยตรง — ข้อสอบชอบใช้เป็นตัวเลือก
+
+### 🗝️ ศัพท์สอบ
+
+| คำ | ภาษาไทย | จำว่า |
+|---|---|---|
+| PAM | การจัดการบัญชีสิทธิ์สูง | เก็บรหัสแอดมินในตู้เซฟดิจิทัล บันทึก session |
+| Privilege escalation | การยกระดับสิทธิ์ | ผู้โจมตีขยับจาก user → admin |
+| Provisioning / Deprovisioning | สร้าง / ปิดบัญชี | พนักงานลาออกต้องปิดทันที |
+| Access review / Recertification | ทบทวนสิทธิ์ | กัน privilege creep |
+
+---
+
+## 10. เรื่องที่คนมักเข้าใจผิด
 
 | ❌ | ✅ |
 |---|---|
@@ -215,7 +263,7 @@ debug aaa authentication / debug tacacs                 ! (lab/ช่วง main
 
 ---
 
-## 10. Cheat Sheet
+## 11. Cheat Sheet
 
 ```
 AAA = Authentication (ใคร) · Authorization (ทำอะไรได้) · Accounting (ทำอะไรไป)
@@ -231,7 +279,7 @@ RADIUS: Access-Accept + attributes (VLAN/dACL) · CoA เปลี่ยนส�
 
 ---
 
-## 11. แบบทดสอบ 10 ข้อ
+## 12. แบบทดสอบ 10 ข้อ
 
 1. AAA *(ยืนยันตัวตน กำหนดสิทธิ์ และบันทึกการใช้งาน)* ย่อมาจากอะไร แต่ละตัวตอบคำถามอะไร
 2. ทำไมองค์กรควรใช้ AAA server แทน local user ในทุกอุปกรณ์ (3 เหตุผล)

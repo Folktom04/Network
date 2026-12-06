@@ -15,6 +15,7 @@
 | **Zero Trust** | — | แนวคิดไม่ไว้ใจโดยปริยาย ตรวจสอบทุกครั้ง |
 | **EAP** | Extensible Authentication Protocol | กรอบวิธียืนยันตัวตนที่ 802.1X ใช้ |
 | **MAB** | MAC Authentication Bypass | ยืนยันอุปกรณ์ด้วย MAC เมื่อทำ 802.1X ไม่ได้ |
+| **NIST** | National Institute of Standards and Technology | สถาบันมาตรฐานสหรัฐฯ ผู้ออกเอกสาร SP 800 ด้าน security |
 | **Port security** | — | จำกัด MAC ที่อนุญาตให้ต่อพอร์ต |
 | **MAC** | Media Access Control address | หมายเลขประจำการ์ดเครือข่าย 48 บิต |
 | **VLAN** | Virtual LAN | การแบ่ง switch เป็นหลายเครือข่ายเสมือนที่แยกกัน |
@@ -25,20 +26,25 @@
 | **PKI** | Public Key Infrastructure | ระบบออกและจัดการใบรับรองดิจิทัล |
 | **TLS** | Transport Layer Security | การเข้ารหัสการเชื่อมต่อ (รุ่นใหม่ของ SSL) |
 | **RADIUS** | — | protocol ยืนยันตัวตนผู้ใช้จาก server กลาง (นิยมกับ Wi-Fi/VPN) |
+| **Evil twin** | — | AP ปลอมที่ตั้งชื่อ SSID เหมือนของจริงเพื่อหลอกให้เชื่อมต่อ |
 | **AP** | Access Point | อุปกรณ์ปล่อยสัญญาณ Wi-Fi ให้เครื่องเชื่อมต่อ |
 | **Hash** | — | ค่าสรุปคงที่ที่คำนวณจากข้อมูล ใช้ตรวจความถูกต้องหรือเลือกลิงก์/เส้นทาง |
+| **Authentication** | — | การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง |
 | **IP** | Internet Protocol | protocol ที่กำหนดที่อยู่และส่งข้อมูลข้ามเครือข่าย |
 | **DHCP** | Dynamic Host Configuration Protocol | แจก IP และค่าเครือข่ายให้เครื่องอัตโนมัติ |
 | **HTTP** | HyperText Transfer Protocol | protocol ของเว็บ |
 | **Nmap** | — | โปรแกรมสแกนหาเครื่องและ port ที่เปิด |
+| **Authorization** | — | การกำหนดสิทธิ์ว่าทำอะไรได้บ้างหลังยืนยันตัวตนแล้ว |
 | **ACL** | Access Control List | รายการกฎอนุญาต/ปฏิเสธ traffic |
 | **Security Group** | — | firewall ระดับเครื่องบน cloud |
 | **Micro-segmentation** | — | การแบ่งโซนละเอียดถึงระดับแต่ละเครื่อง/แอป |
 | **RFC** | Request for Comments | เอกสารมาตรฐานของอินเทอร์เน็ต (IETF) |
 | **OS** | Operating System | ระบบปฏิบัติการ |
+| **BYOD** | Bring Your Own Device | การใช้อุปกรณ์ส่วนตัวทำงาน |
 | **Firewall** | — | อุปกรณ์/ซอฟต์แวร์กรอง traffic ตามนโยบายความปลอดภัย |
 | **SIEM** | Security Information and Event Management | ระบบรวมและวิเคราะห์ log ด้านความปลอดภัย |
 | **EDR** | Endpoint Detection and Response | ระบบตรวจจับภัยบนเครื่องผู้ใช้/server |
+| **MDM** | Mobile Device Management | ระบบจัดการและบังคับนโยบายอุปกรณ์มือถือ |
 | **Least privilege** | — | ให้สิทธิ์เท่าที่จำเป็นเท่านั้น |
 | **NGFW** | Next-Generation Firewall | firewall ที่ตรวจถึงระดับแอป มี IPS/URL filter |
 | **ZTNA** | Zero Trust Network Access | ให้สิทธิ์เข้าเฉพาะแอปที่อนุญาตหลังตรวจตัวตน/อุปกรณ์ |
@@ -89,7 +95,7 @@ Port security *(จำกัด MAC ที่อนุญาตให้ต่�
 | EAP-TTLS | username/password หรืออื่น ๆ ใน TLS tunnel | ปานกลาง | |
 | EAP-FAST / TEAP | tunnel + หลายวิธี (TEAP รองรับ machine + user chaining) | ดี | TEAP เป็นมาตรฐานใหม่ |
 
-**Machine vs User authentication:** ยืนยันเครื่องตอนบูต (ก่อน login — ให้ GPO/script ทำงาน) แล้วยืนยันผู้ใช้หลัง login (หรือใช้ chaining)
+**Machine vs User authentication *(การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง)*:** ยืนยันเครื่องตอนบูต (ก่อน login — ให้ GPO/script ทำงาน) แล้วยืนยันผู้ใช้หลัง login (หรือใช้ chaining)
 
 ---
 
@@ -280,7 +286,7 @@ CISA pillars: Identity · Devices · Networks · Applications/Workloads · Data
 
 <details><summary><b>เฉลย</b></summary>
 
-1. Supplicant, Authenticator, Authentication server — authentication server (RADIUS) เป็นผู้ตัดสิน
+1. Supplicant, Authenticator, Authentication *(การยืนยันตัวตน — พิสูจน์ว่าเป็นคนนั้นจริง)* server — authentication server (RADIUS) เป็นผู้ตัดสิน
 2. EAP-TLS ใช้ certificate ทั้งสองฝั่ง (ไม่มีรหัสผ่าน); PEAP-MSCHAPv2 ใช้ username/password ภายใน TLS *(Transport Layer Security: การเข้ารหัสการเชื่อมต่อ (รุ่นใหม่ของ SSL))* tunnel
 3. ถ้าไม่ตรวจ ผู้โจมตีตั้ง AP/RADIUS ปลอมแล้วดัก credential (challenge/response hash *(ค่าสรุปคงที่ที่คำนวณจากข้อมูล ใช้ตรวจความถูกต้องหรือเลือกลิงก์/เส้นทาง)*) ไปถอดรหัสได้
 4. อุปกรณ์ที่ไม่มี 802.1X supplicant (printer, กล้อง, IoT) — MAC *(Media Access Control address: หมายเลขประจำการ์ดเครือข่าย 48 บิต)* ปลอมได้ง่าย ต้องใช้ profiling และสิทธิ์จำกัด
