@@ -51,6 +51,7 @@
 6. **ทบทวนแบบเว้นระยะ**: ทุก 10 Level ให้กลับไปทำแบบทดสอบของ Tier ก่อนหน้าอีกรอบ
 
 > 🧪 **ห้องแล็บวง LAN (จำลองในเบราว์เซอร์):** [tools/lan-lab](tools/lan-lab/README.md) — วางอุปกรณ์ เดินสาย แจก IP ดูแพ็กเก็ตวิ่งทีละ hop และฝึกแก้โจทย์ระดับ Easy/Medium/Hard
+> 🎮 **เกมถาม-ตอบ (Quiz Lab):** [tools/quiz-lab](tools/quiz-lab/README.md) — 25 ด่าน (L01–L20 + ISC2 CC 5 Domain) ตอบแล้วมีคำอธิบายทันที เก็บดาวและ XP
 
 > 🎯 **แผนเร่งสอบ CCNA ภายใน ธ.ค. 2569 + แผน Advanced ระดับใช้งานจริง (4 ระดับ):** [CCNA-Dec-2026-plan.md](CCNA-Dec-2026-plan.md)
 
