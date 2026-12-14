@@ -144,6 +144,12 @@ ul.goals li{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:4px}
 ul.goals li .why{grid-column:2;color:var(--bad);font-size:.8rem}
 ul.goals li.ok>span:first-child{color:var(--ok)} ul.goals li.no>span:first-child{color:var(--bad)}
 ul.hints li{background:var(--accent-soft);border-radius:8px;padding:6px 8px}
+.qbrief{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.85rem;line-height:1.5}
+.qbrief summary{cursor:pointer;font-family:var(--display);font-weight:600;color:var(--ink)}
+.qbrief ul{margin:6px 0;padding-left:1.2em;display:flex;flex-direction:column;gap:3px}
+.qbrief .cmds{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.qbrief code{font-family:var(--mono);font-size:.78rem;background:var(--accent-soft);border-radius:6px;padding:1px 6px}
+.qbrief a{color:var(--accent)}
 .win{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.9rem}
 .win b{font-family:var(--display);color:var(--ok)}
 .toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:.88rem;z-index:20;max-width:calc(100% - 32px)}
@@ -233,6 +239,7 @@ ul.hints li{background:var(--accent-soft);border-radius:8px;padding:6px 8px}
           <div id="qCase" hidden style="display:flex;flex-direction:column;gap:8px">
             <div class="ticket"><div class="row" style="justify-content:space-between"><span class="eyebrow" id="qMeta"></span><span class="mono" id="qTimer">00:00</span></div>
               <h2 id="qTitle"></h2><p id="qText" style="margin:0"></p></div>
+            <details class="qbrief" id="qBrief" open><summary>📖 อ่านก่อนลงมือ</summary><div id="qBriefBody"></div></details>
             <div><p class="eyebrow">เป้าหมาย</p><ul class="goals" id="qGoals"></ul></div>
             <ul class="hints" id="qHints"></ul>
             <div class="row"><button class="b pri" id="qCheck">ตรวจคำตอบ</button><button class="b" id="qHint">ขอคำใบ้</button><button class="b" id="qReset">เริ่มโจทย์ใหม่</button><button class="b" id="qBack">← รายการโจทย์</button></div>
@@ -826,11 +833,26 @@ const QUIZ=[
   hints:['เรียงจากขอบเข้ามาข้างใน: ONU → ไฟร์วอลล์ → เราเตอร์ (DHCP) → สวิตช์ → เครื่องผู้ใช้ และ AP สำหรับ Wi-Fi','add firewall FW · add router R1 · add switch SW1 · add ap AP1 · link ONU FW · link FW R1 · link R1 SW1','link SW1 PC1 · link SW1 PC2 · link SW1 PC3 · link SW1 SRV · link SW1 PRN · link AP1 SW1 · link AP1 LT1 wifi · dhcp all'],
   learn:'งานติดตั้งจริงเริ่มจากออกแบบลำดับอุปกรณ์ (ขอบ → แกน → ผู้ใช้) แจก IP ด้วย DHCP ให้ทุกการออกนอกผ่านไฟร์วอลล์ แล้วทดสอบทุกเส้นทางก่อนส่งมอบ พร้อมทำแผนผังและเอกสาร (L40, L92, L95)'}
 ];
+// quest → 'read before you start': k = key concepts, c = commands that help, l = lessons
+const QBRIEF={
+ cable:{k:["อาการ \"เครื่องเดียวเสีย เครื่องอื่นในวงใช้ได้\" ชี้ว่าปัญหาอยู่ที่เครื่องนั้นหรือเส้นทางของมันเอง ไม่ใช่ทั้งระบบ", "ไล่ตาม OSI จากล่างขึ้นบน: ชั้น 1 สายและไฟ LED ที่พอร์ต → ชั้น 3 IP → บริการ", "เครื่องที่สายหลุดจะไม่ได้ IP จาก DHCP และอาจขึ้น 169.254.x.x (APIPA)", "หลังต่อสายใหม่ ต้องให้เครื่องขอ IP ใหม่ด้วย (ในงานจริง: ipconfig /renew)"],c:["show links", "show ip", "link <A> <B>", "dhcp <เครื่อง>", "ping <A> <B>"],l:["L04-cabling-physical", "L30-troubleshooting-methodology"]},
+ subnet:{k:["เครื่องคุยตรงกันได้เมื่ออยู่ network เดียวกัน (ส่วน network ของ IP ตรงกันตาม subnet mask)", "วงในแล็บเป็น 192.168.1.0/24 ใช้ 192.168.1.1–254 ได้ gateway คือ 192.168.1.1", "IP ผิดวงทำให้ ARP หาเพื่อนไม่เจอ และ gateway ที่ตั้งไว้ก็อยู่นอกวง จึงออกเน็ตไม่ได้", "แก้ได้ 2 ทาง: รับ IP จาก DHCP หรือตั้ง static ให้อยู่ในวงและไม่ซ้ำกับใคร"],c:["show ip", "ip <เครื่อง> dhcp", "ip <เครื่อง> <IP> <gateway>", "ping <A> <B>"],l:["L08-ipv4-addressing", "L09-subnetting"]},
+ conflict:{k:["IP ต้องไม่ซ้ำกันในวงเดียวกัน ถ้าซ้ำ ARP จะได้ MAC สลับไปมา แพ็กเก็ตตอบกลับผิดเครื่อง", "อาการ: ใช้ได้บ้างไม่ได้บ้าง สลับกันหลุด และ Windows ขึ้นเตือน IP address conflict", "สาเหตุพบบ่อย: ตั้ง static ซ้ำกัน หรือ static ทับช่วงที่ DHCP แจก", "แนวปฏิบัติ: ใช้ DHCP เป็นหลัก ถ้าต้อง static ให้จองช่วงไว้นอก DHCP pool หรือใช้ DHCP reservation"],c:["show ip", "ip <เครื่อง> dhcp", "ping <A> <B>"],l:["L11-arp", "L15-dhcp"]},
+ nodhcp:{k:["169.254.x.x (APIPA) = เครื่องส่ง DHCP Discover แล้วไม่มีใครตอบ จึงตั้ง IP ให้ตัวเอง", "เครื่องที่ได้ APIPA คุยกันเองในสวิตช์เดียวกันได้ แต่ออกนอกวงไม่ได้เพราะไม่มี gateway", "DHCP Discover เป็น broadcast ต้องไปถึงเราเตอร์/DHCP server ผ่านสายที่ต่อถึงกัน", "ไล่จากเครื่อง → สวิตช์ → สาย uplink → ตัวแจก DHCP"],c:["show links", "show ip", "link <A> <B>", "dhcp all"],l:["L15-dhcp"]},
+ firewall:{k:["อาการ \"ในวงปกติ ออกนอกไม่ได้\" แปลว่าสายและ IP ภายในใช้ได้ ปัญหาอยู่ที่ขอบเครือข่าย", "อุปกรณ์ขอบ: เราเตอร์ → ไฟร์วอลล์ → โมเด็ม/ONU → อินเทอร์เน็ต", "ไฟร์วอลล์อนุญาตหรือบล็อก traffic ตามกฎ ถ้ามีคนแก้กฎ ทุกเครื่องจะได้รับผลพร้อมกัน", "ทุกครั้งที่แก้กฎ ควรมี change record และทดสอบหลังแก้"],c:["fw <ไฟร์วอลล์> <internet|ping> <on|off>", "ping <A> NET", "show links"],l:["L62-firewall-ngfw", "L53-acl"]},
+ ports:{k:["ฮับ (L1) ส่งทุกอย่างไปทุกพอร์ต ทุกเครื่องแย่งกันใช้สาย (collision domain เดียว)", "สวิตช์ (L2) เรียนรู้ MAC แล้วส่งเฉพาะพอร์ตปลายทาง เร็วกว่าและปลอดภัยกว่า", "พอร์ตไม่พอ แก้ด้วยการเพิ่มสวิตช์แล้วต่อ uplink เข้าอุปกรณ์ที่มีพอร์ตว่าง", "อุปกรณ์ในแล็บมีจำนวนพอร์ตจำกัดเหมือนของจริง แตะอุปกรณ์เพื่อดูพอร์ตที่ใช้"],c:["add switch <ชื่อ>", "link <A> <B>", "dhcp <เครื่อง>", "show links"],l:["L05-network-devices"]},
+ wifi:{k:["แอคเซสพอยต์ (AP) ทำหน้าที่แค่ปล่อยสัญญาณและส่งต่อไปยัง LAN ไม่ได้แจก IP เอง", "\"ต่อ Wi-Fi ติดแต่ไม่มีเน็ต\" มักแปลว่าเชื่อมชั้น 2 ได้ แต่ไม่ได้ IP หรือออกนอกวงไม่ได้", "AP ต้องมีสาย uplink เข้าสวิตช์หรือเราเตอร์ของวงหลัก เครื่องไร้สายจึงได้ IP จาก DHCP", "ต่างจากเราเตอร์ไร้สาย (wrouter) ที่มีทั้ง AP + router + DHCP ในตัว"],c:["show links", "show ip", "link <A> <B>", "dhcp all"],l:["L51-wireless-basics", "L15-dhcp"]},
+ outage:{k:["ปัญหาจริงมักซ้อนกันหลายจุด แก้จุดแรกได้แล้วยังไม่ผ่าน อย่าเพิ่งสรุปว่าแก้ผิด", "ไล่ทีละชั้น: สาย (show links) → IP (show ip) → นโยบาย/กฎไฟร์วอลล์", "เส้นทางออกเน็ตในแล็บ: เครื่อง → สวิตช์ → เราเตอร์ → ไฟร์วอลล์ → ONU → อินเทอร์เน็ต", "เปรียบเทียบกับแผนผังเดิมก่อนย้ายอุปกรณ์ ช่วยหาสายที่ต่อผิด/ขาด"],c:["show links", "show ip", "link <A> <B>", "ip <เครื่อง> dhcp", "fw <ไฟร์วอลล์> <internet|ping> <on|off>"],l:["L30-troubleshooting-methodology", "L17-nat-pat"]},
+ branch:{k:["แต่ละสาขาเป็นคนละ subnet มีเราเตอร์ของตัวเองเป็น gateway", "คุยข้ามวงต้องมีเส้นทางระหว่างเราเตอร์ (routing) ในงานจริงใช้วงจร WAN/MPLS หรือ IPsec VPN", "private IP (192.168.x.x) ส่งข้ามอินเทอร์เน็ตตรงๆ ไม่ได้ ในแล็บจึงใช้สาย WAN ตรงแทน", "ห้ามคัดลอก IP/gateway จากอีกวงมาใช้ เครื่องจะอยู่ผิดวงและหา gateway ไม่เจอ"],c:["show ip", "show links", "link <A> <B> fiber", "ip <เครื่อง> dhcp", "ping <A> <B>"],l:["L41-routing-table-static", "L57-wan-technologies", "L58-ipsec-site-to-site"]},
+ guest:{k:["แขกต้องอยู่คนละวง (segment) กับเซิร์ฟเวอร์และเครื่องพนักงาน ใช้ได้แค่อินเทอร์เน็ต", "AP ที่เสียบในสวิตช์ภายใน = แขกอยู่วงเดียวกับเซิร์ฟเวอร์ เข้าถึงทุกอย่างได้", "งานจริงใช้ VLAN แขก + firewall policy (ขาออกเน็ตเท่านั้น) หรือ guest SSID แยก", "แล็บนี้จำลองด้วยเราเตอร์แยกที่ออกเน็ตเอง · ย้ายวงแล้วเครื่องต้องขอ IP ใหม่"],c:["add wrouter <ชื่อ>", "link / unlink <A> <B>", "ip <เครื่อง> dhcp", "ping <A> <B>"],l:["L32-vlan", "L52-wlan-enterprise", "L67-segmentation-dmz"]},
+ redund:{k:["Single Point of Failure (SPOF) = จุดที่เสียจุดเดียวแล้วบริการล่มทั้งหมด", "หา SPOF: ลองตัดสายทีละเส้นในใจ ถ้าเส้นไหนขาดแล้วไปไม่ถึงปลายทาง เส้นนั้นคือ SPOF", "แก้ด้วยเส้นทางสำรอง: สวิตช์มี uplink 2 เส้น เซิร์ฟเวอร์ต่อ 2 สวิตช์ (NIC teaming/LACP)", "เมื่อมีหลายเส้นทาง ต้องเปิด STP กันลูป broadcast (สวิตช์จริงเปิดไว้เป็นค่าเริ่มต้น)", "PC ทั่วไปมีการ์ดแลนพอร์ตเดียว สายของ PC เองจึงไม่นับเป็นเป้าหมายในโจทย์นี้"],c:["show links", "link <A> <B>", "check (ตรวจว่ารอดเมื่อสายขาดทีละเส้น)"],l:["L35-stp", "L37-etherchannel-lacp", "L93-ha-dr"]},
+ design:{k:["ออกแบบจากขอบเข้าข้างใน: อินเทอร์เน็ต → ONU → ไฟร์วอลล์ → เราเตอร์ (DHCP) → สวิตช์ → เครื่องผู้ใช้", "ทุกการออกอินเทอร์เน็ตต้องผ่านไฟร์วอลล์ · โน้ตบุ๊กใช้ Wi-Fi ผ่าน AP ที่ต่อเข้าสวิตช์", "ใช้สวิตช์ ไม่ใช้ฮับ · ให้ทุกเครื่องได้ IP อัตโนมัติจาก DHCP", "ก่อนส่งมอบ ทดสอบทุกเส้นทาง แล้วทำแผนผังและเอกสาร (as-built)"],c:["add <ชนิด> <ชื่อ>", "link <A> <B> [fiber|wifi]", "dhcp all", "show links", "check"],l:["L40-campus-design", "L92-network-design-methodology", "L95-change-itil-documentation"]}
+};
 let curQ=null, qStart=0, qHints=0, qTimerI=null;
 let qDone={}; try{ qDone=JSON.parse(localStorage.getItem('lanlab-quiz')||'{}'); }catch(e){}
 const LVN={e:'ง่าย',m:'กลาง',h:'ยาก',a:'แอดวานซ์'};
 function qList(){ const box=$('#qList'); box.textContent='';
-  const intro=document.createElement('p'); intro.className='sub'; intro.style.fontSize='.82rem'; intro.textContent='เลือกโจทย์ ระบบจะสร้างเครือข่ายที่มีปัญหาให้ แก้ด้วยการเดินสาย ตั้งค่า หรือพิมพ์คำสั่งในเทอร์มินัล แล้วกด "ตรวจคำตอบ"'; box.append(intro);
+  const intro=document.createElement('p'); intro.className='sub'; intro.style.fontSize='.82rem'; intro.textContent='เลือกโจทย์ ระบบจะสร้างเครือข่ายที่มีปัญหาให้ อ่านส่วน 📖 อ่านก่อนลงมือ แล้วแก้ด้วยการเดินสาย ตั้งค่า หรือพิมพ์คำสั่งในเทอร์มินัล แล้วกด "ตรวจคำตอบ"'; box.append(intro);
   QUIZ.forEach(q=>{ const b=document.createElement('button'); b.className='qcard';
     b.innerHTML=`<b>${esc(q.title)}</b><span class="lvl ${q.lv}">${LVN[q.lv]}</span><small>${esc(q.who)}${qDone[q.id]?` · <span class="done-chip">✓ ผ่านแล้ว (${qDone[q.id]})</span>`:''}</small>`;
     b.onclick=()=>startQ(q.id); box.append(b); }); }
@@ -840,6 +862,8 @@ async function startQ(id){
   await runLines(q.setup); macT={}; sel=null; selLink=null; render();
   $('#qList').hidden=true; $('#qCase').hidden=false; $('#qCase').style.display='flex';
   $('#qMeta').textContent=`โจทย์ · ${LVN[q.lv]} · ผู้แจ้ง: ${q.who}`; $('#qTitle').textContent=q.title; $('#qText').textContent=q.text;
+  const qb=QBRIEF[q.id]; $('#qBrief').hidden=!qb; $('#qBrief').open=true;
+  if(qb) $('#qBriefBody').innerHTML=`<p class="eyebrow" style="margin:6px 0 0">ความรู้ที่ต้องใช้</p><ul>${qb.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="eyebrow" style="margin:0">คำสั่งที่ช่วยได้</p><div class="cmds">${qb.c.map(x=>`<code>${esc(x)}</code>`).join('')}</div><p class="sub" style="font-size:.78rem;margin:4px 0 0">อ่านเพิ่ม: ${qb.l.map(f=>`<a href="https://github.com/Folktom04/Network/blob/main/lessons/${f}.md" target="_blank" rel="noopener">${f.split('-')[0]}</a>`).join(' · ')} · อ่านจบแล้วกดหัวข้อเพื่อพับเก็บ</p>`;
   $('#qHints').textContent=''; $('#qResult').textContent=''; $('#qHint').disabled=false; $('#qHint').textContent=`ขอคำใบ้ (0/${q.hints.length})`;
   drawGoals(null);
   qStart=Date.now(); clearInterval(qTimerI); qTimerI=setInterval(()=>{ const s2=Math.floor((Date.now()-qStart)/1000); $('#qTimer').textContent=String(Math.floor(s2/60)).padStart(2,'0')+':'+String(s2%60).padStart(2,'0'); },1000);

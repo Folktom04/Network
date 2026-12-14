@@ -72,6 +72,17 @@ h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08;letter-spacing:-.02em;margi
 .big{font:700 clamp(44px,8vw,72px)/1 "IBM Plex Mono",monospace;margin:8px 0}
 .stars3{font-size:40px;letter-spacing:6px;color:var(--org)}
 .stars3 .off{color:var(--line)}
+.brief h2{margin:0 0 4px;font-size:clamp(22px,2.8vw,28px);line-height:1.25}
+.brief .lead{color:var(--mute);margin:0 0 14px}
+.brief ol{margin:0 0 16px;padding-left:1.4em;display:grid;gap:8px}
+.brief ol li::marker{font:700 14px "IBM Plex Mono",monospace;color:var(--blue)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:0 0 14px}
+.terms div{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px;line-height:1.4}
+.terms b{display:block;font-family:"IBM Plex Mono",monospace;font-size:15px}.terms span{font-size:14px;color:var(--mute)}
+.eyb{font:700 13px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mute);margin:0 0 6px;text-transform:uppercase}
+.brief a,.fb a{color:var(--blue)}
+.bk{margin-top:10px;font-size:15px}.bk summary{cursor:pointer;font-weight:700;color:var(--ink)}.bk ul{margin:6px 0 0;padding-left:1.2em}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}.btns .next{margin-top:0}
 .foot{font-size:13px;color:var(--mute);margin-top:22px}
 @media(max-width:760px){.ports{grid-template-columns:repeat(5,minmax(0,1fr))}.modes{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.port{transition:none}}
@@ -82,7 +93,7 @@ h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08;letter-spacing:-.02em;margi
   <header class="wrap">
     <div>
       <h1>ห้องเกมถาม-ตอบ เน็ตเวิร์ก</h1>
-      <p class="sub">กดพอร์ตเพื่อเข้าด่าน · ด่านละ 4 ข้อ · ตอบแล้วมีคำอธิบายทันที</p>
+      <p class="sub">กดพอร์ตเพื่อเข้าด่าน · อ่านสรุปก่อนเล่น · ด่านละ 4 ข้อ · ตอบแล้วมีคำอธิบายทันที</p>
     </div>
     <div class="stats" aria-live="polite">
       <div class="stat"><b id="xp">0</b><span>XP</span></div>
@@ -101,7 +112,7 @@ h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08;letter-spacing:-.02em;margi
       <button class="mode" id="mWrong" type="button"><b>🔁 ทบทวนข้อที่ผิด</b><span id="wrongN">ยังไม่มีข้อที่ผิด</span></button>
       <button class="mode" id="mReset" type="button"><b>↺ เริ่มใหม่ทั้งหมด</b><span>ล้างดาว XP และข้อที่ผิด</span></button>
     </div>
-    <p class="hint">พอร์ตบนแถว L01–L20 = พื้นฐานเครือข่าย · พอร์ต uplink CC1–CC5 = หัวข้อสอบ ISC2 CC ทั้ง 5 Domain · ความคืบหน้าบันทึกในเบราว์เซอร์เครื่องนี้</p>
+    <p class="hint">ทุกด่านมีหน้า 📖 อ่านก่อนเล่น (ประเด็นสำคัญ + ศัพท์ + ลิงก์บทเรียน) · พอร์ตบนแถว L01–L20 = พื้นฐานเครือข่าย · พอร์ต uplink CC1–CC5 = หัวข้อสอบ ISC2 CC ทั้ง 5 Domain · ความคืบหน้าบันทึกในเบราว์เซอร์เครื่องนี้</p>
   </div>
 </section>
 
@@ -121,6 +132,59 @@ h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08;letter-spacing:-.02em;margi
 <script>
 {
 const STAGES=[["L01","พื้นฐานเครือข่าย"],["L02","OSI Model"],["L03","TCP/IP Model"],["L04","สายและ Physical"],["L05","อุปกรณ์เครือข่าย"],["L06","เลขฐาน 2/16"],["L07","MAC & Ethernet"],["L08","IPv4"],["L09","Subnetting"],["L10","VLSM & CIDR"],["L11","ARP"],["L12","ICMP / ping"],["L13","TCP"],["L14","UDP & Ports"],["L15","DHCP"],["L16","DNS"],["L17","NAT / PAT"],["L18","IPv6"],["L19","SLAAC & NDP"],["L20","HTTPS & TLS"],["CC1","Security Principles"],["CC2","BC / DR / IR"],["CC3","Access Controls"],["CC4","Network Security"],["CC5","Security Operations"]];
+// stage → brief read before playing: p = key points, t = [term, meaning], l = lesson files
+const BRIEF={
+L01:{p:["เครือข่าย = อุปกรณ์ตั้งแต่ 2 เครื่องขึ้นไปที่เชื่อมกันเพื่อแชร์ข้อมูลและทรัพยากร","แบ่งตามขนาด: PAN (รอบตัว) → LAN (อาคาร/บ้าน) → MAN (เมือง) → WAN (ข้ามเมือง/ประเทศ อินเทอร์เน็ตคือ WAN ที่ใหญ่ที่สุด)","Topology: Star (ทุกเครื่องเข้าอุปกรณ์กลาง พบมากที่สุด) · Bus · Ring · Mesh (ต่อหลายเส้น ทนทานแต่แพง)","Bandwidth = ความจุสูงสุดของท่อ · Throughput = ที่ส่งได้จริง (มักน้อยกว่า)","Latency = เวลาเดินทางของข้อมูล · Jitter = ความแปรปรวนของ latency (สำคัญกับเสียง/วิดีโอ)"],
+ t:[["LAN","เครือข่ายในพื้นที่เดียว"],["WAN","เครือข่ายระยะไกลเชื่อมหลายพื้นที่"],["Topology","รูปแบบการต่อเชื่อม"],["Latency","เวลาหน่วง (ms)"]],l:["L01-network-basics"]},
+L02:{p:["OSI มี 7 ชั้น จากล่างขึ้นบน: 1 Physical · 2 Data Link · 3 Network · 4 Transport · 5 Session · 6 Presentation · 7 Application","ท่องจำ (บน→ล่าง): All People Seem To Need Data Processing","อุปกรณ์ประจำชั้น: Hub = L1 · Switch = L2 (MAC) · Router = L3 (IP) · Firewall ทั่วไป L3–L4 (NGFW ถึง L7)","PDU แต่ละชั้น: L1 bit → L2 frame → L3 packet → L4 segment (TCP) / datagram (UDP) → L5–7 data","L6 Presentation = แปลงรูปแบบ เข้ารหัส บีบอัด · L5 Session = เปิด/รักษา/ปิดการสื่อสาร"],
+ t:[["OSI","แบบจำลองอ้างอิง 7 ชั้น"],["PDU","หน่วยข้อมูลของแต่ละชั้น"],["Frame","ข้อมูลชั้น 2 มี MAC"],["Packet","ข้อมูลชั้น 3 มี IP"]],l:["L02-osi-model"]},
+L03:{p:["TCP/IP คือแบบจำลองที่ใช้งานจริง มี 4 ชั้น: Link · Internet · Transport · Application","เทียบ OSI: Link = L1–2 · Internet = L3 · Transport = L4 · Application = L5–7","Encapsulation = ตอนส่ง ข้อมูลไหลลงล่างและถูกห่อ header เพิ่มทีละชั้น · ฝั่งรับแกะออก (Decapsulation)","Internet layer มี IP, ICMP · Transport มี TCP, UDP · Application มี HTTP, DNS, DHCP ฯลฯ","บางตำราแยก Link เป็น Physical + Data Link จึงเห็นแบบ 5 ชั้น"],
+ t:[["Encapsulation","การห่อ header ทีละชั้น"],["Header","ข้อมูลควบคุมหน้าข้อมูลจริง"],["Internet layer","ชั้นที่อยู่ของ IP"]],l:["L03-tcp-ip-model"]},
+L04:{p:["Physical layer แปลงบิตเป็นสัญญาณ: ไฟฟ้า (ทองแดง) แสง (fiber) หรือคลื่นวิทยุ (Wi-Fi)","UTP (Cat5e/6/6A) ยาวได้สูงสุด 100 เมตรต่อช่วง เกินกว่านั้นต้องมีอุปกรณ์ทวนสัญญาณ/สวิตช์คั่น","Fiber ไม่ถูกรบกวนจากคลื่นแม่เหล็กไฟฟ้า (EMI) ส่งได้ไกลและเร็ว","Single-mode (แกนเล็ก เลเซอร์) ไปได้หลายสิบกิโลเมตร · Multi-mode (แกนใหญ่) ระยะสั้นในอาคาร","มาตรฐานเข้าหัว T568A / T568B · สาย straight ใช้ทั่วไป อุปกรณ์รุ่นใหม่มี Auto-MDIX"],
+ t:[["UTP","สายทองแดงคู่ตีเกลียวไม่มีชีลด์"],["EMI","คลื่นรบกวนแม่เหล็กไฟฟ้า"],["SMF / MMF","fiber single-mode / multi-mode"]],l:["L04-cabling-physical"]},
+L05:{p:["Hub (L1) ส่งต่อทุกพอร์ต ทุกเครื่องชนกันได้ (collision domain เดียว) ไม่ควรใช้แล้ว","Switch (L2) เรียนรู้ MAC แล้วส่งเฉพาะพอร์ตปลายทาง","Router (L3) เชื่อมต่างวง เลือกเส้นทางตาม IP ปลายทาง และไม่ส่ง broadcast ข้ามวง","Firewall กรอง traffic ตาม rule (อนุญาต/บล็อก) · Access Point ให้เครื่องไร้สายเข้า LAN","Modem/ONU แปลงสัญญาณจากผู้ให้บริการ (ADSL, ไฟเบอร์) เข้ามาเป็น Ethernet"],
+ t:[["Switch","ส่งต่อ frame ตาม MAC table"],["Router","ส่งต่อ packet ข้ามวงตาม IP"],["Firewall","กรอง traffic ตามนโยบาย"],["AP","จุดกระจายสัญญาณไร้สาย"]],l:["L05-network-devices"]},
+L06:{p:["ค่าประจำหลักของ 8 บิต: 128 64 32 16 8 4 2 1 (รวม 255)","ฐาน 10 → ฐาน 2: ลบค่าประจำหลักจากซ้ายไปขวา หลักไหนลบได้ใส่ 1","ฐาน 16 ใช้ 0–9 และ A–F (A=10 … F=15) 1 หลักฐาน 16 = 4 บิต","ค่า mask ที่ต้องจำ: 128 · 192 · 224 · 240 · 248 · 252 · 254 · 255","1 octet = 8 บิต ค่า 0–255 · IPv4 = 4 octet = 32 บิต"],
+ t:[["Binary","เลขฐาน 2"],["Hex","เลขฐาน 16"],["Octet","กลุ่ม 8 บิต"]],l:["L06-binary-hex"]},
+L07:{p:["MAC address ยาว 48 บิต เขียนเป็นเลขฐาน 16 จำนวน 12 หลัก เช่น 00:1A:2B:3C:4D:5E","3 ไบต์แรก = OUI (รหัสผู้ผลิต) · 3 ไบต์หลัง = หมายเลขการ์ดที่ผู้ผลิตกำหนด","Broadcast MAC = FF:FF:FF:FF:FF:FF ส่งถึงทุกเครื่องในวง","Ethernet frame: Preamble · MAC ปลายทาง · MAC ต้นทาง · Type · Data · FCS","FCS (CRC) ท้าย frame ใช้ตรวจว่าข้อมูลเสียหรือไม่ ถ้าไม่ตรงจะทิ้ง frame"],
+ t:[["MAC","ที่อยู่ฮาร์ดแวร์ของการ์ดเครือข่าย"],["OUI","รหัสผู้ผลิต 24 บิตแรก"],["FCS","ค่าตรวจความถูกต้องท้าย frame"]],l:["L07-mac-ethernet"]},
+L08:{p:["IPv4 ยาว 32 บิต แบ่ง 4 octet เช่น 192.168.1.10","Private IP (ใช้ภายใน ออกเน็ตต้องผ่าน NAT): 10.0.0.0/8 · 172.16.0.0–172.31.255.255 · 192.168.0.0/16","127.0.0.1 = loopback (ตัวเครื่องเอง) · 169.254.x.x = APIPA (หา DHCP ไม่เจอ)","IP ประกอบด้วยส่วน network + ส่วน host แบ่งด้วย subnet mask","เครื่องจะคุยตรงได้เฉพาะในวงเดียวกัน ออกนอกวงต้องผ่าน default gateway"],
+ t:[["Private IP","IP ที่ใช้ภายในองค์กร"],["APIPA","IP 169.254 ที่ตั้งเองเมื่อไม่มี DHCP"],["Default gateway","router ที่ใช้ออกนอกวง"]],l:["L08-ipv4-addressing"]},
+L09:{p:["จำนวน host ใช้ได้ = 2^(บิต host) − 2 (หัก network address และ broadcast)","/24 = 254 host · /25 = 126 · /26 = 62 · /27 = 30 · /28 = 14 · /29 = 6 · /30 = 2","Block size = 256 − ค่า mask ของ octet ที่ถูกแบ่ง เช่น /26 → 256−192 = 64 (วง .0 .64 .128 .192)","หาวงของ IP: ดูว่า IP อยู่ในช่วงไหนของ block size → network = ต้นช่วง, broadcast = ท้ายช่วง","/30 เหมาะกับลิงก์ router ต่อ router (ใช้ 2 IP)"],
+ t:[["Subnet","วงย่อยที่แบ่งจากวงใหญ่"],["Prefix (/n)","จำนวนบิตส่วน network"],["Block size","ระยะห่างระหว่างวง"]],l:["L09-subnetting"]},
+L10:{p:["CIDR = เขียนขนาดวงด้วย /n แทน class เดิม","VLSM = ใช้ subnet ขนาดต่างกันในองค์กรเดียว (วงใหญ่ให้แผนกคนเยอะ /30 ให้ลิงก์) ประหยัด IP","แบ่ง VLSM: เรียงจากวงที่ต้องการ host มากสุดก่อน แล้วจัดไล่ลงมา","Summarization = รวมหลายวงที่ติดกันเป็น route เดียว: นับจำนวนวง (2^n) แล้วลด prefix ลง n บิต","ข้อดีของ summarization: routing table เล็กลง และ route ภายในที่ขึ้น-ลงไม่กระทบภายนอก"],
+ t:[["CIDR","Classless Inter-Domain Routing"],["VLSM","subnet ขนาดไม่เท่ากัน"],["Summarization","รวม route หลายวงเป็นวงเดียว"]],l:["L10-vlsm-cidr-summarization"]},
+L11:{p:["ARP หา MAC จาก IP ในวงเดียวกัน (ก่อนส่ง frame ต้องรู้ MAC ปลายทาง)","ARP request ส่งแบบ broadcast ('ใครมี IP นี้?') · ARP reply ตอบแบบ unicast","ถ้าปลายทางอยู่คนละวง เครื่องจะ ARP หา MAC ของ default gateway แทน","ดูตาราง: Windows arp -a · Cisco show ip arp · Linux ip neigh","ARP spoofing = ตอบ ARP ปลอมเพื่อดักข้อมูล ป้องกันด้วย DAI (Dynamic ARP Inspection) ร่วมกับ DHCP snooping"],
+ t:[["ARP","Address Resolution Protocol"],["ARP cache","ตาราง IP ↔ MAC ที่จำไว้"],["DAI","ตรวจ ARP ปลอมบน switch"]],l:["L11-arp"]},
+L12:{p:["ping ใช้ ICMP Echo Request / Echo Reply (ไม่มี port เพราะ ICMP อยู่ L3)","traceroute ส่งแพ็กเก็ตโดยเพิ่ม TTL ทีละ 1 แต่ละ hop ที่ TTL หมดจะตอบ ICMP Time Exceeded","Windows ใช้ tracert · Linux/macOS ใช้ traceroute","'Request timed out' ไม่ได้แปลว่าเครื่องปิดเสมอ firewall อาจบล็อก ICMP อยู่","ไล่ปัญหา: ping 127.0.0.1 → ping IP ตัวเอง → ping gateway → ping IP ภายนอก → ping ชื่อโดเมน"],
+ t:[["ICMP","protocol แจ้งสถานะ/ข้อผิดพลาดของ IP"],["TTL","จำนวน hop ที่เหลือก่อนถูกทิ้ง"],["Hop","router หนึ่งตัวบนเส้นทาง"]],l:["L12-icmp-ping-traceroute"]},
+L13:{p:["TCP = connection-oriented รับประกันการส่งถึง เรียงลำดับ และส่งซ้ำเมื่อหาย","เปิดการเชื่อมต่อด้วย 3-way handshake: SYN → SYN-ACK → ACK","ปิดแบบปกติด้วย FIN · ตัดทันทีด้วย RST (เช่นต่อ port ที่ปิดอยู่)","Sequence/ACK number ใช้เรียงลำดับและยืนยันการรับ","Window size = flow control บอกว่ารับได้อีกเท่าไรก่อนต้องรอ ACK"],
+ t:[["Handshake","ขั้นตอนเปิดการเชื่อมต่อ"],["SYN / ACK / FIN / RST","flag ควบคุมการเชื่อมต่อ"],["Window","ปริมาณข้อมูลที่ส่งได้ก่อนรอ ACK"]],l:["L13-tcp"]},
+L14:{p:["UDP = connectionless ไม่ยืนยันการส่ง เร็วและเบา เหมาะกับ DNS, VoIP, วิดีโอสด","Port ที่ต้องจำ: 20/21 FTP · 22 SSH · 23 Telnet · 25 SMTP · 53 DNS · 67/68 DHCP · 80 HTTP · 123 NTP · 161 SNMP · 443 HTTPS · 3389 RDP","Telnet / HTTP / FTP ส่งข้อมูลไม่เข้ารหัส ใช้ SSH / HTTPS / SFTP แทน","ช่วง port: Well-known 0–1023 · Registered 1024–49151 · Dynamic/Ephemeral 49152–65535","การเชื่อมต่อหนึ่งเส้นระบุด้วย IP ต้นทาง + port ต้นทาง + IP ปลายทาง + port ปลายทาง + protocol"],
+ t:[["UDP","User Datagram Protocol"],["Port","หมายเลขแยกบริการบนเครื่อง"],["Ephemeral port","port ชั่วคราวฝั่ง client"]],l:["L14-udp-ports"]},
+L15:{p:["DHCP แจก IP, subnet mask, gateway, DNS ให้เครื่องอัตโนมัติ","4 ขั้น DORA: Discover (broadcast) → Offer → Request → Acknowledge","ใช้ UDP 67 (server) และ 68 (client)","client กับ server อยู่คนละวง ต้องตั้ง DHCP relay (ip helper-address) บน router","DHCP snooping บน switch กำหนดพอร์ต trusted กัน DHCP server ปลอม"],
+ t:[["DHCP","Dynamic Host Configuration Protocol"],["Lease","ระยะเวลาเช่า IP"],["Relay","ส่งต่อคำขอ DHCP ข้ามวง"]],l:["L15-dhcp"]},
+L16:{p:["DNS แปลงชื่อโดเมนเป็น IP ใช้ port 53 (UDP ทั่วไป · TCP เมื่อคำตอบใหญ่หรือ zone transfer)","Record หลัก: A = IPv4 · AAAA = IPv6 · CNAME = ชื่อแฝง · MX = mail server · PTR = IP → ชื่อ · NS · TXT","ลำดับถาม: cache ในเครื่อง → resolver → root → TLD (.com) → authoritative","ทดสอบด้วย nslookup (Windows) หรือ dig (Linux)","DNS poisoning = ใส่คำตอบปลอมลง cache ป้องกันด้วย DNSSEC (ลายเซ็นดิจิทัล)"],
+ t:[["Resolver","เซิร์ฟเวอร์ที่ถาม DNS แทนเครื่องเรา"],["Record","ข้อมูลแต่ละรายการใน zone"],["DNSSEC","การเซ็นรับรองคำตอบ DNS"]],l:["L16-dns"]},
+L17:{p:["NAT แปลง private IP เป็น public IP เพราะ IPv4 ไม่พอ และ private IP ใช้บนอินเทอร์เน็ตไม่ได้","Static NAT = 1 ต่อ 1 · Dynamic NAT = ใช้จาก pool · PAT (NAT overload) = หลายเครื่องใช้ public IP เดียว แยกด้วย port","ให้คนภายนอกเข้าเซิร์ฟเวอร์ภายใน ใช้ Static NAT / Port forwarding (DNAT)","ศัพท์ Cisco: inside local (IP จริงภายใน) · inside global (IP ที่ภายนอกเห็น)","NAT ซ่อน IP ภายในได้ แต่ไม่ใช่ firewall ยังต้องมี firewall policy"],
+ t:[["NAT","Network Address Translation"],["PAT","NAT ที่แยกด้วยหมายเลข port"],["DNAT","แปลงปลายทางขาเข้า (port forward)"]],l:["L17-nat-pat"]},
+L18:{p:["IPv6 ยาว 128 บิต เขียนเป็นฐาน 16 จำนวน 8 กลุ่ม กลุ่มละ 16 บิต คั่นด้วย :","ย่อ: ตัด 0 นำหน้าในแต่ละกลุ่ม และใช้ :: แทนกลุ่ม 0 ที่ติดกันได้ครั้งเดียว","ประเภท: Global unicast 2000::/3 · Link-local fe80::/10 · Unique local fc00::/7 · Multicast ff00::/8","Loopback = ::1 · ไม่มี broadcast ใช้ multicast แทน (ff02::1 = ทุกเครื่องในลิงก์)","subnet ปกติของ LAN คือ /64"],
+ t:[["Link-local","address ใช้ในลิงก์เดียว (fe80::)"],["Global unicast","address สาธารณะของ IPv6"],["Multicast","ส่งถึงกลุ่มที่สมัครรับ"]],l:["L18-ipv6-basics"]},
+L19:{p:["SLAAC: เครื่องสร้าง IPv6 เองจาก prefix ที่ router ประกาศใน RA (Router Advertisement)","NDP (ICMPv6) ทำหน้าที่แทน ARP: Neighbor Solicitation / Neighbor Advertisement","RS = เครื่องขอ RA · RA = router ประกาศ prefix และ gateway","DHCPv6 มีแบบ stateful (แจก address) และ stateless (แจกแค่ DNS ฯลฯ ใช้คู่ SLAAC)","Dual-stack = รัน IPv4 และ IPv6 พร้อมกัน เป็นวิธีย้ายระบบที่พบมากที่สุด"],
+ t:[["SLAAC","ตั้ง address อัตโนมัติแบบไม่มีสถานะ"],["NDP","Neighbor Discovery Protocol"],["RA / RS","Router Advertisement / Solicitation"]],l:["L19-ipv6-slaac-ndp"]},
+L20:{p:["HTTP (80) ไม่เข้ารหัส · HTTPS = HTTP บน TLS (443)","TLS ให้ 3 อย่าง: เข้ารหัส (confidentiality) · ตรวจว่าข้อมูลไม่ถูกแก้ (integrity) · ยืนยันตัวตนเซิร์ฟเวอร์ด้วย certificate","Handshake: ตกลง cipher → เซิร์ฟเวอร์ส่ง certificate → แลกกุญแจ (asymmetric) → ส่งข้อมูลด้วยกุญแจ symmetric","Certificate ต้องออกโดย CA ที่เครื่องเชื่อถือ ตรงชื่อโดเมน และยังไม่หมดอายุ","รหัสสถานะ HTTP: 2xx สำเร็จ · 3xx redirect · 4xx ฝั่ง client ผิด (404) · 5xx ฝั่ง server ผิด"],
+ t:[["TLS","Transport Layer Security"],["Certificate","ใบรับรองตัวตนของเซิร์ฟเวอร์"],["CA","ผู้ออกใบรับรองที่เชื่อถือได้"]],l:["L20-http-https-tls"]},
+CC1:{p:["CIA Triad: Confidentiality (ความลับ) · Integrity (ไม่ถูกแก้) · Availability (ใช้งานได้เมื่อต้องการ)","IAAA: Identification → Authentication → Authorization → Accountability · Non-repudiation = ปฏิเสธไม่ได้ว่าทำ","ปัจจัยยืนยันตัวตน: สิ่งที่รู้ · สิ่งที่มี · สิ่งที่เป็น (MFA = ต่างประเภทกันอย่างน้อย 2)","Risk = Threat × Vulnerability (× Impact) · การจัดการ: Avoid · Mitigate · Transfer · Accept","Controls: Administrative (นโยบาย) · Technical/Logical · Physical · ลำดับเอกสาร: Policy → Standard → Procedure / Guideline","ISC2 Code of Ethics: ปกป้องสังคม → ซื่อสัตย์ → บริการที่ดีต่อนายจ้าง → พัฒนาวิชาชีพ"],
+ t:[["CIA","Confidentiality · Integrity · Availability"],["Non-repudiation","ปฏิเสธการกระทำไม่ได้"],["Risk appetite","ระดับความเสี่ยงที่องค์กรยอมรับ"]],l:["L61-security-fundamentals"]},
+CC2:{p:["BC (Business Continuity) = ทำให้ธุรกิจเดินต่อระหว่างเหตุ · DR (Disaster Recovery) = กู้ระบบ IT กลับมา","BIA (Business Impact Analysis) ทำก่อน เพื่อรู้ว่าระบบไหนสำคัญ หยุดได้นานแค่ไหน","RPO = ข้อมูลหายได้มากสุดเท่าไร (ย้อนหลัง) · RTO = ต้องกลับมาภายในเวลาเท่าไร","DR site: Hot (พร้อมทันที แพง) · Warm · Cold (แค่สถานที่ ถูกสุด ช้าสุด)","Incident Response: Preparation → Detection & Analysis → Containment, Eradication & Recovery → Post-incident (lessons learned)","Event = เหตุการณ์ใดๆ · Incident = เหตุที่กระทบ CIA · Breach = ข้อมูลรั่วถึงผู้ไม่มีสิทธิ์"],
+ t:[["RPO","Recovery Point Objective"],["RTO","Recovery Time Objective"],["BIA","การวิเคราะห์ผลกระทบทางธุรกิจ"]],l:["L70-incident-response-ddos","L93-ha-dr"]},
+CC3:{p:["Physical access: รั้ว ประตู badge กล้อง CCTV ยาม · mantrap กัน tailgating (เดินตามคนมีสิทธิ์เข้า)","Least privilege = ให้สิทธิ์น้อยที่สุดเท่าที่ต้องใช้ · Separation of duties = แยกคนทำ/คนอนุมัติ · Need to know","DAC = เจ้าของกำหนดสิทธิ์เอง · MAC = ระบบกำหนดตามชั้นความลับ · RBAC = สิทธิ์ตามบทบาท · ABAC = ตามคุณลักษณะ","บัญชี privileged ต้องควบคุมเข้ม · ทบทวนสิทธิ์สม่ำเสมอ ลบสิทธิ์ทันทีเมื่อย้าย/ลาออก (กัน privilege creep)","NAC ตรวจอุปกรณ์ก่อนให้เข้าเครือข่าย"],
+ t:[["Least privilege","สิทธิ์น้อยที่สุดที่จำเป็น"],["RBAC","สิทธิ์ตามบทบาท"],["Tailgating","เดินตามเข้าพื้นที่หวงห้าม"]],l:["L56-aaa-radius-tacacs","L61-security-fundamentals"]},
+CC4:{p:["ทบทวน OSI/TCP-IP และ port สำคัญ (L02, L03, L14) ข้อสอบถามบ่อย","ภัยคุกคาม: DoS/DDoS · MITM · phishing · malware (virus, worm, trojan, ransomware) · side-channel","IDS = ตรวจจับและแจ้งเตือน · IPS = อยู่ในเส้นทางและบล็อกได้ · Firewall กรองตาม rule","แยกวง: DMZ (เซิร์ฟเวอร์ที่ภายนอกเข้าได้) · VLAN · Micro-segmentation · VPN เข้ารหัสการเชื่อมต่อผ่านเน็ต","Cloud: SaaS / PaaS / IaaS · Public / Private / Hybrid / Community · Shared responsibility"],
+ t:[["DMZ","วงกันชนสำหรับเซิร์ฟเวอร์ที่เปิดสู่ภายนอก"],["IDS / IPS","ตรวจจับ / ป้องกันการบุกรุก"],["MITM","ดักกลางทาง"]],l:["L64-ids-ips","L67-segmentation-dmz","L78-cloud-aws-vpc"]},
+CC5:{p:["Symmetric = กุญแจเดียว เร็ว (AES) · Asymmetric = คู่กุญแจ public/private (RSA, ECC) · Hash = ทางเดียวตรวจ integrity (SHA-256)","Digital signature = hash แล้วเซ็นด้วย private key ของผู้ส่ง ให้ integrity + non-repudiation","Data lifecycle: Create → Store → Use → Share → Archive → Destroy · ทำลายด้วย clearing / purging / physical destruction","Logging + SIEM รวมและวิเคราะห์ log · DLP กันข้อมูลรั่ว · Configuration management + baseline + patch","นโยบาย: AUP (การใช้งานที่ยอมรับได้) · BYOD · Password · Change management · Security awareness training"],
+ t:[["Hash","ค่าย่อยทางเดียวของข้อมูล"],["SIEM","ระบบรวมและวิเคราะห์ log"],["DLP","Data Loss Prevention"]],l:["L65-crypto-pki","L68-siem-logging","L95-change-itil-documentation"]}
+};
 // [stage, question, [correct, wrong, wrong, wrong], explanation] — correct answer is always first in data; shuffled on screen
 const Q=[
 ["L01","เครือข่ายภายในอาคารเดียวหรือบ้านหลังเดียว เรียกว่าอะไร",["LAN","WAN","MAN","Internet"],"LAN (Local Area Network) ครอบคลุมพื้นที่จำกัด ส่วน WAN เชื่อมระยะไกลข้ามเมือง/สาขาผ่านผู้ให้บริการ"],
@@ -241,6 +305,19 @@ function home(){
   const w=S.wrong.length;$("wrongN").textContent=w?`${w} ข้อรอทบทวน`:"ยังไม่มีข้อที่ผิด";$("mWrong").disabled=!w;
   $("play").hidden=true;$("home").hidden=false;
 }
+const GH="https://github.com/Folktom04/Network/blob/main/lessons/";
+const lessonLinks=sid=>(BRIEF[sid]?BRIEF[sid].l:[]).map(f=>`<a href="${GH}${f}.md" target="_blank" rel="noopener">${f.split("-")[0]} บทเรียนฉบับละเอียด ↗</a>`).join(" · ");
+function stageQs(sid){return shuffle(QS.filter(q=>q.s===sid).map(q=>q.id))}
+function brief(sid){
+  const t=STAGES.find(s=>s[0]===sid),b=BRIEF[sid];P=null;
+  $("home").hidden=true;$("play").hidden=false;$("stage").textContent=`${sid} ${t[1]}`;$("route").innerHTML="";$("route").style.display="none";
+  $("card").innerHTML=`<div class="brief"><p class="eyb">📖 อ่านก่อนเล่น</p><h2>${esc(sid+" "+t[1])}</h2><p class="lead">อ่านประเด็นสำคัญด้านล่างก่อน แล้วค่อยเริ่มตอบ ${QS.filter(q=>q.s===sid).length} ข้อ</p>
+<p class="eyb">ประเด็นที่ต้องรู้</p><ol>${b.p.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+<p class="eyb">ศัพท์สำคัญ</p><div class="terms">${b.t.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>
+<p class="ref">อ่านเพิ่ม: ${lessonLinks(sid)}</p>
+<div class="btns"><button class="next" id="go" type="button">อ่านแล้ว เริ่มด่าน →</button><button class="back" id="home3" type="button">กลับแผงพอร์ต</button></div></div>`;
+  $("go").onclick=()=>start("stage",stageQs(sid),`${sid} ${t[1]}`);$("home3").onclick=home;$("go").focus();
+}
 function start(kind,ids,title){P={kind,title,ids,i:0,ok:0,ans:null,order:shuffle([0,1,2,3])};show()}
 function route(){
   const box=$("route"),n=P.ids.length,W=box.clientWidth||600,H=96,m=34,step=n>1?(W-2*m)/(n-1):0;
@@ -256,7 +333,7 @@ function route(){
 }
 function show(){
   $("home").hidden=true;$("play").hidden=false;$("stage").textContent=P.title;
-  P.res=P.res||[];
+  P.res=P.res||[];$("route").style.display="";
   if(P.i>=P.ids.length)return result();
   route();
   const q=QS[P.ids[P.i]],ord=P.order,c=$("card");
@@ -265,7 +342,7 @@ function show(){
     h+=`<button class="opt${cls}" type="button" data-o="${oi}" data-k="${KEY[k]}" style="--c:${COL[k]}" ${P.ans!==null?"disabled":""}>${esc(q.o[oi])}</button>`});
   h+="</div>";
   if(P.ans!==null){const ok=P.ans===0;
-    h+=`<div class="fb" style="--c:${ok?"var(--grn)":"var(--bad)"}"><h3>${ok?"ถูกต้อง! +10 XP":"ยังไม่ถูก"}</h3><p>${ok?"":`คำตอบที่ถูกคือ <b>${esc(q.o[0])}</b><br>`}${esc(q.e)}</p><p class="ref">เรื่อง: ${q.s} ${esc((STAGES.find(s=>s[0]===q.s)||[,""])[1])}</p></div><button class="next" id="nx" type="button">${P.i+1<P.ids.length?"ข้อต่อไป →":"ดูผลด่าน →"}</button>`}
+    h+=`<div class="fb" style="--c:${ok?"var(--grn)":"var(--bad)"}"><h3>${ok?"ถูกต้อง! +10 XP":"ยังไม่ถูก"}</h3><p>${ok?"":`คำตอบที่ถูกคือ <b>${esc(q.o[0])}</b><br>`}${esc(q.e)}</p><p class="ref">เรื่อง: ${q.s} ${esc((STAGES.find(s=>s[0]===q.s)||[,""])[1])}</p>${ok||!BRIEF[q.s]?"":`<details class="bk"><summary>📖 ทบทวนสรุปเรื่อง ${q.s}</summary><ul>${BRIEF[q.s].p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="ref">${lessonLinks(q.s)}</p></details>`}</div><button class="next" id="nx" type="button">${P.i+1<P.ids.length?"ข้อต่อไป →":"ดูผลด่าน →"}</button>`}
   c.innerHTML=h;
   c.querySelectorAll(".opt:not(:disabled)").forEach(b=>b.onclick=()=>answer(+b.dataset.o));
   const nx=$("nx");if(nx){nx.onclick=next;nx.focus()}
@@ -282,11 +359,11 @@ function result(){
   const n=P.ids.length,pct=P.ok/n,st=pct===1?3:pct>=.75?2:pct>=.5?1:0;
   if(P.kind==="stage"){const sid=P.title.split(" ")[0];if(st>(S.stars[sid]||0))S.stars[sid]=st;if(st===3)S.xp+=20}
   save();
-  const msg=st===3?"ลิงก์เต็มสปีด! ผ่านด่านแบบไม่พลาด (+20 XP)":st>=1?"ผ่านด่าน ลองอีกรอบเพื่อเก็บให้ครบ 3 ดาว":"แพ็กเก็ตหลุดกลางทาง อ่านบทนี้อีกครั้งแล้วลองใหม่";
-  $("card").innerHTML=`<div class="res"><div class="stars3" aria-label="${st} ดาว">${[1,2,3].map(k=>k<=st?"★":'<span class="off">★</span>').join("")}</div><div class="big">${P.ok}/${n}</div><p>${msg}</p><p class="ref">XP รวม ${S.xp} · ตอบถูกติดกันสูงสุด ${S.best}</p><button class="next" id="again" type="button">เล่นอีกรอบ</button> <button class="back" id="home2" type="button">กลับแผงพอร์ต</button></div>`;
-  $("again").onclick=()=>start(P.kind,shuffle(P.ids),P.title);$("home2").onclick=()=>{P=null;home()};P.done=1;
+  const msg=st===3?"ลิงก์เต็มสปีด! ผ่านด่านแบบไม่พลาด (+20 XP)":st>=1?"ผ่านด่าน ลองอีกรอบเพื่อเก็บให้ครบ 3 ดาว":"แพ็กเก็ตหลุดกลางทาง อ่านสรุปอีกครั้งแล้วลองใหม่";
+  $("card").innerHTML=`<div class="res"><div class="stars3" aria-label="${st} ดาว">${[1,2,3].map(k=>k<=st?"★":'<span class="off">★</span>').join("")}</div><div class="big">${P.ok}/${n}</div><p>${msg}</p><p class="ref">XP รวม ${S.xp} · ตอบถูกติดกันสูงสุด ${S.best}</p><button class="next" id="again" type="button">เล่นอีกรอบ</button> ${P.kind==="stage"&&st<3?`<button class="back" id="rd" type="button">📖 อ่านสรุปอีกครั้ง</button> `:""}<button class="back" id="home2" type="button">กลับแผงพอร์ต</button></div>`;
+  $("again").onclick=()=>start(P.kind,shuffle(P.ids),P.title);if($("rd")){const sid=P.title.split(" ")[0];$("rd").onclick=()=>brief(sid)}$("home2").onclick=()=>{P=null;home()};P.done=1;
 }
-document.addEventListener("click",e=>{const p=e.target.closest(".port");if(!p)return;const sid=p.dataset.s,t=STAGES.find(s=>s[0]===sid);start("stage",shuffle(QS.filter(q=>q.s===sid).map(q=>q.id)),`${sid} ${t[1]}`)});
+document.addEventListener("click",e=>{const p=e.target.closest(".port");if(!p)return;brief(p.dataset.s)});
 document.addEventListener("keydown",e=>{if(!P||$("play").hidden)return;const k="abcd1234".indexOf(e.key.toLowerCase());if(k>=0&&P.ans===null&&P.i<P.ids.length)answer(P.order[k%4]);else if(e.key==="Enter"&&P.ans!==null&&$("nx"))next()});
 $("back").onclick=()=>{P=null;home()};
 $("mRand").onclick=()=>start("mix",shuffle(QS.map(q=>q.id)).slice(0,10),"สุ่มรวม 10 ข้อ");
