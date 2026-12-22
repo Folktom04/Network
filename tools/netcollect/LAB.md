@@ -164,7 +164,7 @@ python -m netcollect lab selftest --topology my-lab.yaml
 ```yaml
 devices:
   - name: ACC-SW-4F
-    kind: cisco_ios               # cisco_ios | aruba_switch | huawei_switch | fortigate | paloalto | printer | linux | ap | phone
+    kind: cisco_ios               # cisco_ios | aruba_switch | huawei_switch | fortigate | paloalto | printer | linux | ap | phone | snmp
     ip: 127.0.10.14               # ต้องเป็น 127.x.x.x และไม่ซ้ำ
     model: C9200L-48P-4X
     serials: [JAE12345678]
@@ -181,6 +181,9 @@ devices:
       bgp: []
       hsrp: []
 ```
+### อุปกรณ์ชนิดอื่น ๆ (ไม่ต้องแก้โค้ด)
+ใช้ `kind: snmp` แล้วใส่ `sys_object_id`, `sys_descr` และ `oids` เอง ดูตัวอย่าง UPS, NAS, กล้อง, ESXi, MikroTik ใน `netcollect/lab/topology-office.yaml` และวิธีใช้ใน [LAB-OFFICE.md](LAB-OFFICE.md)
+
 ### เพิ่มสายเชื่อม (CDP/LLDP)
 ```yaml
 links:

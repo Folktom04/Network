@@ -10,7 +10,7 @@ from netcollect import cli
 from netcollect.discovery import mibs
 from netcollect.lab import LabError, alias_commands, lab_env, load_lab
 from netcollect.lab.cli_outputs import COMMANDS, run_command
-from netcollect.lab.model import cisco_cli_device, fortigate_answers, oid, paloalto_answers
+from netcollect.lab.model import FAULTS, cisco_cli_device, fortigate_answers, oid, paloalto_answers
 
 HAVE_LAB_DEPS = all(importlib.util.find_spec(m) for m in ("pysnmp", "paramiko", "cryptography", "netmiko"))
 
@@ -109,3 +109,36 @@ def test_lab_selftest_end_to_end(tmp_path):
     assert run_selftest(None, tmp_path / "lab") == 0
     assert (tmp_path / "lab" / "inventory.yaml").exists()
     assert (tmp_path / "lab" / "selftest-collect").exists()
+
+
+def test_office_topology_loads_and_generic_kind_is_validated(tmp_path):
+    lab = load_lab("office")
+    assert len({d.kind for d in lab.devices}) >= 8
+    assert lab.sweep == ["127.0.10.0/24", "127.0.20.0/24", "127.0.30.0/24", "127.0.40.0/24"]
+    assert load_lab().sweep == ["127.0.10.0/24"]
+    bad = tmp_path / "t.yaml"
+    bad.write_text("devices:\n  - {name: X, kind: snmp, ip: 127.0.0.2}\n")
+    with pytest.raises(LabError, match="sys_object_id"):
+        load_lab(bad)
+    bad.write_text("devices:\n  - {name: X, kind: linux, ip: 127.0.0.2, fault: haunted}\n")
+    with pytest.raises(LabError, match="unknown fault"):
+        load_lab(bad)
+    assert {d.fault for d in lab.devices if d.fault} == set(FAULTS)
+
+
+@pytest.mark.skipif(not HAVE_LAB_DEPS, reason="lab needs pysnmp, paramiko, cryptography, netmiko")
+def test_office_lab_identifies_every_device_type(tmp_path):
+    import json
+    from netcollect.lab.selftest import run_selftest
+    assert run_selftest("office", tmp_path / "lab") == 0
+    data = json.loads((tmp_path / "lab" / "selftest-discover" / "discovery.json").read_text(encoding="utf-8"))
+    got = {d["sys_name"]: (d["vendor"], d["type"], d["model"], d["serial"], d["version"]) for d in data["devices"]}
+    assert got["WLC-01"] == ("Cisco", "wireless controller", "AIR-CT3504-K9", "FCW2245M0AB", "8.10.185.0")
+    assert got["UPS-DC-01"] == ("APC", "ups", "Smart-UPS 3000 RM", "AS1912123456", "UPS 09.3")
+    assert got["NAS-01"] == ("Synology", "nas", "DS920+", "2040SBRN1234", "DSM 7.2-64570")
+    assert got["ESXI-01"] == ("VMware", "server", "PowerEdge R640", "7XK2LM3", "7.0.3")
+    assert got["SRV-AD-01"][:4] == ("Microsoft", "server", None, None)
+    assert got["SRV-LINUX-01"][:2] == ("Net-SNMP (Linux/Unix)", "server")
+    assert got["CAM-LOBBY-01"] == ("Axis", "camera", "AXIS P3245-V", None, "10.12.213")
+    assert got["BR-RTR-01"] == ("MikroTik", "router", "RB4011iGS+", "HD708ABCDEF", "7.14.3")
+    assert got["PRN-1F"][1] == "printer" and got["AP-2F-01"][1] == "access point"

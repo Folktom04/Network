@@ -10,7 +10,7 @@ Location: `tools/netcollect/` · docs: `README.md` (collect), `DISCOVER.md` (SNM
 ```bash
 cd tools/netcollect
 python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
-python -m pytest -q                                    # all tests must pass (44 at last count)
+python -m pytest -q                                    # all tests must pass (47 at last count)
 
 python -m netcollect list    -i inventory.example.yaml
 python -m netcollect collect -i inventory.example.yaml --mock          # no network needed
@@ -18,6 +18,7 @@ python -m netcollect collect -i inventory.yaml --tag site=CNX --platform fortiga
 python -m netcollect discover --mock --subnet 10.0.10.0/24 --seed 10.0.10.2 --ping --arp
 python -m netcollect discover --snmp-version 3 --subnet 10.0.10.0/24 --seed 10.0.10.2 --max-hops 3 --inventory-out inventory.yaml
 python -m netcollect lab selftest                       # 9 fake devices: SNMP, Cisco SSH, FortiGate/PA HTTPS API → discover → collect
+python -m netcollect lab selftest --topology office    # 24 devices, 11 types, 6 with a deliberate `fault:` + answers.csv, see LAB-OFFICE.md
 python -m netcollect lab start   # then discover --snmp-version 3 --snmp-port 1161 … / collect -i lab-run/inventory.yaml
 ```
 

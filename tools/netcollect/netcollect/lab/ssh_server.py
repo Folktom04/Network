@@ -104,13 +104,14 @@ def start_ssh_servers(lab: Lab, log: list[str]) -> tuple[list[socket.socket], th
     stop = threading.Event()
     sockets = []
     for device in lab.devices:
-        if device.kind != "cisco_ios":
+        if device.kind != "cisco_ios" or device.fault == "offline":
             continue
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         sock.bind((device.ip, port))
         sock.listen(20)
-        threading.Thread(target=_serve, args=(sock, host_key, cisco_cli_device(device), creds, log, stop),
+        threading.Thread(target=_serve, args=(sock, host_key, cisco_cli_device(device),
+                                               (creds[0], "not-" + creds[1]) if device.fault == "wrong_ssh" else creds, log, stop),
                          name=f"ssh-{device.name}", daemon=True).start()
         sockets.append(sock)
     return sockets, stop

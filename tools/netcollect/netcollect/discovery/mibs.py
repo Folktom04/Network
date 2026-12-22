@@ -48,6 +48,9 @@ VENDORS: dict[int, dict[str, Any]] = {
     11: {"vendor": "HP"},
     207: {"vendor": "Allied Telesis"},
     311: {"vendor": "Microsoft"},
+    318: {"vendor": "APC", "model": "1.3.6.1.4.1.318.1.1.1.1.1.1.0",          # PowerNet-MIB
+          "version": "1.3.6.1.4.1.318.1.1.1.1.2.1.0", "serial": "1.3.6.1.4.1.318.1.1.1.1.2.3.0"},
+    368: {"vendor": "Axis"},
     674: {"vendor": "Dell"},
     890: {"vendor": "Zyxel"},
     1916: {"vendor": "Extreme"},
@@ -57,12 +60,16 @@ VENDORS: dict[int, dict[str, Any]] = {
     2636: {"vendor": "Juniper"},
     3375: {"vendor": "F5"},
     4526: {"vendor": "Netgear"},
-    8072: {"vendor": "Net-SNMP (Linux/Unix)"},
+    6876: {"vendor": "VMware", "version": "1.3.6.1.4.1.6876.1.2.0"},
+    # Synology NAS uses the Net-SNMP number too, so ask for SYNOLOGY-SYSTEM-MIB; other Linux hosts just say "no such object"
+    8072: {"vendor": "Net-SNMP (Linux/Unix)", "model": "1.3.6.1.4.1.6574.1.5.1.0",
+           "serial": "1.3.6.1.4.1.6574.1.5.2.0", "version": "1.3.6.1.4.1.6574.1.5.3.0"},
     11863: {"vendor": "TP-Link"},
     12356: {"vendor": "Fortinet", "serial": "1.3.6.1.4.1.12356.100.1.1.1.0",
             "version": "1.3.6.1.4.1.12356.101.4.1.1.0"},
     14823: {"vendor": "Aruba"},
-    14988: {"vendor": "MikroTik"},
+    14988: {"vendor": "MikroTik", "serial": "1.3.6.1.4.1.14988.1.1.7.3.0",
+            "version": "1.3.6.1.4.1.14988.1.1.4.4.0"},
     25053: {"vendor": "Ruckus"},
     25461: {"vendor": "Palo Alto Networks", "version": "1.3.6.1.4.1.25461.2.1.2.1.1.0",
             "serial": "1.3.6.1.4.1.25461.2.1.2.1.3.0", "model": "1.3.6.1.4.1.25461.2.1.2.2.1.0"},
@@ -81,6 +88,10 @@ VERSION_PATTERNS = [
 
 TYPE_RULES = [
     ("phone", re.compile(r"ip phone|^SEP[0-9A-F]{12}|phone", re.I)),
+    ("wireless controller", re.compile(r"wireless (lan )?controller|\bAIR-CT|\bC9800|cisco controller", re.I)),
+    ("ups", re.compile(r"smart-ups|\bUPS\b|apc web/snmp", re.I)),
+    ("camera", re.compile(r"network camera|ip camera|\baxis [a-z]\d{4}", re.I)),
+    ("nas", re.compile(r"synology|diskstation|\bDSM\b|\b(DS|RS)\d{3,4}", re.I)),
     ("access point", re.compile(r"access point|\bAIR-|\bAP\d|\bC9\d{3}AX|aironet|instant on ap|\bU6-|uap", re.I)),
     ("firewall", re.compile(r"fortigate|palo alto|firewall|\bPA-\d|asa\b|firepower|check ?point|sophos", re.I)),
     ("printer", re.compile(r"printer|laserjet|officejet|jetdirect|imagerunner|bizhub|ecosys|workcentre|^PRN", re.I)),
@@ -159,8 +170,23 @@ def guess_type(*hints: str | None) -> str | None:
     return None
 
 
-def refine_vendor(vendor: str | None, descr: str | None) -> str | None:
+def identity_from_descr(vendor: str | None, descr: str | None) -> tuple[str | None, str | None]:
+    """(model, version) for vendors that put them in sysDescr instead of ENTITY-MIB."""
+    d = descr or ""
+    if vendor == "MikroTik":                    # "RouterOS RB4011iGS+"
+        m = re.match(r"RouterOS\s+(\S+)", d)
+        return (m.group(1), None) if m else (None, None)
+    if vendor == "Axis":                        # "; AXIS P3245-V; Network Camera; 10.12.213; ..."
+        parts = [p.strip() for p in d.split(";") if p.strip()]
+        version = next((p for p in parts if re.fullmatch(r"\d+(\.\d+)+", p)), None)
+        return (parts[0] if parts else None), version
+    return None, None
+
+
+def refine_vendor(vendor: str | None, descr: str | None, version: str | None = None) -> str | None:
     """Some vendors share an enterprise number (e.g. ArubaOS-Switch uses HP's 11)."""
+    if vendor and vendor.startswith("Net-SNMP") and (version or "").startswith("DSM"):
+        return "Synology"
     if vendor == "HP" and descr and "aruba" in descr.lower():
         return "HPE Aruba"
     return vendor

@@ -38,6 +38,34 @@ class Checks:
         return sum(1 for ok, *_ in self.rows if not ok)
 
 
+def _check_faults(c: Checks, lab: Any, result: Any, found: dict[str, Any], creds: Any) -> None:
+    """Broken devices must be reported the way answers.csv says, not crash the scan or look healthy."""
+    from dataclasses import replace
+
+    from ..discovery import DiscoveryConfig, run_discovery
+
+    by_ip = {d.get("ip"): d for d in result.devices}
+    for d in lab.devices:
+        got = found.get(d.name)
+        if d.fault == "offline":
+            c.check(d.ip not in by_ip and any(h["ip"] == d.ip for h in result.hosts), f"fault offline: {d.name} only in ARP")
+        elif d.fault == "snmp_off":
+            c.check(got is not None and not got["snmp"], f"fault snmp_off: {d.name} seen by its neighbour only")
+        elif d.fault == "wrong_snmp":
+            errors = [e["error"] for e in result.errors if e["ip"] == d.ip]
+            silent = creds.version == "2c"
+            c.check(not (got or {}).get("snmp") and bool(errors) != silent, f"fault wrong_snmp: {d.name} not read",
+                    errors[0] if errors else "no answer")
+        elif d.fault == "odd_data":
+            got = by_ip.get(d.ip)
+            c.check(got is not None and not got.get("sys_name") and not got.get("model"),
+                    f"fault odd_data: {d.ip} listed without name/model", got and got.get("vendor"))
+        elif d.fault == "slow":
+            retry = run_discovery(DiscoveryConfig(subnets=[f"{d.ip}/32"]), replace(creds, timeout=4.0))
+            c.check(d.ip not in by_ip and [x["ip"] for x in retry.devices] == [d.ip],
+                    f"fault slow: {d.name} missed at timeout 1s, found at 4s")
+
+
 def run_selftest(topology: str | None, outdir: Path, snmp_version: str = "3") -> int:
     from ..checks import evaluate_all
     from ..discovery import DiscoveryConfig, SnmpCredentials, run_discovery
@@ -59,11 +87,10 @@ def run_selftest(topology: str | None, outdir: Path, snmp_version: str = "3") ->
             creds = SnmpCredentials(version=snmp_version, community=env["SNMP_COMMUNITY"], user=env["SNMP_USER"],
                                     auth_key=env["SNMP_AUTH_PASS"], priv_key=env["SNMP_PRIV_PASS"],
                                     port=ports["snmp"], timeout=1.0, retries=1)
-            subnets = sorted({".".join(d.ip.split(".")[:3]) + ".0/24" for d in lab.devices
-                              if d.runs_snmp and d.ip.startswith("127.0.10.")}) or ["127.0.10.0/24"]
+            subnets = lab.sweep
             seeds = [lab.devices[0].ip]
             cfg = DiscoveryConfig(subnets=subnets, seeds=seeds, scope=["127.0.0.0/8"], max_hops=3,
-                                  ping=False, arp=True, workers=64)
+                                  ping=False, arp=True, workers=128)
             result = run_discovery(cfg, creds)
             disc_dir = outdir / "selftest-discover"
             files = write_discovery(result, disc_dir, subnets, excel=True,
@@ -71,6 +98,8 @@ def run_selftest(topology: str | None, outdir: Path, snmp_version: str = "3") ->
                                     inventory_defaults=running.files["defaults"])
             found = {d.get("sys_name"): d for d in result.devices}
             for d in lab.devices:
+                if d.fault not in (None, "wrong_ssh"):
+                    continue                                    # checked below
                 if d.runs_snmp:
                     got = found.get(d.name)
                     c.check(got is not None and got.get("snmp"), f"discover found {d.name}", d.ip)
@@ -78,6 +107,7 @@ def run_selftest(topology: str | None, outdir: Path, snmp_version: str = "3") ->
                         c.check(got.get("serials") == d.serials, f"{d.name} serial(s)", ", ".join(got.get("serials") or []))
                 elif d.kind in ("ap", "phone") and any(d.name in link for link in lab.links):
                     c.check(d.name in found, f"{d.name} seen via CDP/LLDP (no SNMP)", (found.get(d.name) or {}).get("model"))
+            _check_faults(c, lab, result, found, creds)
             dup = next((x for x in result.devices if x.get("other_ips")), None)
             c.check(dup is not None, "device answering on two IPs merged", dup and dup.get("other_ips"))
             c.check(result.neighbors, "CDP/LLDP neighbour links", len(result.neighbors))
@@ -90,7 +120,12 @@ def run_selftest(topology: str | None, outdir: Path, snmp_version: str = "3") ->
             results = collect_all(devices, workers=8)
             findings = evaluate_all(results)
             write_reports(results, findings, outdir / "selftest-collect")
+            no_login = {d.name.lower() for d in lab.devices if d.fault == "wrong_ssh"}
             for r in results:
+                if r.device in no_login:
+                    c.check(not r.ok and "auth" in (r.error or "").lower(), f"fault wrong_ssh: collect {r.device} fails",
+                            (r.error or "").splitlines()[0] if r.error else "")
+                    continue
                 c.check(r.ok, f"collect {r.device} ({r.platform})",
                         r.error or f"{r.facts.get('model')} {r.facts.get('serial')} {r.facts.get('version')}")
             by_dev = {(f.device, f.category) for f in findings}

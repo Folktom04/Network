@@ -1,0 +1,240 @@
+# วงออฟฟิศที่มีอุปกรณ์หลายประเภท สำหรับทดสอบระบบสแกนอุปกรณ์ (ข้อมูลทั้งหมดเป็นข้อมูลสมมติ)
+#   python -m netcollect lab selftest --topology office     ทดสอบทั้งระบบในคำสั่งเดียว
+#   python -m netcollect lab start    --topology office     เปิดวงทิ้งไว้ แล้วรันสคริปต์ของตัวเองเข้าไป
+#
+# วง                    ใช้กับ
+#   127.0.10.0/24       จัดการอุปกรณ์: switch, router, firewall, WLC, UPS
+#   127.0.20.0/24       เซิร์ฟเวอร์: Linux, Windows, ESXi, NAS
+#   127.0.30.0/24       ผู้ใช้: printer, IP phone, PC
+#   127.0.40.0/24       กล้อง และ IoT
+#   127.0.50.0/24       access point        (ไม่อยู่ใน sweep: เจอจาก LLDP เท่านั้น)
+#   127.0.60.0/24       สาขา                (ไม่อยู่ใน sweep: เจอจาก LLDP เท่านั้น)
+#
+# เพิ่มอุปกรณ์ชนิดใหม่โดยไม่ต้องแก้โค้ด: ใช้ kind: snmp แล้วใส่ sys_object_id, sys_descr และ oids เอง
+
+lab:
+  sweep: [127.0.10.0/24, 127.0.20.0/24, 127.0.30.0/24, 127.0.40.0/24]
+  snmp: {port: 1161, community: lab-community, v3_user: labuser, v3_auth_pass: lab-auth-pass, v3_priv_pass: lab-priv-pass}
+  ssh: {port: 2222, username: labadmin, password: lab-ssh-pass}
+  api: {port: 8443}
+
+devices:
+  # ---------- network ----------
+  - name: CORE-SW-01
+    kind: cisco_ios
+    ip: 127.0.10.2
+    extra_ips: [127.0.20.2]            # SVI ของวงเซิร์ฟเวอร์: ต้องถูกรวมเป็นเครื่องเดียว
+    model: C9300-48P
+    serials: [FOC2412X0AB, FOC2412X0AC]
+    version: 17.9.4a
+    location: HQ, DC room, Rack A1
+    cli:
+      default_gateway: 127.0.10.254
+      cpu: 12
+      interfaces:
+        - {name: Vlan10, ip: 127.0.10.2/24, description: MGMT}
+        - {name: Vlan20, ip: 127.0.20.2/24, description: SERVERS}
+        - {name: GigabitEthernet1/0/1, description: to-EDGE-RTR-01}
+        - {name: GigabitEthernet1/0/46, description: to-ACC-SW-1F}
+        - {name: GigabitEthernet1/0/47, description: to-ACC-SW-2F}
+        - {name: GigabitEthernet1/0/48, description: to-FGT-HQ}
+        - {name: GigabitEthernet1/0/30, status: down}
+
+  - name: EDGE-RTR-01
+    kind: cisco_ios
+    ip: 127.0.10.1
+    model: C8300-1N1S-4T2X
+    serials: [FDO2501A0XY]
+    version: 17.12.3
+    location: HQ, DC room, Rack A1
+    cli:
+      default_gateway: 203.0.113.1
+      interfaces:
+        - {name: GigabitEthernet0/0/0, ip: 203.0.113.2/30, description: ISP-A}
+        - {name: GigabitEthernet0/0/1, ip: 198.51.100.2/30, description: ISP-B}
+        - {name: GigabitEthernet0/0/2, ip: 127.0.10.1/24, description: MGMT}
+      bgp_as: 65010
+      bgp:
+        - {neighbor: 203.0.113.1, as: 65001, state: "1"}
+        - {neighbor: 198.51.100.1, as: 65002, state: Active}      # ← ปัญหาจำลอง: BGP ไม่ขึ้น
+
+  - name: ACC-SW-1F
+    kind: cisco_ios
+    ip: 127.0.10.11
+    model: C9200L-24P-4G
+    serials: [JAE24120ABC]
+    version: 17.6.5
+    location: HQ, 1st floor IDF
+    cli:
+      default_gateway: 127.0.10.254
+      cpu: 88                                                     # ← ปัญหาจำลอง: CPU สูง
+      interfaces:
+        - {name: Vlan10, ip: 127.0.10.11/24, description: MGMT}
+        - {name: GigabitEthernet1/0/24, description: uplink-core}
+        - {name: GigabitEthernet1/0/5, description: PRN-1F, crc: 412, duplex: Half, speed: "100"}   # ← สายเสีย
+
+  - name: ACC-SW-2F
+    kind: aruba_switch
+    ip: 127.0.10.12
+    model: JL322A
+    model_text: Aruba JL322A 2930M-48G-PoE+ Switch
+    serials: [SG03KW1234]
+    version: WC.16.10.0012
+    location: HQ, 2nd floor IDF
+
+  - name: FGT-HQ
+    kind: fortigate
+    ip: 127.0.10.254
+    model: FortiGate-100F
+    serials: [FG100FTK20012345]
+    version: v7.2.8,build1639,240313 (GA.M)
+    location: HQ, DC room, Rack A1
+    api_token: lab-fgt-hq-token
+
+  - name: PA-DMZ-01
+    kind: paloalto
+    ip: 127.0.10.21
+    model: PA-3410
+    serials: ["013201001234"]
+    version: 11.1.4
+    location: HQ, DC room, Rack A3
+    api_token: lab-pa-dmz-key
+
+  - name: WLC-01
+    kind: snmp
+    ip: 127.0.10.30
+    model: AIR-CT3504-K9
+    serials: [FCW2245M0AB]
+    version: 8.10.185.0
+    location: HQ, DC room, Rack A2
+    sys_object_id: 1.3.6.1.4.1.9.1.2427
+    sys_descr: Cisco Controller
+    entity: true
+
+  - name: UPS-DC-01
+    kind: snmp
+    ip: 127.0.10.40
+    location: HQ, DC room, Rack A1 (bottom)
+    sys_object_id: 1.3.6.1.4.1.318.1.3.27
+    sys_descr: "APC Web/SNMP Management Card (MB:v4.1.0 PF:v6.9.6 PN:apc_hw05_aos_696.bin AF1:v6.9.6 MN:AP9630 HR:05 SN: ZA1912001234)"
+    serials: [AS1912123456]
+    oids:
+      1.3.6.1.4.1.318.1.1.1.1.1.1.0: Smart-UPS 3000 RM       # upsBasicIdentModel
+      1.3.6.1.4.1.318.1.1.1.1.2.1.0: UPS 09.3                # upsAdvIdentFirmwareRevision
+      1.3.6.1.4.1.318.1.1.1.1.2.3.0: AS1912123456            # upsAdvIdentSerialNumber
+      1.3.6.1.4.1.318.1.1.1.2.2.1.0: 100                     # upsAdvBatteryCapacity (%)
+
+  # ---------- server ----------
+  - name: SRV-LINUX-01
+    kind: linux
+    ip: 127.0.20.10
+    location: HQ, DC room, Rack B1
+
+  - name: SRV-AD-01
+    kind: snmp
+    ip: 127.0.20.11
+    location: HQ, DC room, Rack B1
+    sys_object_id: 1.3.6.1.4.1.311.1.1.3.1.2
+    sys_descr: "Hardware: Intel64 Family 6 Model 85 Stepping 7 AT/AT COMPATIBLE - Software: Windows Version 6.3 (Build 17763 Multiprocessor Free)"
+
+  - name: ESXI-01
+    kind: snmp
+    ip: 127.0.20.12
+    model: PowerEdge R640
+    serials: [7XK2LM3]
+    version: 7.0.3
+    location: HQ, DC room, Rack B2
+    sys_object_id: 1.3.6.1.4.1.6876.4.1
+    sys_descr: VMware ESXi 7.0.3 build-20328353 VMware, Inc. x86_64
+    entity: true
+    oids:
+      1.3.6.1.4.1.6876.1.2.0: 7.0.3
+
+  - name: NAS-01
+    kind: snmp
+    ip: 127.0.20.20
+    serials: [2040SBRN1234]
+    location: HQ, DC room, Rack B2
+    sys_object_id: 1.3.6.1.4.1.8072.3.2.10
+    sys_descr: "Linux NAS-01 4.4.302+ #64570 SMP x86_64"
+    oids:
+      1.3.6.1.4.1.6574.1.5.1.0: DS920+
+      1.3.6.1.4.1.6574.1.5.2.0: 2040SBRN1234
+      1.3.6.1.4.1.6574.1.5.3.0: DSM 7.2-64570
+
+  # ---------- ผู้ใช้ / กล้อง ----------
+  - name: PRN-1F
+    kind: printer
+    ip: 127.0.30.10
+    model: HP LaserJet Pro M404dn
+    serials: [VNB3K12345]
+    location: 1st floor, Accounting
+
+  - name: CAM-LOBBY-01
+    kind: snmp
+    ip: 127.0.40.11
+    location: HQ, Lobby
+    sys_object_id: 1.3.6.1.4.1.368.4.1
+    sys_descr: " ; AXIS P3245-V; Network Camera; 10.12.213; Nov 01 2023 09:12; 7A1; 1;"
+
+  # ---------- สาขา (คนละวง เจอจาก LLDP) ----------
+  - name: BR-RTR-01
+    kind: snmp
+    ip: 127.0.60.1
+    serials: [HD708ABCDEF]
+    location: Branch CNX
+    sys_object_id: 1.3.6.1.4.1.14988.1
+    sys_descr: RouterOS RB4011iGS+
+    oids:
+      1.3.6.1.4.1.14988.1.1.7.3.0: HD708ABCDEF               # serial
+      1.3.6.1.4.1.14988.1.1.4.4.0: 7.14.3                    # version
+
+  - name: BR-SW-01
+    kind: huawei_switch
+    ip: 127.0.60.2
+    model: S5735-L24P4X-A1
+    serials: ["102345678901"]
+    version: 5.170 (S5735 V200R021C10SPC600)
+    location: Branch CNX
+
+  # ---------- อุปกรณ์ที่มีปัญหา (ตั้งใจใส่ไว้) เฉลยอยู่ใน lab-run/answers.csv ----------
+  # fault: offline | snmp_off | wrong_snmp | wrong_ssh | slow | odd_data
+  - {name: ACC-SW-3F, kind: cisco_ios, ip: 127.0.10.13, model: C9200L-24P-4G, serials: [JAE24120AB3], version: 17.6.5, fault: offline}
+  - {name: ACC-SW-4F, kind: aruba_switch, ip: 127.0.10.14, model: JL322A, model_text: Aruba JL322A 2930M-48G-PoE+ Switch, serials: [SG03KW1244], version: WC.16.10.0012, fault: wrong_snmp}
+  - {name: ACC-SW-5F, kind: cisco_ios, ip: 127.0.10.15, model: C9200L-24P-4G, serials: [JAE24120AB5], version: 17.6.5, location: "HQ, 5th floor IDF", fault: wrong_ssh}
+  - {name: ACC-SW-6F, kind: huawei_switch, ip: 127.0.10.16, model: S5735-L24P4X-A1, serials: ["102345678906"], version: 5.170, fault: snmp_off}
+  - {name: SRV-OLD-01, kind: linux, ip: 127.0.20.30, location: "HQ, DC room, Rack B3", fault: slow}
+  - name: UNKNOWN-BOX
+    kind: snmp
+    ip: 127.0.30.99
+    fault: odd_data
+    sys_object_id: 1.3.6.1.4.1.99999.1          # หมายเลขยี่ห้อที่ไม่มีในตาราง
+    sys_descr: "???"
+    oids:
+      1.3.6.1.2.1.1.5.0: ""                     # ไม่ได้ตั้งชื่อเครื่อง
+
+  # ---------- ไม่มี SNMP: เห็นแค่ชื่อและรุ่นจาก CDP/LLDP ----------
+  - {name: AP-2F-01, kind: ap, ip: 127.0.50.21, model: "Aruba AP-515 Access Point, ArubaOS 8.10.0.6"}
+  - {name: SEP001122334455, kind: phone, ip: 127.0.30.55, model: Cisco IP Phone 8841}
+
+links:
+  - [CORE-SW-01, GigabitEthernet1/0/1, EDGE-RTR-01, GigabitEthernet0/0/2, cdp]
+  - [CORE-SW-01, GigabitEthernet1/0/46, ACC-SW-1F, GigabitEthernet1/0/24, cdp]
+  - [CORE-SW-01, GigabitEthernet1/0/47, ACC-SW-2F, "49", lldp]
+  - [CORE-SW-01, GigabitEthernet1/0/48, FGT-HQ, port3, lldp]
+  - [CORE-SW-01, GigabitEthernet1/0/20, WLC-01, "1", cdp]
+  - [CORE-SW-01, GigabitEthernet1/0/45, BR-SW-01, GigabitEthernet0/0/24, lldp]
+  - [BR-SW-01, GigabitEthernet0/0/1, BR-RTR-01, ether2, lldp]
+  - [CORE-SW-01, GigabitEthernet1/0/43, ACC-SW-4F, "49", lldp]
+  - [CORE-SW-01, GigabitEthernet1/0/42, ACC-SW-5F, GigabitEthernet1/0/24, cdp]
+  - [CORE-SW-01, GigabitEthernet1/0/41, ACC-SW-6F, GigabitEthernet0/0/24, lldp]
+  - [ACC-SW-2F, "10", AP-2F-01, eth0, lldp]
+  - [ACC-SW-1F, GigabitEthernet1/0/10, SEP001122334455, Port 1, cdp]
+
+# เครื่องที่ไม่ตอบ SNMP: เห็นแค่ IP/MAC จากตาราง ARP ของ core switch
+hosts:
+  arp_device: CORE-SW-01
+  list:
+    - [127.0.30.101, "d4:81:d7:aa:bb:cc"]     # PC
+    - [127.0.30.102, "d4:81:d7:aa:bb:cd"]     # PC
+    - [127.0.40.50, "a4:bb:6d:11:22:33"]      # IoT sensor
