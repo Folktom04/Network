@@ -208,3 +208,11 @@ def test_snmp_errors_do_not_stop_the_sweep():
     result = asyncio.run(Discoverer(Flaky(), cfg, mock=True).run())
     assert any(e["ip"] == "10.0.10.3" and "socket exploded" in e["error"] for e in result.errors)
     assert any(d.get("sys_name", "").startswith("CORE-SW-01") for d in result.devices)
+
+
+def test_discover_that_finds_nothing_still_writes_reports(tmp_path):
+    """Wrong community / empty subnet: an empty result, not a crash while writing Excel."""
+    from netcollect.discovery import DiscoveryResult
+    from netcollect.discovery.output import write_discovery
+    files = write_discovery(DiscoveryResult(), tmp_path, ["10.9.9.0/24"], excel=True)
+    assert files["devices"].exists() and "excel" not in files

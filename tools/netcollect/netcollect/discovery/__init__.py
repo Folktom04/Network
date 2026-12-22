@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import sys
 from typing import Any
 
 from .engine import DiscoveryConfig, DiscoveryError, DiscoveryResult, Discoverer
@@ -20,4 +21,9 @@ def run_discovery(cfg: DiscoveryConfig, creds: SnmpCredentials, mock: bool = Fal
         finally:
             snmp.close()
 
+    if sys.platform == "win32":
+        # Sweeping closed ports makes Windows report "connection reset" on the UDP socket; the default
+        # (Proactor) loop of some Python versions then stops reading. The selector loop keeps going.
+        with asyncio.Runner(loop_factory=asyncio.SelectorEventLoop) as runner:
+            return runner.run(main())
     return asyncio.run(main())

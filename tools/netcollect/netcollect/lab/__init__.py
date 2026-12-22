@@ -7,9 +7,11 @@
 from __future__ import annotations
 
 import asyncio
+import csv
 import os
 import platform
 import re
+import socket
 import threading
 import time
 from dataclasses import dataclass, field
@@ -66,6 +68,12 @@ def write_lab_files(lab: Lab, outdir: Path, ca: Path) -> dict[str, Path]:
     }
     files["defaults"].write_text("# ใช้กับ: discover --inventory-defaults <ไฟล์นี้> (พอร์ตและ CA ของ lab)\n" +
                                  yaml.safe_dump(defaults, sort_keys=False), encoding="utf-8")
+    files["answers"] = outdir / "answers.csv"        # the answer key: compare it with what a script found
+    with files["answers"].open("w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.writer(f)
+        writer.writerow(["name", "ip", "kind", "model", "serial", "fault", "expected"])
+        for d in lab.devices:
+            writer.writerow([d.name, d.ip, d.kind, d.model or "", ", ".join(d.serials), d.fault or "", d.expected])
     lab.settings["_ports"] = {"snmp": snmp_port, "ssh": ssh_port, "api": api_port}
     return files
 
@@ -98,7 +106,7 @@ class RunningLab:
             errors: list[BaseException] = []
 
             def run_loop() -> None:
-                self._loop = asyncio.new_event_loop()
+                self._loop = asyncio.SelectorEventLoop()      # reliable for UDP on Windows too
                 asyncio.set_event_loop(self._loop)
                 try:
                     self._engines = start_snmp_agents(self.lab)
@@ -131,6 +139,10 @@ class RunningLab:
             socks, stop = self._ssh
             stop.set()
             for s in socks:
+                try:
+                    s.shutdown(socket.SHUT_RDWR)      # wakes accept(); otherwise the port stays in use
+                except OSError:
+                    pass
                 s.close()
         if self._loop is not None and self._loop.is_running():
             loop = self._loop
@@ -172,34 +184,49 @@ def print_instructions(running: RunningLab) -> None:
     out = running.outdir
     snmp_devices = [d for d in lab.devices if d.runs_snmp]
     print(f"\nLAB is running: {len(snmp_devices)} SNMP devices "
-          f"({sum(1 for d in lab.devices if d.kind == 'cisco_ios')} with SSH, "
+          f"({sum(1 for d in lab.devices if d.kind == 'cisco_ios' and d.fault != 'offline')} with SSH, "
           f"{sum(1 for d in lab.devices if d.kind in ('fortigate', 'paloalto'))} with HTTPS API)\n")
     for d in lab.devices:
         services = []
         if d.runs_snmp:
             services.append(f"SNMP:{ports['snmp']}")
-        if d.kind == "cisco_ios":
+        if d.kind == "cisco_ios" and d.fault != "offline":
             services.append(f"SSH:{ports['ssh']}")
         if d.kind in ("fortigate", "paloalto"):
             services.append(f"HTTPS:{ports['api']}")
         shown = "+".join([d.ip, *d.extra_ips])
-        print(f"  {d.name:<17} {d.kind:<14} {shown:<26} {', '.join(services) or '(neighbour only)'}")
-    shell = "PowerShell:  . " + str(running.files["env_ps1"]) if platform.system() == "Windows" else \
-        "source " + str(running.files["env_sh"])
+        print(f"  {d.name:<17} {d.kind:<14} {shown:<26} {', '.join(services) or '(no services)'}"
+              + (f"   <- fault: {d.fault}" if d.fault else ""))
+    windows = platform.system() == "Windows"
+    shell = f". {running.files['env_ps1']}" if windows else f"source {running.files['env_sh']}"
+    if windows:
+        shell = "Set-ExecutionPolicy -Scope Process Bypass\n  " + shell
+    var = "$env:" if windows else "$"
+    seed = lab.devices[0].ip
+    subnets = " ".join(f"--subnet {s}" for s in lab.sweep)
+    discover = [
+        f"python -m netcollect discover --snmp-version 3 --snmp-port {ports['snmp']} --timeout 1 -w 128",
+        f"{subnets} --seed {seed} --scope 127.0.0.0/8 --arp",
+        f"--inventory-defaults {running.files['defaults']} --inventory-out {out / 'inventory.yaml'}",
+    ]
+    joiner = (" `" if windows else " \\") + "\n      "
     print(f"""
-Try it in another terminal (from the netcollect folder):
+Try it in another terminal{' (PowerShell)' if windows else ''} (from the netcollect folder):
 
   {shell}
-  python -m netcollect discover --snmp-version 3 --snmp-port {ports['snmp']} \\
-      --subnet 127.0.10.0/24 --seed 127.0.10.2 --scope 127.0.0.0/8 --arp \\
-      --inventory-defaults {running.files['defaults']} --inventory-out {out / 'inventory.yaml'}
+  {joiner.join(discover)}
   python -m netcollect collect -i {out / 'inventory.yaml'}
 
-  snmpwalk -v3 -l authPriv -u $SNMP_USER -a SHA -A $SNMP_AUTH_PASS -x AES -X $SNMP_PRIV_PASS 127.0.10.2:{ports['snmp']} 1.3.6.1.2.1.1
-  ssh -p {ports['ssh']} $NET_USER@127.0.10.2            (password: $NET_PASS, then: show version)
-  curl --cacert {running.files['ca']} -H "Authorization: Bearer $FGT_HQ_TOKEN" https://127.0.10.254:{ports['api']}/api/v2/monitor/system/status
-
-Press Ctrl+C to stop the lab.""")
+  snmpwalk -v3 -l authPriv -u {var}SNMP_USER -a SHA -A {var}SNMP_AUTH_PASS -x AES -X {var}SNMP_PRIV_PASS {seed}:{ports['snmp']} 1.3.6.1.2.1.1""")
+    ssh = next((d for d in lab.devices if d.kind == "cisco_ios"), None)
+    fgt = next((d for d in lab.devices if d.kind == "fortigate"), None)
+    if ssh:
+        print(f"  ssh -p {ports['ssh']} {lab_env(lab)['NET_USER']}@{ssh.ip}            (password: {var}NET_PASS, then: show version)")
+    if fgt:
+        print(f"  {'curl.exe' if windows else 'curl'} --cacert {running.files['ca']} -H \"Authorization: Bearer {var}{env_name(fgt.name, '_TOKEN')}\" "
+              f"https://{fgt.ip}:{ports['api']}/api/v2/monitor/system/status")
+    print(f"\nAnswer key (what a scanner should report for each device): {running.files['answers']}")
+    print("\nPress Ctrl+C to stop the lab.")
 
 
 def run_forever(topology: str | None, outdir: Path) -> int:

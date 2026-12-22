@@ -161,11 +161,15 @@ class Discoverer:
         elif chassis:
             dev["model"] = mibs.text(chassis[0].get("model"))
 
+        descr_model, descr_version = mibs.identity_from_descr(dev["vendor"], descr)
+        dev["model"] = dev["model"] or descr_model
+        dev["version"] = dev["version"] or descr_version
+
         # Vendor specific OIDs (FortiGate, Palo Alto, old Cisco) and Printer-MIB serial as fallbacks
         extra = {k: v for k, v in vendor_info.items() if k in ("serial", "version", "model")}
         if not dev["serial"]:
             extra.setdefault("printer_serial", mibs.PRINTER_SERIAL)
-        if not dev["model"]:
+        if not dev["model"] and dev["vendor"] != "Microsoft":      # on Windows entry 1 is a print driver, not the PC
             extra.setdefault("hr_model", mibs.HR_DEVICE_DESCR)
         if extra:
             try:
@@ -183,7 +187,7 @@ class Discoverer:
         if dev["vendor"] == "Fortinet" and not dev["model"]:
             dev["model"] = descr
         dev["version"] = mibs.clean_version(dev["version"]) or mibs.parse_version(descr)
-        dev["vendor"] = mibs.refine_vendor(dev["vendor"], descr)
+        dev["vendor"] = mibs.refine_vendor(dev["vendor"], descr, dev["version"])
         dev["type"] = mibs.guess_type(dev["model"], descr, dev["sys_name"])
         dev["platform"] = mibs.guess_platform(dev["vendor"], descr, dev["model"])
         return dev

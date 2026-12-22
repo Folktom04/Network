@@ -19,7 +19,7 @@
 
 ---
 
-> 🧪 **ไม่มีอุปกรณ์ให้ทดสอบ?** ใช้ **LAN จำลอง**: `python -m netcollect lab selftest` เปิดอุปกรณ์จำลอง 9 ตัวที่ตอบ SNMP, SSH (Cisco) และ HTTPS API (FortiGate/Palo Alto) จริง แล้วรัน discover → collect ให้อัตโนมัติ — ดู **[LAB.md](LAB.md)**
+> 🧪 **ไม่มีอุปกรณ์ให้ทดสอบ?** ใช้ **LAN จำลอง**: `python -m netcollect lab selftest` เปิดอุปกรณ์จำลอง 9 ตัวที่ตอบ SNMP, SSH (Cisco) และ HTTPS API (FortiGate/Palo Alto) จริง แล้วรัน discover → collect ให้อัตโนมัติ — ดู **[LAB.md](LAB.md)** · อยากได้วงที่มีอุปกรณ์หลายประเภทและมีเครื่องเสียให้ทดสอบ ดู **[LAB-OFFICE.md](LAB-OFFICE.md)**
 >
 > 🔎 **ยังไม่มีรายชื่ออุปกรณ์?** ใช้คำสั่ง **`discover`** สแกนวง IP ผ่าน SNMP เพื่อหา **ชื่อ ยี่ห้อ รุ่น serial และ version** ของ switch/router/firewall/printer ทั้งหมด ไล่ CDP/LLDP ต่อจาก core switch และ **สร้าง `inventory.yaml` ให้อัตโนมัติ** — ดูคู่มือ **[DISCOVER.md](DISCOVER.md)**
 > ```bash
@@ -70,7 +70,7 @@ Reports written to: output/20261124-103000
 | `netcollect/cli.py` | คำสั่ง `collect` / `list` / `discover`, ตัวเลือก, exit code | argparse |
 | `netcollect/discovery/` | ค้นหาอุปกรณ์ผ่าน SNMP + CDP/LLDP (ดู [DISCOVER.md](DISCOVER.md)) | SNMP, asyncio |
 | `netcollect/lab/` | LAN จำลอง: SNMP agent, SSH แบบ Cisco, HTTPS API (ดู [LAB.md](LAB.md)) | การจำลองอุปกรณ์, TLS |
-| `tests/` | test 44 ข้อ รวม end-to-end กับ LAN จำลอง | pytest, การ mock |
+| `tests/` | test 47 ข้อ รวม end-to-end กับ LAN จำลอง | pytest, การ mock |
 
 ### แนวคิดสำคัญ 3 ข้อ
 1. **ทุกยี่ห้อกรอก "แบบฟอร์มเดียวกัน"** (`DeviceResult`) — ส่วนตรวจกฎและรายงานจึงเขียนครั้งเดียวใช้ได้ทุกยี่ห้อ

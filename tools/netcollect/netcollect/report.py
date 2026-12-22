@@ -103,6 +103,8 @@ def _write_excel(tables: dict[str, list[dict[str, Any]]], path: Path,
         from openpyxl.styles import Font, PatternFill
     except ImportError:
         return None
+    if not any(tables.values()):
+        return None                                  # nothing found: Excel cannot save a file without sheets
     wb = Workbook()
     wb.remove(wb.active)
     fills = {"critical": PatternFill("solid", fgColor="F8D7DA"), "warning": PatternFill("solid", fgColor="FFF3CD")}

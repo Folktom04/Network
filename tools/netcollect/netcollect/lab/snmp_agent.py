@@ -6,10 +6,11 @@ LibreNMS ...) can query the lab like real devices.
 """
 from __future__ import annotations
 
+import asyncio
 import bisect
 from typing import Any
 
-from .model import Lab, LabDevice
+from .model import SLOW_SECONDS, Lab, LabDevice
 
 
 def _value(v2c: Any, kind: str, value: Any) -> Any:
@@ -57,6 +58,12 @@ def start_snmp_agents(lab: Lab) -> list[Any]:
     from pysnmp.entity.rfc3413 import cmdrsp, context
     from pysnmp.proto.api import v2c
 
+    class SlowTransport(udp.UdpAsyncioTransport):
+        """Handles every request late, like an overloaded device (without blocking the other agents)."""
+
+        def datagram_received(self, datagram, transportAddress):
+            asyncio.get_running_loop().call_later(SLOW_SECONDS, super().datagram_received, datagram, transportAddress)
+
     s = lab.settings.get("snmp", {}) or {}
     port = int(s.get("port", 1161))
     engines = []
@@ -65,12 +72,14 @@ def start_snmp_agents(lab: Lab) -> list[Any]:
             continue
         for ip in [device.ip, *device.extra_ips]:
             e = engine.SnmpEngine()
-            config.add_transport(e, udp.DOMAIN_NAME, udp.UdpAsyncioTransport().open_server_mode((ip, port)))
-            config.add_v1_system(e, "lab-area", s.get("community", "lab-community"))
+            transport = SlowTransport() if device.fault == "slow" else udp.UdpAsyncioTransport()
+            wrong = "not-" if device.fault == "wrong_snmp" else ""       # this device has other credentials
+            config.add_transport(e, udp.DOMAIN_NAME, transport.open_server_mode((ip, port)))
+            config.add_v1_system(e, "lab-area", wrong + s.get("community", "lab-community"))
             config.add_vacm_user(e, 2, "lab-area", "noAuthNoPriv", (1,), ())
             config.add_v3_user(e, s.get("v3_user", "labuser"),
-                               config.USM_AUTH_HMAC96_SHA, s.get("v3_auth_pass", "lab-auth-pass"),
-                               config.USM_PRIV_CFB128_AES, s.get("v3_priv_pass", "lab-priv-pass"))
+                               config.USM_AUTH_HMAC96_SHA, wrong + s.get("v3_auth_pass", "lab-auth-pass"),
+                               config.USM_PRIV_CFB128_AES, wrong + s.get("v3_priv_pass", "lab-priv-pass"))
             config.add_vacm_user(e, 3, s.get("v3_user", "labuser"), "authPriv", (1,), ())
             ctx = context.SnmpContext(e)
             ctx.unregister_context_name(v2c.OctetString(""))

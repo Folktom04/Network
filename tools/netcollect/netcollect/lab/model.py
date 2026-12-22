@@ -15,10 +15,22 @@ from ..discovery import mibs
 DEFAULT_TOPOLOGY = Path(__file__).with_name("topology.yaml")
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 
-SNMP_KINDS = {"cisco_ios", "aruba_switch", "huawei_switch", "fortigate", "paloalto", "printer", "linux"}
+SNMP_KINDS = {"cisco_ios", "aruba_switch", "huawei_switch", "fortigate", "paloalto", "printer", "linux", "snmp"}
 NEIGHBOR_TABLE_KINDS = {"cisco_ios", "aruba_switch", "huawei_switch"}
 CDP_KINDS = {"cisco_ios"}
 ALL_KINDS = SNMP_KINDS | {"ap", "phone", "host"}
+
+
+# Faults a lab device can have on purpose, and what a scanner should report (written to answers.csv)
+FAULTS = {
+    "offline": "ไม่อยู่ในรายการอุปกรณ์ เหลือแค่ IP/MAC ค้างในตาราง ARP (hosts.csv)",
+    "snmp_off": "ไม่ตอบ SNMP ได้แค่ชื่อกับรุ่นจาก LLDP/CDP ไม่มี serial",
+    "wrong_snmp": "SNMPv3: อยู่ใน errors.csv (Wrong SNMP PDU digest) · v2c: เงียบเหมือนไม่มีเครื่อง",
+    "wrong_ssh": "discover เจอครบ แต่ collect ขึ้น FAIL เพราะล็อกอิน SSH ไม่ผ่าน",
+    "slow": "ไม่เจอเมื่อใช้ --timeout 1 แต่เจอเมื่อใช้ --timeout 4",
+    "odd_data": "เจอเครื่อง แต่ไม่มีชื่อ รุ่น serial และไม่รู้จักยี่ห้อ ต้องไม่ทำให้สคริปต์หยุดทำงาน",
+}
+SLOW_SECONDS = 2.5
 
 
 class LabError(ValueError):
@@ -42,11 +54,27 @@ class LabDevice:
     location: str | None = None
     api_token: str | None = None
     cli: dict[str, Any] = field(default_factory=dict)
+    fault: str | None = None                      # one of FAULTS
+    sys_object_id: str | None = None              # kind "snmp": any device type, described in the topology file
+    sys_descr: str | None = None
+    entity: bool = False                          # publish model/serial in ENTITY-MIB
+    oids: dict[str, Any] = field(default_factory=dict)
     snmp: dict[tuple[int, ...], tuple[str, Any]] = field(default_factory=dict)   # oid -> (type, value)
 
     @property
-    def runs_snmp(self) -> bool:
+    def has_snmp_data(self) -> bool:
         return self.kind in SNMP_KINDS
+
+    @property
+    def runs_snmp(self) -> bool:
+        return self.has_snmp_data and self.fault not in ("offline", "snmp_off")
+
+    @property
+    def expected(self) -> str:
+        """What a scanner should report for this device."""
+        if self.fault:
+            return FAULTS[self.fault]
+        return "ตอบ SNMP" if self.runs_snmp else "ไม่มี SNMP: ได้แค่ชื่อกับรุ่นจาก LLDP/CDP"
 
     def mac(self, n: int = 0) -> str:
         last = [int(x) for x in self.ip.split(".")]
@@ -69,6 +97,11 @@ class Lab:
                 return d
         raise LabError(f"unknown device in links/hosts: {name}")
 
+    @property
+    def sweep(self) -> list[str]:
+        """Subnets to sweep (lab.sweep in the topology)."""
+        return [str(s) for s in self.settings.get("sweep") or ["127.0.10.0/24"]]
+
     def addresses(self) -> list[str]:
         out = []
         for d in self.devices:
@@ -77,8 +110,19 @@ class Lab:
         return out
 
 
+def topology_path(path: str | Path | None) -> Path:
+    """A file, or the name of a built-in topology ("office" -> topology-office.yaml)."""
+    if path is None:
+        return DEFAULT_TOPOLOGY
+    if re.fullmatch(r"[\w-]+", str(path)) and not Path(path).exists():
+        builtin = DEFAULT_TOPOLOGY.with_name(f"topology-{path}.yaml")
+        if builtin.exists():
+            return builtin
+    return Path(path)
+
+
 def load_lab(path: str | Path | None = None) -> Lab:
-    data = yaml.safe_load(Path(path or DEFAULT_TOPOLOGY).read_text(encoding="utf-8")) or {}
+    data = yaml.safe_load(topology_path(path).read_text(encoding="utf-8")) or {}
     settings = data.get("lab", {}) or {}
     devices = []
     seen_ip: set[str] = set()
@@ -90,10 +134,16 @@ def load_lab(path: str | Path | None = None) -> Lab:
                       extra_ips=[str(x) for x in raw.get("extra_ips", [])],
                       model=raw.get("model"), model_text=raw.get("model_text"),
                       serials=[str(s) for s in raw.get("serials", [])], version=str(raw.get("version") or "") or None,
-                      location=raw.get("location"), api_token=raw.get("api_token"), cli=raw.get("cli", {}) or {})
+                      location=raw.get("location"), api_token=raw.get("api_token"), cli=raw.get("cli", {}) or {}, fault=raw.get("fault"),
+                      sys_object_id=raw.get("sys_object_id"), sys_descr=raw.get("sys_descr"),
+                      entity=bool(raw.get("entity")), oids=raw.get("oids", {}) or {})
+        if kind == "snmp" and not (d.sys_object_id and d.sys_descr):
+            raise LabError(f"{d.name}: kind snmp needs sys_object_id and sys_descr")
+        if d.fault and d.fault not in FAULTS:
+            raise LabError(f"{d.name}: unknown fault {d.fault} (use {sorted(FAULTS)})")
         for ip in [d.ip, *d.extra_ips]:
             addr = ipaddress.ip_address(ip)
-            if d.runs_snmp and not addr.is_loopback:
+            if d.has_snmp_data and not addr.is_loopback:
                 raise LabError(f"{d.name}: lab devices must use 127.x.x.x addresses (got {ip})")
             if ip in seen_ip:
                 raise LabError(f"duplicate lab IP {ip}")
@@ -136,19 +186,19 @@ def _fmt(template: str, d: LabDevice) -> str:
 
 def build_snmp(lab: Lab) -> None:
     for d in lab.devices:
-        if not d.runs_snmp:
+        if not d.has_snmp_data:
             continue
-        object_id, descr = PROFILES[d.kind]
+        object_id, descr = (d.sys_object_id, "") if d.kind == "snmp" else PROFILES[d.kind]
         if d.kind == "cisco_ios" and re.match(r"(C8\d{3}|ISR|ASR)", d.model or ""):
             object_id, descr = "1.3.6.1.4.1.9.1.2846", ROUTER_DESCR
-        d.set(mibs.SYS["descr"], "str", _fmt(descr, d))
+        d.set(mibs.SYS["descr"], "str", d.sys_descr if d.kind == "snmp" else _fmt(descr, d))
         d.set(mibs.SYS["object_id"], "oid", object_id)
         d.set(mibs.SYS["uptime"], "ticks", 153201230 + sum(oid(d.ip)) * 1000)
         d.set(mibs.SYS["contact"], "str", "noc@lab.example")
         d.set(mibs.SYS["name"], "str", d.name)
         d.set(mibs.SYS["location"], "str", d.location or "")
 
-        if d.kind in ("cisco_ios", "aruba_switch", "huawei_switch"):      # ENTITY-MIB chassis entries
+        if d.kind in ("cisco_ios", "aruba_switch", "huawei_switch") or d.entity:      # ENTITY-MIB chassis entries
             base = 1000
             for i, serial in enumerate(d.serials):
                 idx = base * (i + 1)
@@ -172,13 +222,15 @@ def build_snmp(lab: Lab) -> None:
         elif d.kind == "printer":
             d.set(mibs.PRINTER_SERIAL, "str", d.serials[0] if d.serials else "")
             d.set(mibs.HR_DEVICE_DESCR, "str", d.model or "")
+        for o, value in d.oids.items():
+            d.set(str(o), "int" if isinstance(value, int) else "str", value)
 
     _build_neighbors(lab)
     _build_arp(lab)
 
 
 def _remote_descr(d: LabDevice) -> str:
-    if d.runs_snmp:
+    if d.has_snmp_data:
         return d.snmp[oid(mibs.SYS["descr"])][1]
     return d.model or d.kind
 
