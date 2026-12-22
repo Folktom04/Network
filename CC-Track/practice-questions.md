@@ -6,6 +6,17 @@
 
 ## Domain 1 — Security Principles (ข้อ 1–12)
 
+> 📖 **อ่านก่อนทำ** — ทบทวนประเด็นเหล่านี้ก่อนลงมือตอบ
+>
+> - CIA Triad: Confidentiality (ความลับ) · Integrity (ไม่ถูกแก้) · Availability (ใช้งานได้เมื่อต้องการ)
+> - IAAA: Identification → Authentication → Authorization → Accountability · Non-repudiation = ปฏิเสธไม่ได้ว่าทำ
+> - ปัจจัยยืนยันตัวตน: สิ่งที่รู้ · สิ่งที่มี · สิ่งที่เป็น (MFA = ต่างประเภทกันอย่างน้อย 2)
+> - Risk = Threat × Vulnerability (× Impact) · การจัดการ: Avoid · Mitigate · Transfer · Accept
+> - Controls: Administrative (นโยบาย) · Technical/Logical · Physical · ลำดับเอกสาร: Policy → Standard → Procedure / Guideline
+> - ISC2 Code of Ethics: ปกป้องสังคม → ซื่อสัตย์ → บริการที่ดีต่อนายจ้าง → พัฒนาวิชาชีพ
+>
+> อ่านเพิ่ม: [L61](../lessons/L61-security-fundamentals.md) · ศัพท์: [vocabulary.md Domain 1](vocabulary.md#domain-1--security-principles-26)
+
 1. ผู้ให้บริการ cloud สร้างและลบ VM บ่อย ฮาร์ดแวร์เดียวกันถูกส่งต่อให้ลูกค้ารายอื่น ข้อใดได้รับผลกระทบ **มากที่สุด**
    A. Confidentiality B. Integrity C. Availability D. Authenticity
 2. เป้าหมาย **หลัก** ของการสำรองข้อมูล (backup) คืออะไร
@@ -36,6 +47,17 @@
 
 ## Domain 2 — BC, DR & Incident Response (ข้อ 13–18)
 
+> 📖 **อ่านก่อนทำ** — ทบทวนประเด็นเหล่านี้ก่อนลงมือตอบ
+>
+> - BC (Business Continuity) = ทำให้ธุรกิจเดินต่อระหว่างเหตุ · DR (Disaster Recovery) = กู้ระบบ IT กลับมา
+> - BIA (Business Impact Analysis) ทำก่อน เพื่อรู้ว่าระบบไหนสำคัญ หยุดได้นานแค่ไหน
+> - RPO = ข้อมูลหายได้มากสุดเท่าไร (ย้อนหลัง) · RTO = ต้องกลับมาภายในเวลาเท่าไร
+> - DR site: Hot (พร้อมทันที แพง) · Warm · Cold (แค่สถานที่ ถูกสุด ช้าสุด)
+> - Incident Response: Preparation → Detection & Analysis → Containment, Eradication & Recovery → Post-incident (lessons learned)
+> - Event = เหตุการณ์ใดๆ · Incident = เหตุที่กระทบ CIA · Breach = ข้อมูลรั่วถึงผู้ไม่มีสิทธิ์
+>
+> อ่านเพิ่ม: [L70](../lessons/L70-incident-response-ddos.md) · [L93](../lessons/L93-ha-dr.md) · ศัพท์: [vocabulary.md Domain 2](vocabulary.md#domain-2--bc-dr--incident-response-10)
+
 13. ผู้ใช้โทรมาแจ้งว่า login ด้วยรหัสที่ถูกต้องหลายครั้งแต่ไม่ผ่าน ณ ตอนนี้ถือเป็น
     A. Emergency B. Event C. Policy D. Disaster
 14. ภายนอกพยายามเข้าระบบ IT ขององค์กรโดยไม่ได้รับอนุญาต เรียกว่า
@@ -52,6 +74,16 @@
     A. 10 ชม. B. 8 ชม. C. 6 ชม. D. 2 ชม.
 
 ## Domain 3 — Access Controls (ข้อ 19–26)
+
+> 📖 **อ่านก่อนทำ** — ทบทวนประเด็นเหล่านี้ก่อนลงมือตอบ
+>
+> - Physical access: รั้ว ประตู badge กล้อง CCTV ยาม · mantrap กัน tailgating (เดินตามคนมีสิทธิ์เข้า)
+> - Least privilege = ให้สิทธิ์น้อยที่สุดเท่าที่ต้องใช้ · Separation of duties = แยกคนทำ/คนอนุมัติ · Need to know
+> - DAC = เจ้าของกำหนดสิทธิ์เอง · MAC = ระบบกำหนดตามชั้นความลับ · RBAC = สิทธิ์ตามบทบาท · ABAC = ตามคุณลักษณะ
+> - บัญชี privileged ต้องควบคุมเข้ม · ทบทวนสิทธิ์สม่ำเสมอ ลบสิทธิ์ทันทีเมื่อย้าย/ลาออก (กัน privilege creep)
+> - NAC ตรวจอุปกรณ์ก่อนให้เข้าเครือข่าย
+>
+> อ่านเพิ่ม: [physical-security.md](physical-security.md) · [L56](../lessons/L56-aaa-radius-tacacs.md) · [L61](../lessons/L61-security-fundamentals.md) · ศัพท์: [vocabulary.md Domain 3](vocabulary.md#domain-3--access-controls-22)
 
 19. ระบบที่ **เจ้าของไฟล์** ตัดสินว่าใครเข้าถึงได้ คือ
     A. MAC B. RBAC C. DAC D. ABAC
@@ -72,6 +104,16 @@
 
 ## Domain 4 — Network Security (ข้อ 27–34)
 
+> 📖 **อ่านก่อนทำ** — ทบทวนประเด็นเหล่านี้ก่อนลงมือตอบ
+>
+> - ทบทวน OSI/TCP-IP และ port สำคัญ (L02, L03, L14) ข้อสอบถามบ่อย
+> - ภัยคุกคาม: DoS/DDoS · MITM · phishing · malware (virus, worm, trojan, ransomware) · side-channel
+> - IDS = ตรวจจับและแจ้งเตือน · IPS = อยู่ในเส้นทางและบล็อกได้ · Firewall กรองตาม rule
+> - แยกวง: DMZ (เซิร์ฟเวอร์ที่ภายนอกเข้าได้) · VLAN · Micro-segmentation · VPN เข้ารหัสการเชื่อมต่อผ่านเน็ต
+> - Cloud: SaaS / PaaS / IaaS · Public / Private / Hybrid / Community · Shared responsibility
+>
+> อ่านเพิ่ม: [L64](../lessons/L64-ids-ips.md) · [L67](../lessons/L67-segmentation-dmz.md) · [L78](../lessons/L78-cloud-aws-vpc.md) · ศัพท์: [vocabulary.md Domain 4](vocabulary.md#domain-4--network-security-24)
+
 27. `2606:4700::6810:7b60` คือ
     A. MAC address B. IPv4 C. IPv6 D. URL
 28. ข้อใดเป็น public IP
@@ -90,6 +132,16 @@
     A. ปิด port และ service ที่ไม่จำเป็น B. ไม่ให้มีบัญชีกลุ่ม C. ถอนซอฟต์แวร์ที่ติดมา D. ลบบัญชีผู้ใช้ที่ไม่ใช้
 
 ## Domain 5 — Security Operations (ข้อ 35–40)
+
+> 📖 **อ่านก่อนทำ** — ทบทวนประเด็นเหล่านี้ก่อนลงมือตอบ
+>
+> - Symmetric = กุญแจเดียว เร็ว (AES) · Asymmetric = คู่กุญแจ public/private (RSA, ECC) · Hash = ทางเดียวตรวจ integrity (SHA-256)
+> - Digital signature = hash แล้วเซ็นด้วย private key ของผู้ส่ง ให้ integrity + non-repudiation
+> - Data lifecycle: Create → Store → Use → Share → Archive → Destroy · ทำลายด้วย clearing / purging / physical destruction
+> - Logging + SIEM รวมและวิเคราะห์ log · DLP กันข้อมูลรั่ว · Configuration management + baseline + patch
+> - นโยบาย: AUP (การใช้งานที่ยอมรับได้) · BYOD · Password · Change management · Security awareness training
+>
+> อ่านเพิ่ม: [L65](../lessons/L65-crypto-pki.md) · [L68](../lessons/L68-siem-logging.md) · [L95](../lessons/L95-change-itil-documentation.md) · ศัพท์: [vocabulary.md Domain 5](vocabulary.md#domain-5--security-operations-18)
 
 35. ผู้ใช้เดินทางพร้อมโน้ตบุ๊กและกังวลว่าจะถูกขโมย เทคโนโลยีใดปกป้องข้อมูลในเครื่องได้ดีที่สุด
     A. HTTPS B. HTTP C. VPN D. FDE
