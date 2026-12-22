@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>ห้องแล็บวง LAN</title>
-<meta name="claude:search" content="แล็บจำลองเครือข่าย LAN แบบ 2 มิติ วางอุปกรณ์ เดินสาย แจก IP ด้วย DHCP แล้วดูแพ็กเก็ตวิ่งทีละ hop สั่งงานด้วยเทอร์มินัลหรือสคริปต์ มีโจทย์แก้ปัญหาเครือข่าย 12 เคส ระดับง่ายถึงแอดวานซ์ แต่ละโจทย์มีส่วนอ่านก่อนลงมือ คำใบ้ และตรวจคำตอบ คล้าย Packet Tracer ฉบับย่อบนเว็บ">
+<meta name="claude:search" content="แล็บจำลองเครือข่าย LAN แบบ 2 มิติ วางอุปกรณ์ เดินสาย แจก IP ด้วย DHCP แล้วดูแพ็กเก็ตวิ่งทีละ hop สั่งงานด้วยเทอร์มินัลหรือสคริปต์ มีวงออฟฟิศ 24 อุปกรณ์ให้ฝึกสแกนหา IP รุ่น และสถานะ เปิดไฟล์ผลสแกนจริงมาเทียบเฉลยได้ มีโจทย์แก้ปัญหาเครือข่าย 13 เคส ระดับง่ายถึงแอดวานซ์ แต่ละโจทย์มีส่วนอ่านก่อนลงมือ คำใบ้ และตรวจคำตอบ คล้าย Packet Tracer ฉบับย่อบนเว็บ">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -88,6 +88,7 @@ input[type="range"]{accent-color:var(--accent);width:90px}
 .node .ic{color:var(--ink)}
 .nlabel{font-family:var(--body);font-size:12px;font-weight:600;fill:var(--ink);text-anchor:middle}
 .nip{font-family:var(--mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.nlabel,.nip{paint-order:stroke;stroke:var(--board);stroke-width:3px;stroke-linejoin:round}
 .nip.none{fill:var(--warn)}
 .pkt circle{stroke:var(--board);stroke-width:2}
 .pkt text{font-family:var(--mono);font-size:9px;font-weight:600;fill:var(--ink);text-anchor:middle}
@@ -153,6 +154,31 @@ ul.hints li{background:var(--accent-soft);border-radius:8px;padding:6px 8px}
 .qbrief a{color:var(--accent)}
 .win{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.9rem}
 .win b{font-family:var(--display);color:var(--ok)}
+/* scan panel sits under the board */
+.center{display:flex;flex-direction:column;gap:12px;min-width:0}
+.scan .flds{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end}
+.scan .fld{display:flex;flex-direction:column;gap:2px;font-size:.8rem;color:var(--muted);min-width:0}
+.scan .fld.grow{flex:1 1 260px}
+.scan .fld input{width:100%}
+.filebtn{position:relative;display:inline-block;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.filebtn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+#scState:empty{display:none} #scState{margin:0;font-size:.85rem}
+#scOut:empty{display:none} #scOut{display:flex;flex-direction:column;gap:8px;min-width:0}
+.scsum{margin:0} .scsum b{font-family:var(--display);font-size:1.05rem}
+.sctab{overflow-x:auto;border:1.5px solid var(--line);border-radius:10px}
+table.res{width:100%;min-width:1000px;border-collapse:collapse;font-size:.8rem}
+table.res.ans{min-width:560px}
+table.res th{text-align:left;font-weight:600;color:var(--muted);background:var(--bg);padding:6px 8px;white-space:nowrap}
+table.res td{border-top:1px solid var(--line);padding:5px 8px;vertical-align:top;overflow-wrap:anywhere}
+table.res:not(.ans) tr:not(.det)>td:nth-child(2),table.res:not(.ans) tr:not(.det)>td:nth-child(6),table.res:not(.ans) tr:not(.det)>td:nth-child(8){white-space:nowrap}
+table.res .det td{overflow-wrap:normal} table.res .nil{color:var(--muted)}
+.lnk{font:inherit;font-family:var(--mono);font-size:.78rem;border:0;background:none;color:var(--accent);padding:0;cursor:pointer;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.st{white-space:nowrap;font-weight:600} .st.ok{color:var(--ok)} .st.warn{color:var(--warn)} .st.bad{color:var(--bad)} .st.off{color:var(--muted)}
+.detbox{display:flex;flex-direction:column;gap:8px;max-width:640px} .detbox p{margin:0}
+ul.find{margin:0;padding-left:1.2em} ul.find .bad::marker{color:var(--bad)} ul.find .warn::marker{color:var(--warn)}
+.badge circle{stroke:var(--board);stroke-width:2} .badge text{font-family:var(--body);font-size:11px;font-weight:700;fill:var(--board);text-anchor:middle}
+.badge.ok circle{fill:var(--ok)} .badge.warn circle{fill:var(--warn)} .badge.bad circle{fill:var(--bad)} .badge.off circle{fill:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:.88rem;z-index:20;max-width:calc(100% - 32px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -171,6 +197,10 @@ ul.hints li{background:var(--accent-soft);border-radius:8px;padding:6px 8px}
     <symbol id="i-tv" viewBox="0 0 40 40"><rect x="3" y="8" width="34" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 33h12M20 28v5" stroke="currentColor" stroke-width="2.2"/></symbol>
     <symbol id="i-ap" viewBox="0 0 40 40"><ellipse cx="20" cy="27" rx="14" ry="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="27" r="1.6" fill="currentColor"/><path d="M13 17a10 10 0 0 1 14 0M9 12a16 16 0 0 1 22 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
     <symbol id="i-switch" viewBox="0 0 40 40"><rect x="3" y="13" width="34" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 18h3v4H7zM12 18h3v4h-3zM17 18h3v4h-3zM22 18h3v4h-3zM27 18h3v4h-3z" fill="currentColor"/><path d="M8 8h9l-3-3M32 8h-9l3 3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-l3switch" viewBox="0 0 40 40"><rect x="3" y="20" width="34" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 25h3v4H7zM12 25h3v4h-3zM17 25h3v4h-3zM22 25h3v4h-3zM27 25h3v4h-3z" fill="currentColor"/><path d="M20 16V5M13 10.5h14M17 8l3-3 3 3M16 7.5l-3 3 3 3M24 7.5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-wlc" viewBox="0 0 40 40"><rect x="4" y="22" width="32" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 27.5h10" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="27.5" r="1.6" fill="currentColor"/><path d="M15 16a7 7 0 0 1 10 0M11 11.5a13 13 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-ups" viewBox="0 0 40 40"><rect x="9" y="5" width="22" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M22 10l-7 11h5l-2 9 7-12h-5z" fill="currentColor"/></symbol>
+    <symbol id="i-iot" viewBox="0 0 40 40"><rect x="12" y="12" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 12V6M24 12V6M16 34v-6M24 34v-6M12 16H6M12 24H6M34 16h-6M34 24h-6" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/></symbol>
     <symbol id="i-hub" viewBox="0 0 40 40"><rect x="5" y="14" width="30" height="13" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="20.5" r="2" fill="currentColor"/><circle cx="20" cy="20.5" r="2" fill="currentColor"/><circle cx="28" cy="20.5" r="2" fill="currentColor"/><path d="M20 4v6M12 6l3 4M28 6l-3 4" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-repeater" viewBox="0 0 40 40"><rect x="12" y="12" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 20h6M30 20h6M7 17l3 3-3 3M33 17l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 20h6" stroke="currentColor" stroke-width="2.2"/></symbol>
     <symbol id="i-router" viewBox="0 0 40 40"><rect x="4" y="20" width="32" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 20V9M29 20V9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 26h12M22 23l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
@@ -206,12 +236,13 @@ ul.hints li{background:var(--accent-soft);border-radius:8px;padding:6px 8px}
     <div class="grp"><span class="lbl">Ping จาก</span><select id="pSrc" aria-label="เครื่องต้นทาง"></select><span class="lbl">ไป</span><select id="pDst" aria-label="เครื่องปลายทาง"></select><button class="b pri" id="pingBtn">ส่ง Ping</button></div>
     <div class="grp"><button class="b" id="bcBtn" title="ส่ง broadcast จากเครื่องต้นทาง">Broadcast</button></div>
     <div class="grp"><span class="lbl">ความเร็ว</span><input type="range" id="speed" min="60" max="500" step="20" value="220" aria-label="ความเร็วแพ็กเก็ต"></div>
-    <div class="grp"><span class="lbl">ตัวอย่าง</span><select id="tpl" aria-label="โหลดเครือข่ายตัวอย่าง"><option value="">เลือก…</option><option value="office">ออฟฟิศ</option><option value="home">บ้าน</option><option value="hub">Hub vs Switch</option><option value="loop">ลูป Broadcast</option></select>
+    <div class="grp"><span class="lbl">ตัวอย่าง</span><select id="tpl" aria-label="โหลดเครือข่ายตัวอย่าง"><option value="">เลือก…</option><option value="office">ออฟฟิศ</option><option value="home">บ้าน</option><option value="hub">Hub vs Switch</option><option value="loop">ลูป Broadcast</option><option value="scan">ออฟฟิศ 24 อุปกรณ์ (ฝึกสแกน)</option></select>
       <span id="clrWrap"><button class="b danger" id="clearAll">ล้างทั้งหมด</button></span></div>
   </div>
 
   <div class="main">
     <nav class="rack" id="rack" aria-label="อุปกรณ์"></nav>
+    <div class="center">
     <div class="boardwrap">
       <svg id="board" viewBox="0 0 1000 640" role="application" aria-label="กระดานเครือข่าย">
         <defs><pattern id="gp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" class="gridline" fill="none"/></pattern></defs>
@@ -219,6 +250,23 @@ ul.hints li{background:var(--accent-soft);border-radius:8px;padding:6px 8px}
         <g id="gLinks"></g><g id="gNodes"></g><g id="gPkts"></g>
       </svg>
       <div class="hint" id="hint">แตะอุปกรณ์ด้านซ้ายเพื่อวาง · ลากเพื่อย้าย</div>
+    </div>
+    <section class="panel scan" id="scan" aria-label="สแกนอุปกรณ์">
+      <div class="row" style="justify-content:space-between"><h2>สแกนอุปกรณ์ในวง</h2><div class="row"><button class="b" id="scBack" hidden>กลับไปวงเดิม</button><button class="b" id="scLoad">โหลดวงออฟฟิศ 24 อุปกรณ์</button></div></div>
+      <p class="sub">กวาดหา IP แล้วอ่านชื่อ รุ่น serial และสถานะของทุกเครื่อง เหมือนที่สคริปต์จริงทำ</p>
+      <div class="flds">
+        <label class="fld">สแกนจากเครื่อง<select id="scSrc"></select></label>
+        <label class="fld grow">วงที่กวาด<input type="text" id="scNets" autocomplete="off" spellcheck="false" placeholder="192.168.1.0/24"></label>
+        <label class="fld">รอคำตอบ<select id="scTo"><option value="1">1 วินาที</option><option value="4">4 วินาที</option></select></label>
+        <label class="fld">SNMP<select id="scVer"><option value="v3">v3</option><option value="v2c">v2c</option></select></label>
+        <label class="chk"><input type="checkbox" id="scNb"> ไล่ต่อจากเพื่อนบ้าน (LLDP/CDP)</label>
+        <button class="b pri" id="scGo">เริ่มสแกน</button>
+      </div>
+      <p id="scState" role="status"></p>
+      <div id="scOut"></div>
+      <div class="qbrief"><b>มีสคริปต์ของตัวเองแล้ว?</b> สคริปต์จริงเข้ามาสแกนในหน้าเว็บนี้ไม่ได้ ให้รันกับ<a href="https://github.com/Folktom04/Network/tree/main/tools/netcollect" target="_blank" rel="noopener">วงออฟฟิศชุดเดียวกันบนคอม</a> แล้วเปิดไฟล์ผลที่นี่เพื่อเทียบเฉลย
+        <div class="row" style="margin-top:6px"><span class="filebtn"><button class="b" type="button" tabindex="-1">เปิดไฟล์ผลสแกน (.csv, .json)</button><input type="file" id="scFile" accept=".csv,.json,.txt" aria-label="เปิดไฟล์ผลสแกน"></span><span class="sub">ไฟล์ถูกอ่านในเบราว์เซอร์นี้เท่านั้น ไม่ได้ส่งหรือบันทึกไว้ที่ไหน</span></div></div>
+    </section>
     </div>
     <aside class="side">
       <section class="panel" id="insp" aria-live="polite"></section>
@@ -277,9 +325,13 @@ const T={
  camera:{n:'กล้อง IP',cat:'end',ports:1,wifi:true,d:'กล้องวงจรปิดที่ส่งภาพผ่านเครือข่าย'},
  nas:{n:'NAS',cat:'end',ports:2,wifi:false,d:'ที่เก็บไฟล์กลางของเครือข่าย (Network Attached Storage)'},
  tv:{n:'สมาร์ตทีวี',cat:'end',ports:1,wifi:true,d:'ทีวีที่ต่ออินเทอร์เน็ตได้ทั้งสายและ Wi-Fi'},
+ iot:{n:'อุปกรณ์ IoT',cat:'end',ports:1,wifi:true,d:'เซนเซอร์หรืออุปกรณ์อัจฉริยะ ส่วนใหญ่ไม่ตอบ SNMP สแกนแล้วเห็นแค่ IP กับ MAC'},
+ ups:{n:'UPS',cat:'end',ports:1,wifi:false,d:'เครื่องสำรองไฟที่มีการ์ดเครือข่าย ดูแบตเตอรี่และรุ่นผ่าน SNMP ได้'},
+ wlc:{n:'Wireless controller',cat:'end',ports:2,wifi:false,d:'ตัวควบคุมแอคเซสพอยต์หลายตัวจากจุดเดียว'},
  hub:{n:'ฮับ',cat:'net',ports:4,fwd:'hub',layer:'l1',d:'ทำงานชั้น 1: ได้รับข้อมูลจากพอร์ตไหน ก็ส่งซ้ำออกทุกพอร์ต ทุกเครื่องเห็นข้อมูลหมด จึงช้าและชนกันง่าย'},
  repeater:{n:'รีพีตเตอร์',cat:'net',ports:2,fwd:'hub',layer:'l1',d:'ทำงานชั้น 1: ขยายสัญญาณให้สายยาวขึ้น ส่งต่อทุกอย่างที่ได้รับ'},
  switch:{n:'สวิตช์',cat:'net',ports:8,fwd:'switch',layer:'l2',d:'ทำงานชั้น 2: จำว่าเครื่องไหนอยู่พอร์ตไหน (ตาราง MAC) แล้วส่งตรงไปพอร์ตนั้น ถ้ายังไม่รู้จักจะส่งออกทุกพอร์ตก่อน'},
+ l3switch:{n:'สวิตช์ชั้น 3',cat:'net',ports:48,fwd:'route',layer:'l3',d:'สวิตช์แกนหลักที่เชื่อมหลายวงเข้าด้วยกัน คั่นวงเหมือนเราเตอร์ จึงไม่ส่งต่อ broadcast และในแล็บนี้ไม่แจก DHCP'},
  ap:{n:'แอคเซสพอยต์',cat:'net',ports:1,fwd:'switch',layer:'l2',wifiHost:true,d:'ทำงานชั้น 2: ปล่อยสัญญาณ Wi-Fi ให้อุปกรณ์ไร้สายเข้าวงแลนที่มีสาย'},
  router:{n:'เราเตอร์',cat:'net',ports:5,fwd:'route',layer:'l3',dhcp:true,d:'ทำงานชั้น 3: เชื่อมต่างเครือข่าย (subnet) และออกอินเทอร์เน็ต มี DHCP แจก IP ให้เครื่องในวง'},
  wrouter:{n:'เราเตอร์ไร้สาย',cat:'net',ports:5,fwd:'route',layer:'l3',dhcp:true,wifiHost:true,d:'เราเตอร์ + สวิตช์ + Wi-Fi ในตัวเดียว แบบที่ใช้ตามบ้าน มี DHCP'},
@@ -287,7 +339,7 @@ const T={
  modem:{n:'โมเด็ม / ONU',cat:'wan',ports:2,fwd:'route',layer:'l3',d:'แปลงสัญญาณจากสายผู้ให้บริการ (ไฟเบอร์/ADSL) เป็นอีเทอร์เน็ตให้เราเตอร์'},
  internet:{n:'อินเทอร์เน็ต',cat:'wan',ports:4,fwd:'route',layer:'l3',d:'เครือข่ายภายนอก ในแล็บนี้แทนเซิร์ฟเวอร์ปลายทาง 8.8.8.8'}
 };
-const CATS=[['end','อุปกรณ์ปลายทาง',['pc','laptop','server','printer','phone','tablet','ipphone','camera','nas','tv']],['net','อุปกรณ์เครือข่าย',['hub','repeater','switch','ap','router','wrouter']],['sec','ความปลอดภัย',['firewall']],['wan','ออกภายนอก',['modem','internet']]];
+const CATS=[['end','อุปกรณ์ปลายทาง',['pc','laptop','server','printer','phone','tablet','ipphone','camera','nas','tv','iot','ups','wlc']],['net','อุปกรณ์เครือข่าย',['hub','repeater','switch','l3switch','ap','router','wrouter']],['sec','ความปลอดภัย',['firewall']],['wan','ออกภายนอก',['modem','internet']]];
 const isHost=n=>!T[n.type].fwd;
 const LAYER={l1:'ชั้น 1 Physical',l2:'ชั้น 2 Data Link',l3:'ชั้น 3 Network'};
 
@@ -295,6 +347,8 @@ const LAYER={l1:'ชั้น 1 Physical',l2:'ชั้น 2 Data Link',l3:'ช�
 let S={nodes:[],links:[],seq:1,subnets:0};
 let macT={}; // switchId -> {hostId: linkId}
 let sel=null, selLink=null, mode='sel', cable='utp', pick=null;
+let marks={}, marksFor=null; // scan result badge per node id, valid only for the board it was made on
+const isDhcp=n=>!!T[n.type].dhcp&&!n.noDhcp;
 const byId=id=>S.nodes.find(n=>n.id===id);
 const linkById=id=>S.links.find(l=>l.id===id);
 const linksOf=id=>S.links.filter(l=>l.a===id||l.b===id);
@@ -337,7 +391,7 @@ function removeNode(id){ S.links=S.links.filter(l=>l.a!==id&&l.b!==id); S.nodes=
 function dhcpServerFor(h){
   const seen=new Set([h.id]), q=[h.id];
   while(q.length){ const id=q.shift(); for(const l of linksOf(id)){ const o=byId(other(l,id)); if(seen.has(o.id)) continue; seen.add(o.id);
-    if(T[o.type].dhcp) return o; if(T[o.type].fwd==='hub'||T[o.type].fwd==='switch') q.push(o.id); } }
+    if(isDhcp(o)) return o; if(T[o.type].fwd==='hub'||T[o.type].fwd==='switch') q.push(o.id); } }
   return null;
 }
 function nextHop(fromId,dstId,inLinkId){
@@ -347,7 +401,7 @@ function nextHop(fromId,dstId,inLinkId){
       const on=byId(o); if(o!==dstId&&(isHost(on)||on.type==='internet')) continue; seen.add(o); prev[o]={id,l:l.id}; q.push(o); } }
   if(!prev[dstId]) return null; let cur=dstId; while(prev[cur].id!==fromId) cur=prev[cur].id; return prev[cur].l;
 }
-const subnetOf=n=>n.ip&&n.ip.startsWith('169.254.')?'169.254':n.ip&&n.ip.startsWith('192.168.')?n.ip.split('.').slice(0,3).join('.'):n.ip?'x'+n.ip:'';
+const subnetOf=n=>n.ip&&n.ip.startsWith('169.254.')?'169.254':n.ip&&/^(192\.168|127)\./.test(n.ip)?n.ip.split('.').slice(0,3).join('.'):n.ip?'x'+n.ip:'';
 function assignInstant(h){ const r=dhcpServerFor(h); if(!r){ h.ip=''; h.gw=''; return false; } giveLease(r,h); return true; }
 function giveLease(r,h){ r.leases=r.leases||{}; let ip=r.leases[h.id];
   if(!ip){ const used=new Set(Object.values(r.leases)); for(let k=10;k<250;k++){ const c=`192.168.${r.net}.${k}`; if(!used.has(c)){ ip=c; break; } } r.leases[h.id]=ip; }
@@ -371,13 +425,14 @@ function render(){
     icon(n.type,g,-18,-18,36);
     const lb=sv('text',{y:42,class:'nlabel'},g); lb.textContent=n.name;
     const ipT=sv('text',{y:55,class:'nip'+(n.ip?'':(isHost(n)?' none':''))},g);
+    if(marksFor===S&&marks[n.id]){ const bg=sv('g',{class:'badge '+marks[n.id],transform:'translate(25,-25)'},g); sv('circle',{r:9},bg); sv('text',{y:4},bg).textContent=LV_ICON[marks[n.id]]; }
     ipT.textContent=n.ip?(n.ip.startsWith('169.254')?n.ip+' (APIPA)':n.ip):(isHost(n)?'ยังไม่มี IP':'');
   }
-  fillSelects(); renderInsp(); save();
+  syncScan(); fillSelects(); renderInsp(); save();
   $('#hint').textContent=mode==='con'?(pick?'แตะอุปกรณ์ปลายสายอีกตัว':'แตะอุปกรณ์ตัวแรกเพื่อเริ่มเดินสาย'):'แตะอุปกรณ์ด้านซ้ายเพื่อวาง · ลากเพื่อย้าย · แตะสายเพื่อเลือก';
 }
 function fillSelects(){
-  const opts=S.nodes.filter(n=>isHost(n)||n.type==='internet'||T[n.type].fwd==='route');
+  const opts=S.nodes.filter(n=>isHost(n)||n.type==='internet'||T[n.type].fwd==='route'||(n.dv&&n.ip));
   for(const id of ['pSrc','pDst']){ const s=$('#'+id), v=s.value; s.textContent='';
     opts.forEach(n=>{ const o=document.createElement('option'); o.value=n.id; o.textContent=n.name; s.append(o); });
     if(opts.some(n=>n.id===v)) s.value=v; }
@@ -397,14 +452,14 @@ function renderInsp(){
   if(!n){ const hosts=S.nodes.filter(isHost), noip=hosts.filter(h=>!h.ip||h.ip.startsWith('169.254')).length;
     box.innerHTML=`<p class="eyebrow">ภาพรวมเครือข่าย</p><h2>${S.nodes.length} อุปกรณ์ · ${S.links.length} เส้นสาย</h2>
       <dl class="kv"><dt>เครื่องปลายทาง</dt><dd>${hosts.length} เครื่อง</dd><dt>ยังไม่มี IP</dt><dd>${noip} เครื่อง</dd>
-      <dt>เราเตอร์ (subnet)</dt><dd>${S.nodes.filter(x=>T[x.type].dhcp).map(r=>esc(r.name)+' · 192.168.'+r.net+'.0/24').join('<br>')||'ไม่มี'}</dd></dl>
+      <dt>เราเตอร์ (subnet)</dt><dd>${S.nodes.filter(isDhcp).map(r=>esc(r.name)+' · 192.168.'+r.net+'.0/24').join('<br>')||'ไม่มี'}</dd></dl>
       <p class="sub">แตะอุปกรณ์บนกระดานเพื่อดูรายละเอียด ตั้งชื่อ ดูตาราง MAC หรือส่ง Ping</p>`; return; }
   const t=T[n.type]; const used=linksOf(n.id).filter(l=>l.kind!=='wifi').length, wl=linksOf(n.id).filter(l=>l.kind==='wifi').length;
   let extra='';
   if(t.fwd==='switch'){ const tb=macT[n.id]||{}; const rows=Object.entries(tb).filter(([h])=>byId(h));
     extra=`<div><p class="eyebrow">ตาราง MAC (เรียนรู้จากแพ็กเก็ตที่ผ่าน)</p>${rows.length?`<table class="mac"><thead><tr><th>MAC</th><th>ไปทาง</th></tr></thead><tbody>${rows.map(([h,lid])=>{const L=linkById(lid);return `<tr><td>${esc(byId(h).mac)}<br><span style="font-family:var(--body)">${esc(byId(h).name)}</span></td><td style="font-family:var(--body)">${L?esc(byId(other(L,n.id)).name):'-'}</td></tr>`;}).join('')}</tbody></table>`:'<p class="sub">ยังว่าง ลองส่ง Ping ผ่านสวิตช์นี้</p>'}</div>
       <button class="b" id="clrMac">ล้างตาราง MAC</button>`; }
-  if(t.dhcp){ const ls=Object.entries(n.leases||{}).filter(([h])=>byId(h));
+  if(isDhcp(n)){ const ls=Object.entries(n.leases||{}).filter(([h])=>byId(h));
     extra=`<div><p class="eyebrow">DHCP · แจก IP ในวง 192.168.${n.net}.0/24</p>${ls.length?`<table class="mac"><thead><tr><th>เครื่อง</th><th>IP</th></tr></thead><tbody>${ls.map(([h,ip])=>`<tr><td style="font-family:var(--body)">${esc(byId(h).name)}</td><td>${ip}</td></tr>`).join('')}</tbody></table>`:'<p class="sub">ยังไม่ได้แจก IP ให้ใคร</p>'}</div>`; }
   if(n.type==='firewall'){ extra=`<div><p class="eyebrow">กฎไฟร์วอลล์</p>
       <label class="chk"><input type="checkbox" id="fwPing" ${n.allowPing?'checked':''}> อนุญาต Ping (ICMP)</label>
@@ -417,15 +472,19 @@ function renderInsp(){
       ${isHost(n)?`<dt>Subnet mask</dt><dd class="mono">${n.ip?'255.255.255.0':'—'}</dd><dt>Gateway</dt><dd class="mono">${n.gw||'—'}</dd>`:''}
       <dt>MAC</dt><dd class="mono">${n.mac}</dd><dt>พอร์ตแลน</dt><dd>${used}/${t.ports} ใช้อยู่${wl?` · Wi-Fi ${wl} เครื่อง`:''}</dd></dl>
     ${extra}
-    <div class="row">${isHost(n)?`<button class="b" id="renew">ขอ IP ใหม่</button><button class="b" id="pingFrom">Ping จากเครื่องนี้</button>`:''}<button class="b danger" id="delNode">ลบอุปกรณ์</button></div>`;
+    ${prof(n).snmp?`<details><summary>สภาพเครื่องที่ตั้งไว้ (มีเฉลย)</summary><select id="nf" aria-label="สภาพเครื่อง"><option value="">ปกติ</option>${Object.keys(FAULTS).map(k=>`<option value="${k}"${n.fault===k?' selected':''}>${FAULTS[k][0]}</option>`).join('')}</select></details>`:''}
+    <div class="row">${isHost(n)&&!n.dv?`<button class="b" id="renew">ขอ IP ใหม่</button>`:''}${isHost(n)?`<button class="b" id="pingFrom">Ping จากเครื่องนี้</button>`:''}<button class="b danger" id="delNode">ลบอุปกรณ์</button></div>`;
   $('#nm').onchange=e=>{ n.name=e.target.value.trim()||t.n; render(); };
   $('#delNode').onclick=()=>{ log(`ลบ ${n.name}`,'info'); removeNode(n.id); sel=null; render(); };
+  if($('#nf')) $('#nf').onchange=e=>{ setFault(n,e.target.value); render(); };
   if($('#clrMac')) $('#clrMac').onclick=()=>{ macT[n.id]={}; renderInsp(); };
   if($('#renew')) $('#renew').onclick=()=>{ n.ip=''; n.gw=''; render(); dhcpRequest(n); };
   if($('#pingFrom')) $('#pingFrom').onclick=()=>{ $('#pSrc').value=n.id; $('#pDst').focus(); };
   if($('#fwPing')) $('#fwPing').onchange=e=>{ n.allowPing=e.target.checked; save(); };
   if($('#fwNet')) $('#fwNet').onchange=e=>{ n.allowNet=e.target.checked; save(); };
 }
+
+function setFault(n,k){ if(k) n.fault=k; else delete n.fault; delete marks[n.id]; log(`${n.name}: ${k?FAULTS[k][0]:'กลับเป็นปกติ'} · สแกนใหม่เพื่อดูผล`,'info'); }
 
 /* ---------------- packet engine (rAF only while packets fly) ---------------- */
 let flying=[], raf=0, pseq=0, pending=[];
@@ -457,6 +516,8 @@ function arrive(pk,nodeId,inLink){
   const node=byId(nodeId); if(!node) return; const t=T[node.type];
   if(pk.seen.has(nodeId)) return; pk.seen.add(nodeId); pk.hops++;
   const bcast=pk.dst==='*';
+  if(node.fault==='offline'){ mark(node,'drop','✕'); log(`${node.name} ไม่ตอบ (เครื่องดับ)`,'bad'); return; }
+  if(nodeId===pk.dst&&node.ip&&t.fwd==='switch'){ pk.onArrive&&pk.onArrive(node,pk); return; } // a switch with a management IP
   if(t.fwd==='hub'){ flood(pk,node,inLink); return; }
   if(t.fwd==='switch'){
     const tb=macT[node.id]=macT[node.id]||{}; if(!tb[pk.src]){ tb[pk.src]=inLink; if(sel===node.id) renderInsp(); }
@@ -464,7 +525,7 @@ function arrive(pk,nodeId,inLink){
     else { if(!bcast&&!pk.flooded){ pk.flooded=1; log(`${node.name} ยังไม่รู้ว่า ${byId(pk.dst)?.name||'ปลายทาง'} อยู่พอร์ตไหน จึงส่งออกทุกพอร์ต (flood)`,'info'); } flood(pk,node,inLink); }
     return; }
   if(bcast){
-    if(pk.type==='dhcp'&&t.dhcp){ pk.answered=true; const host=byId(pk.src);
+    if(pk.type==='dhcp'&&isDhcp(node)){ pk.answered=true; const host=byId(pk.src);
       log(`${node.name} ได้ DHCP Discover จาก ${host.name} → ตอบ Offer`,'dhcp');
       const off=mkPk('offer','OFFER',node.id,host.id,{onArrive:()=>{ giveLease(node,host); log(`${host.name} ได้ IP ${host.ip} (gateway ${host.gw})`,'ok'); mark(host,'ok-mark','✓'); render(); }});
       const l=nextHop(node.id,host.id,null)||null; if(l) send(off,node.id,linkById(l)); return; }
@@ -479,8 +540,8 @@ function arrive(pk,nodeId,inLink){
     if((pk.type==='ping'||pk.type==='pong')&&!node.allowPing){ mark(node,'drop','✕'); log(`${node.name} บล็อก Ping ตามกฎ (ICMP ไม่อนุญาต)`,'bad'); pk.blocked=1; return; }
     if((s?.type==='internet'||d?.type==='internet')&&!node.allowNet){ mark(node,'drop','✕'); log(`${node.name} บล็อกการออกอินเทอร์เน็ต`,'bad'); pk.blocked=1; return; }
   }
-  if(T[node.type].dhcp){ const s0=byId(pk.src); if(s0&&isHost(s0)&&s0.ip&&dhcpServerFor(s0)===node&&subnetOf(s0)!=='192.168.'+node.net){ mark(node,'drop','✕'); log(`${node.name} ไม่รับแพ็กเก็ตจาก ${s0.name} เพราะ IP ${s0.ip} ไม่อยู่ในวง 192.168.${node.net}.0/24 ของเราเตอร์`,'bad'); pk.blocked=1; return; } }
-  { const s0=byId(pk.src), d0=byId(pk.dst); if(node.type!=='wrouter'&&s0&&d0&&isHost(s0)&&isHost(d0)&&subnetOf(s0)===subnetOf(d0)) return; }
+  if(isDhcp(node)){ const s0=byId(pk.src); if(s0&&isHost(s0)&&s0.ip&&dhcpServerFor(s0)===node&&subnetOf(s0)!=='192.168.'+node.net){ mark(node,'drop','✕'); log(`${node.name} ไม่รับแพ็กเก็ตจาก ${s0.name} เพราะ IP ${s0.ip} ไม่อยู่ในวง 192.168.${node.net}.0/24 ของเราเตอร์`,'bad'); pk.blocked=1; return; } }
+  { const s0=byId(pk.src), d0=byId(pk.dst); if(!['wrouter','l3switch'].includes(node.type)&&s0&&d0&&isHost(s0)&&isHost(d0)&&subnetOf(s0)===subnetOf(d0)) return; }
   pk.routed=true;
   const l=nextHop(node.id,pk.dst,inLink);
   if(!l){ mark(node,'drop','✕'); log(`${node.name} ไม่มีเส้นทางไป ${byId(pk.dst)?.name||'ปลายทาง'}${pathNodes(node.id,pk.dst,true)?' (ทางเดียวที่มีต้องข้ามอินเทอร์เน็ต แต่ IP ภายใน 192.168.x.x ส่งข้ามอินเทอร์เน็ตไม่ได้ ต้องมีสาย WAN ตรงหรือ VPN)':''}`,'bad'); pk.noroute=1; return; }
@@ -488,7 +549,7 @@ function arrive(pk,nodeId,inLink){
 }
 function mkPk(type,label,src,dst,extra={}){ return Object.assign({id:++pseq,type,label,src,dst,seen:new Set([src]),live:0,hops:0},extra); }
 function launch(pk,fromNode){ const ls=linksOf(fromNode.id); if(!ls.length){ log(`${fromNode.name} ยังไม่ได้ต่อสาย`,'bad'); mark(fromNode,'drop','✕'); return false; }
-  if(T[fromNode.type].fwd==='route'&&pk.dst!=='*'){ const l=nextHop(fromNode.id,pk.dst,null); if(!l){ log(`${fromNode.name} ไม่มีเส้นทางไปปลายทาง`,'bad'); return false; } send(pk,fromNode.id,linkById(l)); return true; }
+  if(['route','switch'].includes(T[fromNode.type].fwd)&&pk.dst!=='*'){ const l=nextHop(fromNode.id,pk.dst,null); if(!l){ log(`${fromNode.name} ไม่มีเส้นทางไปปลายทาง`,'bad'); return false; } send(pk,fromNode.id,linkById(l)); return true; }
   ls.forEach(l=>send(pk,fromNode.id,l)); return true; }
 
 /* ---------------- actions ---------------- */
@@ -608,7 +669,10 @@ const HELP=[
  ['fw <ชื่อ> ping|internet on|off','ตั้งกฎไฟร์วอลล์'],
  ['show devices|links|ip|mac <สวิตช์>|dhcp <เราเตอร์>','ดูข้อมูล'],
  ['types','รายชื่อชนิดอุปกรณ์'],
- ['tpl office|home|hub|loop','โหลดเครือข่ายตัวอย่าง'],
+ ['scan','สแกนอุปกรณ์ในวงด้วยค่าที่ตั้งไว้'],
+ ['scan timeout 1|4 · lldp on|off · snmp v3|v2c','ตั้งค่าการสแกน'],
+ ['fault <ชื่อ> [ชนิด|none]','ตั้งหรือแก้ปัญหาของเครื่อง (ไม่ใส่ชนิด = ดูรายการ)'],
+ ['tpl office|home|hub|loop|scan','โหลดเครือข่ายตัวอย่าง'],
  ['speed <60-500>','ความเร็วแพ็กเก็ต'],
  ['wait <ms>','รอ (ใช้ในสคริปต์)'],
  ['clearmac [สวิตช์]','ล้างตาราง MAC'],
@@ -653,9 +717,9 @@ async function exec(line){
     if(w==='ip'){ S.nodes.filter(n=>n.ip).forEach(n=>out(pad(n.name,22)+pad(n.ip,16)+(n.gw?'gw '+n.gw:'')+(n.static?' static':''),'d')); return; }
     if(w==='mac'){ const n=find(a[2]); if(T[n.type].fwd!=='switch') throw new Error(`${n.name} ไม่มีตาราง MAC (ใช้กับสวิตช์หรือ AP)`); const tb=macT[n.id]||{}; const r=Object.entries(tb).filter(([h])=>byId(h));
       if(!r.length) out('ตาราง MAC ว่าง','d'); r.forEach(([h,lid])=>{ const L=linkById(lid); out(pad(byId(h).mac,19)+pad(byId(h).name,18)+'→ '+(L?byId(other(L,n.id)).name:'-'),'d'); }); return; }
-    if(w==='dhcp'){ const n=find(a[2]); if(!T[n.type].dhcp) throw new Error(`${n.name} ไม่ใช่ DHCP server`); out(`วง 192.168.${n.net}.0/24 · gateway ${n.ip}`,'d'); Object.entries(n.leases||{}).filter(([h])=>byId(h)).forEach(([h,ip])=>out(pad(byId(h).name,22)+ip,'d')); return; }
+    if(w==='dhcp'){ const n=find(a[2]); if(!isDhcp(n)) throw new Error(`${n.name} ไม่ใช่ DHCP server`); out(`วง 192.168.${n.net}.0/24 · gateway ${n.ip}`,'d'); Object.entries(n.leases||{}).filter(([h])=>byId(h)).forEach(([h,ip])=>out(pad(byId(h).name,22)+ip,'d')); return; }
     throw new Error('ใช้ show devices, show links, show ip, show mac <สวิตช์> หรือ show dhcp <เราเตอร์>'); }
-  case 'tpl': case 'template': { const k=(a[1]||'').toLowerCase(); if(!['office','home','hub','loop'].includes(k)) throw new Error('ตัวอย่างมี office, home, hub, loop'); loadTpl(k); out(`โหลดตัวอย่าง ${k} แล้ว`,'o'); return; }
+  case 'tpl': case 'template': { const k=(a[1]||'').toLowerCase(); if(!['office','home','hub','loop','scan'].includes(k)) throw new Error('ตัวอย่างมี office, home, hub, loop, scan'); loadTpl(k); out(`โหลดตัวอย่าง ${k} แล้ว`,'o'); return; }
   case 'speed': { const v=+a[1]; if(!(v>=60&&v<=500)) throw new Error('ความเร็วต้องอยู่ระหว่าง 60–500'); $('#speed').value=v; out('speed = '+v,'o'); return; }
   case 'wait': case 'sleep': { const ms=Math.min(10000,+a[1]||500); await new Promise(r=>setTimeout(r,ms)); return; }
   case 'clearmac': { if(a[1]){ macT[find(a[1]).id]={}; } else macT={}; render(); out('ล้างตาราง MAC แล้ว','o'); return; }
@@ -663,6 +727,13 @@ async function exec(line){
   case 'check': if(!curQ) throw new Error('ยังไม่ได้เลือกโจทย์ · ใช้ scenario <ชื่อ> หรือเปิดแท็บ "โจทย์"'); await checkQ(); return;
   case 'hint': if(!curQ) throw new Error('ยังไม่ได้เลือกโจทย์'); showHint(); return;
   case 'scenario': case 'quiz': { const id=(a[1]||'').toLowerCase(); if(!QUIZ.find(q=>q.id===id)){ QUIZ.forEach(q=>out(pad(q.id,10)+q.title,'d')); return; } await startQ(id); tab('T'); return; }
+  case 'scan': { const o=scanOpt(), w=(a[1]||'').toLowerCase(), v=(a[2]||'').toLowerCase();
+    if(!w){ const r=await runScan(); if(!r) return; r.devices.forEach(d=>out(pad(d.ip||'—',15)+pad(d.name||'(ไม่มีชื่อ)',18)+(d.m||d.v||'—'),d.full?'o':'d')); r.hosts.forEach(h=>out(pad(h.ip,15)+'มีแค่ IP/MAC '+h.mac,'d')); r.errors.forEach(e=>out(`${e.ip}: ${e.error}`,'e')); out(`เจอ ${r.devices.length} อุปกรณ์ · ดูรายละเอียดในตารางใต้กระดาน`); return; }
+    if(w==='timeout'&&['1','4'].includes(v)) o.to=+v; else if(w==='lldp'&&['on','off'].includes(v)) o.nb=v==='on'; else if(w==='snmp'&&['v3','v2c'].includes(v)) o.ver=v; else throw new Error('รูปแบบ: scan · scan timeout 1|4 · scan lldp on|off · scan snmp v3|v2c');
+    render(); out(`ตั้งค่าสแกน: รอ ${o.to} วินาที · LLDP ${o.nb?'on':'off'} · SNMP ${o.ver}`,'o'); return; }
+  case 'fault': { const n=find(a[1]), k=(a[2]||'').toLowerCase(); if(!prof(n).snmp) throw new Error(`${n.name} ไม่มี SNMP จึงตั้งปัญหาไม่ได้`);
+    if(k!=='none'&&!FAULTS[k]){ out(pad('none',12)+'ปกติ','d'); Object.keys(FAULTS).forEach(f=>out(pad(f,12)+FAULTS[f][0],'d')); return; }
+    setFault(n,k==='none'?'':k); render(); out(`${n.name}: ${k==='none'?'ปกติ':FAULTS[k][0]}`,'o'); return; }
   case 'reset': S={nodes:[],links:[],seq:1,subnets:0}; macT={}; sel=null; selLink=null; render(); out('ล้างกระดานแล้ว','o'); return;
   default: throw new Error(`ไม่รู้จักคำสั่ง "${a[0]}" · พิมพ์ help เพื่อดูคำสั่งทั้งหมด`);
   }
@@ -817,6 +888,10 @@ const QUIZ=[
   setup:BASE+'\nautoip\nunlink ONU FW\nfw FW ping off\nip PC2 192.168.10.20 192.168.10.1',goals:[['ping','PC1','NET'],['ping','PC2','SRV'],['ping','PC2','NET']],
   hints:['มีปัญหามากกว่า 1 จุด ให้ไล่ทีละชั้น: สาย → IP → กฎไฟร์วอลล์','show links: ONU กับ FW ยังต่อกันอยู่ไหม · show ip: PC2 อยู่วงเดียวกับเพื่อนไหม','link ONU FW · ip PC2 dhcp · fw FW ping on'],
   learn:'ปัญหาจริงมักซ้อนกันหลายจุด ไล่ตามชั้น OSI จากล่างขึ้นบน (สาย → IP → นโยบาย) จะหาเจอเร็วที่สุด'},
+ {id:'scan',lv:'h',title:'ระบบสแกนเจออุปกรณ์ไม่ครบ',who:'หัวหน้าฝ่าย IT',text:'"สคริปต์สแกนทำบัญชีอุปกรณ์ออกมาแล้ว แต่ไม่มีสาขาเชียงใหม่ เซิร์ฟเวอร์เก่าก็หายไป และ switch บางตัวไม่มี serial ช่วยทำให้ได้ข้อมูลครบก่อนส่งบัญชีวันนี้"',
+  setup:'tpl scan\nscan lldp off',goals:[['scan','BR-RTR-01','full'],['scan','SRV-OLD-01','full'],['scan','ACC-SW-4F','serial'],['scan','ACC-SW-6F','serial'],['scan','ACC-SW-5F','login']],
+  hints:['กด "เริ่มสแกน" ใต้กระดาน แล้วแตะ IP ในตารางเพื่ออ่านว่าแต่ละเครื่องติดอะไร','สาขาอยู่นอกวงที่กวาด ต้องไล่ต่อจากเพื่อนบ้าน: scan lldp on · เครื่องเก่าตอบช้า: scan timeout 4','แก้ที่ตัวเครื่อง: fault ACC-SW-4F none (ตั้งรหัส SNMP ให้ตรง) · fault ACC-SW-6F none (เปิด SNMP) · fault ACC-SW-5F none (ตั้งรหัส SSH ให้ตรง)'],
+  learn:'สแกนไม่เจอไม่ได้แปลว่าไม่มีเครื่อง ให้ไล่ดูช่วงที่กวาด เวลารอ รหัส และบริการ SNMP/SSH ที่ตัวเครื่อง แล้วเทียบกับ LLDP และ ARP เสมอ (L39, L55)'},
  {id:'branch',lv:'a',title:'เปิดสาขาใหม่ เข้าเซิร์ฟเวอร์สำนักงานใหญ่ไม่ได้',who:'ผู้จัดการสาขา (BR1, BR2)',text:'"สาขาใหม่มีเราเตอร์ R2 ของตัวเองแล้ว แต่เปิดไฟล์บน SRV ที่สำนักงานใหญ่ไม่ได้ และ BR2 ที่ช่างตั้งค่าโดยคัดลอกจากเครื่องที่สำนักงานใหญ่ ใช้อะไรไม่ได้เลย"',
   setup:BASE+'\nadd router R2 900 120\nadd switch SW2 900 300\nadd pc BR1 860 450\nadd pc BR2 960 560\nlink R2 SW2\nlink SW2 BR1\nlink SW2 BR2\nautoip\nip BR2 192.168.1.77 192.168.1.1',goals:[['ping','BR1','SRV'],['ping','BR2','SRV'],['ping','BR1','NET']],
   hints:['สาขาเป็นอีกวงหนึ่ง (192.168.2.0/24 ของ R2) ต้องมีเส้นทางเชื่อม R2 กับ R1 ของสำนักงานใหญ่','IP ภายในส่งข้ามอินเทอร์เน็ตไม่ได้ จะต่อ R2 เข้า NET เฉย ๆ ไม่พอ ต้องมีวงจร WAN ตรง (หรือ VPN ในงานจริง) · และดู show ip ว่า BR2 อยู่วงไหน','link R2 R1 fiber · ip BR2 dhcp'],
@@ -844,6 +919,7 @@ const QBRIEF={
  ports:{k:["ฮับ (L1) ส่งทุกอย่างไปทุกพอร์ต ทุกเครื่องแย่งกันใช้สาย (collision domain เดียว)", "สวิตช์ (L2) เรียนรู้ MAC แล้วส่งเฉพาะพอร์ตปลายทาง เร็วกว่าและปลอดภัยกว่า", "พอร์ตไม่พอ แก้ด้วยการเพิ่มสวิตช์แล้วต่อ uplink เข้าอุปกรณ์ที่มีพอร์ตว่าง", "อุปกรณ์ในแล็บมีจำนวนพอร์ตจำกัดเหมือนของจริง แตะอุปกรณ์เพื่อดูพอร์ตที่ใช้"],c:["add switch <ชื่อ>", "link <A> <B>", "dhcp <เครื่อง>", "show links"],l:["L05-network-devices"]},
  wifi:{k:["แอคเซสพอยต์ (AP) ทำหน้าที่แค่ปล่อยสัญญาณและส่งต่อไปยัง LAN ไม่ได้แจก IP เอง", "\"ต่อ Wi-Fi ติดแต่ไม่มีเน็ต\" มักแปลว่าเชื่อมชั้น 2 ได้ แต่ไม่ได้ IP หรือออกนอกวงไม่ได้", "AP ต้องมีสาย uplink เข้าสวิตช์หรือเราเตอร์ของวงหลัก เครื่องไร้สายจึงได้ IP จาก DHCP", "ต่างจากเราเตอร์ไร้สาย (wrouter) ที่มีทั้ง AP + router + DHCP ในตัว"],c:["show links", "show ip", "link <A> <B>", "dhcp all"],l:["L51-wireless-basics", "L15-dhcp"]},
  outage:{k:["ปัญหาจริงมักซ้อนกันหลายจุด แก้จุดแรกได้แล้วยังไม่ผ่าน อย่าเพิ่งสรุปว่าแก้ผิด", "ไล่ทีละชั้น: สาย (show links) → IP (show ip) → นโยบาย/กฎไฟร์วอลล์", "เส้นทางออกเน็ตในแล็บ: เครื่อง → สวิตช์ → เราเตอร์ → ไฟร์วอลล์ → ONU → อินเทอร์เน็ต", "เปรียบเทียบกับแผนผังเดิมก่อนย้ายอุปกรณ์ ช่วยหาสายที่ต่อผิด/ขาด"],c:["show links", "show ip", "link <A> <B>", "ip <เครื่อง> dhcp", "fw <ไฟร์วอลล์> <internet|ping> <on|off>"],l:["L30-troubleshooting-methodology", "L17-nat-pat"]},
+ scan:{k:["SNMP คือช่องทางถามชื่อ รุ่น serial และเวลาที่เปิดเครื่อง ต้องเปิดบริการและใช้รหัสตรงกันทั้งสองฝั่ง", "สคริปต์กวาดได้เฉพาะวงที่สั่ง เครื่องนอกวงต้องไล่จากตารางเพื่อนบ้าน (LLDP/CDP) ของ switch", "เครื่องตอบช้ากว่า timeout จะดูเหมือนไม่มีเครื่อง", "ตาราง ARP บอกแค่ IP กับ MAC และอาจเป็นข้อมูลเก่าของเครื่องที่ดับแล้ว", "CPU และสถานะพอร์ตในแล็บนี้ได้จากการล็อกอิน SSH หรือ API ซึ่งใช้รหัสคนละชุดกับ SNMP"],c:["scan", "scan lldp on", "scan timeout 4", "fault <เครื่อง>", "fault <เครื่อง> none"],l:["L39-cdp-lldp-documentation", "L55-ntp-syslog-snmp", "L81-python-for-network"]},
  branch:{k:["แต่ละสาขาเป็นคนละ subnet มีเราเตอร์ของตัวเองเป็น gateway", "คุยข้ามวงต้องมีเส้นทางระหว่างเราเตอร์ (routing) ในงานจริงใช้วงจร WAN/MPLS หรือ IPsec VPN", "private IP (192.168.x.x) ส่งข้ามอินเทอร์เน็ตตรงๆ ไม่ได้ ในแล็บจึงใช้สาย WAN ตรงแทน", "ห้ามคัดลอก IP/gateway จากอีกวงมาใช้ เครื่องจะอยู่ผิดวงและหา gateway ไม่เจอ"],c:["show ip", "show links", "link <A> <B> fiber", "ip <เครื่อง> dhcp", "ping <A> <B>"],l:["L41-routing-table-static", "L57-wan-technologies", "L58-ipsec-site-to-site"]},
  guest:{k:["แขกต้องอยู่คนละวง (segment) กับเซิร์ฟเวอร์และเครื่องพนักงาน ใช้ได้แค่อินเทอร์เน็ต", "AP ที่เสียบในสวิตช์ภายใน = แขกอยู่วงเดียวกับเซิร์ฟเวอร์ เข้าถึงทุกอย่างได้", "งานจริงใช้ VLAN แขก + firewall policy (ขาออกเน็ตเท่านั้น) หรือ guest SSID แยก", "แล็บนี้จำลองด้วยเราเตอร์แยกที่ออกเน็ตเอง · ย้ายวงแล้วเครื่องต้องขอ IP ใหม่"],c:["add wrouter <ชื่อ>", "link / unlink <A> <B>", "ip <เครื่อง> dhcp", "ping <A> <B>"],l:["L32-vlan", "L52-wlan-enterprise", "L67-segmentation-dmz"]},
  redund:{k:["Single Point of Failure (SPOF) = จุดที่เสียจุดเดียวแล้วบริการล่มทั้งหมด", "หา SPOF: ลองตัดสายทีละเส้นในใจ ถ้าเส้นไหนขาดแล้วไปไม่ถึงปลายทาง เส้นนั้นคือ SPOF", "แก้ด้วยเส้นทางสำรอง: สวิตช์มี uplink 2 เส้น เซิร์ฟเวอร์ต่อ 2 สวิตช์ (NIC teaming/LACP)", "เมื่อมีหลายเส้นทาง ต้องเปิด STP กันลูป broadcast (สวิตช์จริงเปิดไว้เป็นค่าเริ่มต้น)", "PC ทั่วไปมีการ์ดแลนพอร์ตเดียว สายของ PC เองจึงไม่นับเป็นเป้าหมายในโจทย์นี้"],c:["show links", "link <A> <B>", "check (ตรวจว่ารอดเมื่อสายขาดทีละเส้น)"],l:["L35-stp", "L37-etherchannel-lacp", "L93-ha-dr"]},
@@ -871,9 +947,10 @@ async function startQ(id){
   log(`เปิดโจทย์ "${q.title}" · ${q.text}`,'info'); out(`โจทย์: ${q.title} · ใช้ check เพื่อตรวจ, hint เพื่อขอคำใบ้`,'c');
   const hs=S.nodes.filter(n=>isHost(n)); if(hs[0]) $('#pSrc').value=hs[0].id;
 }
-function goalText(g){ return g[0]==='ping'?`${g[1]} ping ${g[2]} ได้`:g[0]==='nodup'?'ไม่มี IP ซ้ำกันในวง':g[0]==='noreach'?`${g[1]} ต้องเข้า ${g[2]} ไม่ได้ (แยกวงแล้ว)`:g[0]==='survive'?`${g[1]} ถึง ${g[2]} ได้ แม้สายเส้นใดเส้นหนึ่งขาด`:g[0]==='via'?`${g[1]} ไป ${g[2]} ผ่าน${T[g[3]].n}`:g[0]==='wifi'?`${g[1]} เชื่อมต่อด้วย Wi-Fi`:g[0]==='nohub'?'ไม่มีฮับในเครือข่าย':'ทุกเครื่องได้ IP จริง (ไม่ใช่ 169.254)'; }
+function goalText(g){ return g[0]==='scan'?`สแกนแล้ว${{full:`เจอ ${g[1]} และเครื่องตอบ SNMP`,serial:`ได้ serial ของ ${g[1]}`,login:`ล็อกอินดึงข้อมูล ${g[1]} ได้`}[g[2]]}`:g[0]==='ping'?`${g[1]} ping ${g[2]} ได้`:g[0]==='nodup'?'ไม่มี IP ซ้ำกันในวง':g[0]==='noreach'?`${g[1]} ต้องเข้า ${g[2]} ไม่ได้ (แยกวงแล้ว)`:g[0]==='survive'?`${g[1]} ถึง ${g[2]} ได้ แม้สายเส้นใดเส้นหนึ่งขาด`:g[0]==='via'?`${g[1]} ไป ${g[2]} ผ่าน${T[g[3]].n}`:g[0]==='wifi'?`${g[1]} เชื่อมต่อด้วย Wi-Fi`:g[0]==='nohub'?'ไม่มีฮับในเครือข่าย':'ทุกเครื่องได้ IP จริง (ไม่ใช่ 169.254)'; }
 function evalGoal(g){ try{
   if(g[0]==='ping') return reach(g[1],g[2]);
+  if(g[0]==='scan'){ const r=simScan().devices.find(x=>x.node===find(g[1])); if(!r) return `สแกนด้วยค่าปัจจุบันแล้วไม่เจอ ${g[1]}`; if(!r.full) return `${g[1]} ไม่ตอบ SNMP เห็นแค่ชื่อกับรุ่นจากเพื่อนบ้าน`; return g[2]==='serial'&&!r.s?`${g[1]} ไม่มี serial`:g[2]==='login'&&r.login!=='ok'?`${g[1]} ล็อกอิน SSH ไม่ผ่าน`:''; }
   if(g[0]==='nodup'){ const seen={}; for(const n of S.nodes){ if(!n.ip) continue; if(seen[n.ip]) return `${seen[n.ip]} กับ ${n.name} ใช้ ${n.ip} ซ้ำกัน`; seen[n.ip]=n.name; } return ''; }
   if(g[0]==='noreach'){ return reach(g[1],g[2])?'':`${g[1]} ยังเข้าถึง ${g[2]} ได้ ต้องแยกให้อยู่คนละวงที่ไม่มีเส้นทางถึงกัน`; }
   if(g[0]==='survive'){ const r0=reach(g[1],g[2]); if(r0) return r0; const A=find(g[1]), B=find(g[2]);
@@ -906,11 +983,229 @@ $('#qCheck').onclick=()=>checkQ(); $('#qHint').onclick=showHint; $('#qReset').on
 $('#qBack').onclick=()=>{ clearInterval(qTimerI); curQ=null; $('#qCase').hidden=true; $('#qCase').style.display=''; $('#qList').hidden=false; qList(); };
 qList();
 
+/* ---------------- simulated office + device scanner ---------------- */
+// Same 24 devices as tools/netcollect (lab --topology office): IPs, names, models and results come from a real netcollect run.
+// t type · v vendor · m model · s serial · ver version · up uptime · pm what neighbours announce (LLDP/CDP) · col data read after login
+const DV={
+ "CORE-SW-01":{"t":"l3switch","x":500,"y":190,"ip":"127.0.10.2","mac":"70:0f:00:0a:02:00","ip2":"127.0.20.2","snmp":1,"v":"Cisco","m":"C9300-48P","s":"FOC2412X0AB","ver":"17.9.4a","loc":"HQ, DC room, Rack A1","up":"17d 17:56","col":{"cpu":12,"ifs":[["Vlan10","127.0.10.2","up","MGMT",0],["Vlan20","127.0.20.2","up","SERVERS",0],["GigabitEthernet1/0/1","","up","to-EDGE-RTR-01",0],["GigabitEthernet1/0/46","","up","to-ACC-SW-1F",0],["GigabitEthernet1/0/47","","up","to-ACC-SW-2F",0],["GigabitEthernet1/0/48","","up","to-FGT-HQ",0],["GigabitEthernet1/0/30","","down","",0]],"f":[]}},
+ "EDGE-RTR-01":{"t":"router","x":190,"y":60,"ip":"127.0.10.1","mac":"70:0f:00:0a:01:00","snmp":1,"v":"Cisco","m":"C8300-1N1S-4T2X","s":"FDO2501A0XY","ver":"17.12.3","loc":"HQ, DC room, Rack A1","up":"17d 17:56","col":{"cpu":10,"ifs":[["GigabitEthernet0/0/0","203.0.113.2","up","ISP-A",0],["GigabitEthernet0/0/1","198.51.100.2","up","ISP-B",0],["GigabitEthernet0/0/2","127.0.10.1","up","MGMT",0]],"f":[["critical","bgp","198.51.100.1","BGP ไม่ขึ้น (state=active, AS 65002)"]]}},
+ "ACC-SW-1F":{"t":"switch","x":170,"y":340,"ip":"127.0.10.11","mac":"70:0f:00:0a:0b:00","snmp":1,"v":"Cisco","m":"C9200L-24P-4G","s":"JAE24120ABC","ver":"17.6.5","loc":"HQ, 1st floor IDF","up":"17d 17:58","col":{"cpu":88,"ifs":[["Vlan10","127.0.10.11","up","MGMT",0],["GigabitEthernet1/0/24","","up","uplink-core",0],["GigabitEthernet1/0/5","","up","PRN-1F",412]],"f":[["warning","resources","cpu","CPU 88% สูงกว่าเกณฑ์ 80%"],["warning","interface","GigabitEthernet1/0/5","CRC error 412 ครั้ง ให้ตรวจสาย, SFP และ duplex"],["warning","interface","GigabitEthernet1/0/5","ทำงานแบบ half duplex อาจตั้ง duplex ไม่ตรงกันหรือสายเสีย"]]}},
+ "ACC-SW-2F":{"t":"switch","x":500,"y":340,"ip":"127.0.10.12","mac":"70:0f:00:0a:0c:00","snmp":1,"v":"HPE Aruba","m":"JL322A","s":"SG03KW1234","ver":"WC.16.10.0012","loc":"HQ, 2nd floor IDF","up":"17d 17:58"},
+ "FGT-HQ":{"t":"firewall","x":310,"y":60,"ip":"127.0.10.254","mac":"70:0f:00:0a:fe:00","snmp":1,"v":"Fortinet","m":"FortiGate-100F","s":"FG100FTK20012345","ver":"v7.2.8","loc":"HQ, DC room, Rack A1","up":"17d 18:38","col":{"cpu":23,"ifs":[["wan1","203.0.113.10/29","up","",0],["wan2","198.51.100.10/29","up","",0],["internal","10.0.20.1/24","up","",0],["port3","10.0.0.254/24","up","",0]],"f":[["critical","vpn","VPN-KKC","IPsec tunnel ไม่ขึ้น (selectors 0/1, peer 198.51.100.30)"],["warning","vpn","VPN-AWS","tunnel ขึ้น แต่ไม่ได้รับข้อมูลกลับเลย ให้ตรวจฝั่งปลายทาง"],["warning","sdwan","Ping-Internet/wan2","packet loss 6%"]]}},
+ "PA-DMZ-01":{"t":"firewall","x":430,"y":60,"ip":"127.0.10.21","mac":"70:0f:00:0a:15:00","snmp":1,"v":"Palo Alto Networks","m":"PA-3410","s":"013201001234","ver":"11.1.4","loc":"HQ, DC room, Rack A3","up":"17d 17:59","col":{"ifs":[["ethernet1/1","203.0.113.50/29","up","untrust",0],["ethernet1/2","10.0.110.1/24","up","dmz",0],["ethernet1/3","","down","trust",0]],"f":[["critical","bgp","198.51.100.9","BGP ไม่ขึ้น (state=active, AS 65002)"]]}},
+ "WLC-01":{"t":"wlc","x":570,"y":60,"ip":"127.0.10.30","mac":"70:0f:00:0a:1e:00","snmp":1,"v":"Cisco","m":"AIR-CT3504-K9","s":"FCW2245M0AB","ver":"8.10.185.0","loc":"HQ, DC room, Rack A2","up":"17d 18:01"},
+ "UPS-DC-01":{"t":"ups","x":690,"y":60,"ip":"127.0.10.40","mac":"70:0f:00:0a:28:00","snmp":1,"v":"APC","m":"Smart-UPS 3000 RM","s":"AS1912123456","ver":"UPS 09.3","loc":"HQ, DC room, Rack A1 (bottom)","up":"17d 18:03"},
+ "SRV-LINUX-01":{"t":"server","x":930,"y":165,"ip":"127.0.20.10","mac":"70:0f:00:14:0a:00","snmp":1,"v":"Net-SNMP (Linux/Unix)","loc":"HQ, DC room, Rack B1","up":"17d 17:59"},
+ "SRV-AD-01":{"t":"server","x":930,"y":260,"ip":"127.0.20.11","mac":"70:0f:00:14:0b:00","snmp":1,"v":"Microsoft","ver":"6.3","loc":"HQ, DC room, Rack B1","up":"17d 17:59"},
+ "ESXI-01":{"t":"server","x":930,"y":355,"ip":"127.0.20.12","mac":"70:0f:00:14:0c:00","snmp":1,"v":"VMware","m":"PowerEdge R640","s":"7XK2LM3","ver":"7.0.3","loc":"HQ, DC room, Rack B2","up":"17d 18:00"},
+ "NAS-01":{"t":"nas","x":930,"y":450,"ip":"127.0.20.20","mac":"70:0f:00:14:14:00","snmp":1,"v":"Synology","m":"DS920+","s":"2040SBRN1234","ver":"DSM 7.2-64570","loc":"HQ, DC room, Rack B2","up":"17d 18:01"},
+ "PRN-1F":{"t":"printer","x":60,"y":440,"ip":"127.0.30.10","mac":"70:0f:00:1e:0a:00","snmp":1,"v":"HP","m":"HP LaserJet Pro M404dn","s":"VNB3K12345","loc":"1st floor, Accounting","up":"17d 18:01"},
+ "CAM-LOBBY-01":{"t":"camera","x":540,"y":440,"ip":"127.0.40.11","mac":"70:0f:00:28:0b:00","snmp":1,"v":"Axis","m":"AXIS P3245-V","ver":"10.12.213","loc":"HQ, Lobby","up":"17d 18:03"},
+ "BR-RTR-01":{"t":"router","x":930,"y":60,"ip":"127.0.60.1","mac":"70:0f:00:3c:01:00","snmp":1,"v":"MikroTik","m":"RB4011iGS+","s":"HD708ABCDEF","ver":"7.14.3","loc":"Branch CNX","up":"17d 18:04"},
+ "BR-SW-01":{"t":"switch","x":810,"y":60,"ip":"127.0.60.2","mac":"70:0f:00:3c:02:00","snmp":1,"v":"Huawei","m":"S5735-L24P4X-A1","s":"102345678901","ver":"5.170 (S5735 V200R021C10SPC600)","loc":"Branch CNX","up":"17d 18:05"},
+ "ACC-SW-3F":{"t":"switch","x":60,"y":340,"ip":"127.0.10.13","mac":"70:0f:00:0a:0d:00","snmp":1,"v":"Cisco","m":"C9200L-24P-4G","s":"JAE24120AB3","ver":"17.6.5","up":"17d 17:58","fault":"offline","col":{"cpu":10,"ifs":[["Vlan10","127.0.10.13","up","MGMT",0]],"f":[]}},
+ "ACC-SW-4F":{"t":"switch","x":280,"y":340,"ip":"127.0.10.14","mac":"70:0f:00:0a:0e:00","snmp":1,"v":"HPE Aruba","m":"JL322A","s":"SG03KW1244","ver":"WC.16.10.0012","up":"17d 17:58","pm":"Aruba JL322A 2930M-48G-PoE+ Switch","fault":"wrong_snmp"},
+ "ACC-SW-5F":{"t":"switch","x":390,"y":340,"ip":"127.0.10.15","mac":"70:0f:00:0a:0f:00","snmp":1,"v":"Cisco","m":"C9200L-24P-4G","s":"JAE24120AB5","ver":"17.6.5","loc":"HQ, 5th floor IDF","up":"17d 17:58","fault":"wrong_ssh","col":{"cpu":10,"ifs":[["Vlan10","127.0.10.15","up","MGMT",0]],"f":[]}},
+ "ACC-SW-6F":{"t":"switch","x":610,"y":340,"ip":"127.0.10.16","mac":"70:0f:00:0a:10:00","snmp":1,"v":"Huawei","m":"S5735-L24P4X-A1","s":"102345678906","ver":"5.17","up":"17d 17:59","pm":"S5735-L24P4X-A1","fault":"snmp_off"},
+ "SRV-OLD-01":{"t":"server","x":930,"y":545,"ip":"127.0.20.30","mac":"70:0f:00:14:1e:00","snmp":1,"v":"Net-SNMP (Linux/Unix)","loc":"HQ, DC room, Rack B3","up":"17d 18:03","fault":"slow"},
+ "UNKNOWN-BOX":{"t":"server","x":280,"y":440,"ip":"127.0.30.99","mac":"70:0f:00:1e:63:00","snmp":1,"v":"enterprise 99999","up":"17d 18:16","noname":1,"fault":"odd_data"},
+ "AP-2F-01":{"t":"ap","x":440,"y":440,"ip":"127.0.50.21","mac":"70:0f:00:32:15:00","pm":"Aruba AP-515 Access Point, ArubaOS 8.10.0.6"},
+ "SEP001122334455":{"t":"ipphone","x":105,"y":540,"ip":"127.0.30.55","mac":"70:0f:00:1e:37:00","pm":"Cisco IP Phone 8841"}
+};
+const DV_HOSTS=[['PC-101','pc',165,440,'127.0.30.101','d4:81:d7:aa:bb:cc','ACC-SW-1F'],['PC-102','pc',225,540,'127.0.30.102','d4:81:d7:aa:bb:cd','ACC-SW-1F'],['IOT-SENSOR','iot',640,440,'127.0.40.50','a4:bb:6d:11:22:33','ACC-SW-2F']];
+// [a, b, kind]: DV_NB links are announced over LLDP/CDP, DV_PLAIN are ordinary cables the switch knows no name for
+const DV_NB=[['CORE-SW-01','EDGE-RTR-01'],['CORE-SW-01','ACC-SW-1F'],['CORE-SW-01','ACC-SW-2F'],['CORE-SW-01','FGT-HQ'],['CORE-SW-01','WLC-01'],['CORE-SW-01','BR-SW-01','fiber'],['BR-SW-01','BR-RTR-01'],['CORE-SW-01','ACC-SW-4F'],['CORE-SW-01','ACC-SW-5F'],['CORE-SW-01','ACC-SW-6F'],['ACC-SW-2F','AP-2F-01'],['ACC-SW-1F','SEP001122334455']];
+const DV_PLAIN=[['CORE-SW-01','ACC-SW-3F'],['CORE-SW-01','PA-DMZ-01'],['CORE-SW-01','UPS-DC-01'],['CORE-SW-01','SRV-LINUX-01'],['CORE-SW-01','SRV-AD-01'],['CORE-SW-01','ESXI-01'],['CORE-SW-01','NAS-01'],['CORE-SW-01','SRV-OLD-01'],['ACC-SW-1F','PRN-1F'],['ACC-SW-1F','UNKNOWN-BOX'],['ACC-SW-2F','CAM-LOBBY-01']];
+const DV_NETS='127.0.10.0/24, 127.0.20.0/24, 127.0.30.0/24, 127.0.40.0/24';
+const FAULTS={
+ offline:['เครื่องดับ','ไม่อยู่ในรายการอุปกรณ์ เหลือแค่ IP กับ MAC ค้างในตาราง ARP'],
+ snmp_off:['เปิดเครื่องอยู่แต่ปิด SNMP','ได้แค่ชื่อกับรุ่นจากเพื่อนบ้าน (LLDP/CDP) ไม่มี serial'],
+ wrong_snmp:['รหัส SNMP ไม่ตรง','SNMPv3 ขึ้น error ว่ารหัสไม่ตรง · v2c เงียบเหมือนไม่มีเครื่อง'],
+ wrong_ssh:['รหัส SSH ไม่ตรง','กวาดเจอครบ แต่ล็อกอินเข้าไปดึงข้อมูลการทำงานไม่ได้'],
+ slow:['ตอบช้า 2.5 วินาที','ไม่เจอเมื่อรอ 1 วินาที แต่เจอเมื่อรอ 4 วินาที'],
+ odd_data:['ข้อมูลไม่ครบ ไม่รู้จักยี่ห้อ','เจอเครื่อง แต่ไม่มีชื่อ รุ่น serial และสคริปต์ต้องไม่หยุดทำงาน']};
+// example identity for devices the user placed on the board themselves
+const GENERIC={switch:['Cisco','C9200L-24P-4G','17.6.5'],l3switch:['Cisco','C9300-48P','17.9.4a'],router:['Cisco','C8300-1N1S-4T2X','17.12.3'],wrouter:['MikroTik','hAP ax2','7.14.3'],firewall:['Fortinet','FortiGate-100F','v7.2.8'],ap:['HPE Aruba','AP-515','8.10.0.6'],wlc:['Cisco','AIR-CT3504-K9','8.10.185.0'],server:['Net-SNMP (Linux/Unix)','',''],printer:['HP','HP LaserJet Pro M404dn',''],nas:['Synology','DS920+','DSM 7.2'],camera:['Axis','AXIS P3245-V','10.12.213'],ups:['APC','Smart-UPS 3000 RM','UPS 09.3']};
+const LOGIN_TYPES=['switch','l3switch','router','firewall'], NB_TABLE=['switch','l3switch','router','wrouter'], ANNOUNCE=['switch','l3switch','router','wrouter','firewall','ap','wlc','ipphone'];
+function prof(n){ if(n.dv&&DV[n.dv]) return DV[n.dv];
+  const g=GENERIC[n.type]; if(!g) return n.type==='ipphone'?{pm:'IP Phone'}:{};
+  const ls=linksOf(n.id);
+  return {snmp:1,v:g[0],m:g[1],ver:g[2],s:g[1]?'LAB'+n.id.slice(1).padStart(6,'0'):'',pm:g[1]||n.type,up:'1d 00:00',
+    col:LOGIN_TYPES.includes(n.type)?{cpu:10,ifs:ls.map((l,i)=>[(l.kind==='wifi'?'wifi':'port')+(i+1),'','up','ไป '+byId(other(l,n.id)).name,0]),f:[]}:null}; }
+const isOffice=()=>S.nodes.some(n=>n.dv);
+function buildOffice(){
+  const m={}, net=addNode('internet',70,60,'NET'); m.NET=net;
+  const put=(type,x,y,name,ip,mac)=>{ const n=addNode(type,x,y,name); if(T[type].dhcp){ S.subnets--; delete n.net; delete n.leases; n.noDhcp=true; } n.ip=ip; n.mac=mac; n.static=true; m[name]=n; return n; };
+  for(const k in DV){ const d=DV[k], n=put(d.t,d.x,d.y,k,d.ip,d.mac); n.dv=k; if(d.fault) n.fault=d.fault; }
+  DV_HOSTS.forEach(([k,type,x,y,ip,mac])=>put(type,x,y,k,ip,mac));
+  put('laptop',300,180,'SCANNER','127.0.0.1','02:00:00:00:00:01').scanner=true;
+  addLink(net,m['EDGE-RTR-01'],'fiber');
+  const L=(a,b,k,nb)=>{ const l=addLink(m[a],m[b],k||'utp'); l.nb=nb; };
+  DV_NB.forEach(([a,b,k])=>L(a,b,k,1)); DV_PLAIN.forEach(([a,b])=>L(a,b,'utp',0)); DV_HOSTS.forEach(h=>L(h[6],h[0],'utp',0)); L('CORE-SW-01','SCANNER','utp',0);
+}
+const pristine=()=>{ const o=S.nodes.filter(n=>n.dv); return o.length===Object.keys(DV).length&&o.every(n=>n.name===n.dv&&n.ip===DV[n.dv].ip&&(n.fault||'')===(DV[n.dv].fault||''))&&S.links.length===DV_NB.length+DV_PLAIN.length+DV_HOSTS.length+2; };
+
+/* scan settings live in S.scan so they are saved with the board */
+function scanOpt(){ return S.scan=S.scan||{nets:'',to:1,ver:'v3',nb:true,src:''}; }
+const autoNets=()=>isOffice()?DV_NETS:[...new Set(S.nodes.filter(n=>n.ip&&n.ip.startsWith('192.168.')).map(n=>n.ip.split('.').slice(0,3).join('.')+'.0/24'))].join(', ');
+const ipNum=ip=>ip.split('.').reduce((a,x)=>a*256+ +x,0);
+function parseNets(text){ return text.split(/[\s,;]+/).filter(Boolean).map(t=>{ const [ip,b='32']=t.split('/'); if(!isIP(ip)||!/^\d+$/.test(b)||+b<8||+b>32) throw new Error(`วงที่กวาด "${t}" ไม่ถูกต้อง ตัวอย่างที่ถูก: 192.168.1.0/24`); const size=2**(32-b), lo=Math.floor(ipNum(ip)/size)*size; return [lo,lo+size-1]; }); }
+const scanSrc=()=>byId(scanOpt().src)||S.nodes.find(n=>n.scanner)||S.nodes.find(n=>isHost(n)&&n.ip&&!n.ip.startsWith('169.254'));
+// cable path from the scanner exists, no dead device in between, and different subnets have a router between them
+function canReach(a,b){ if(!a.ip||!b.ip||b.ip.startsWith('169.254')) return null; const p=pathNodes(a.id,b.id); if(!p) return null; const mid=p.slice(1,-1);
+  return mid.some(n=>n.fault==='offline')||(subnetOf(a)!==subnetOf(b)&&!mid.some(n=>T[n.type].fwd==='route')&&T[b.type].fwd!=='route')?null:p; }
+function simScan(opt){
+  const o=Object.assign({},scanOpt(),opt), src=scanSrc(); if(!src) throw new Error('ยังไม่มีเครื่องที่ใช้สแกน ต้องมีเครื่องปลายทางที่มี IP อย่างน้อย 1 เครื่อง');
+  const nets=parseNets(o.nets||autoNets()), inNets=ip=>nets.some(([a,b])=>ipNum(ip)>=a&&ipNum(ip)<=b);
+  const targets=S.nodes.filter(n=>n!==src&&!n.scanner&&!['internet','modem'].includes(n.type)), ips=n=>[n.ip,prof(n).ip2].filter(Boolean);
+  const rec=new Map(), errors=[];
+  const answers=n=>prof(n).snmp&&!['offline','snmp_off','wrong_snmp'].includes(n.fault)&&(n.fault!=='slow'||o.to>=3)&&canReach(src,n);
+  const full=(n,by)=>{ const p=prof(n), odd=n.fault==='odd_data', c=odd?null:p.col, noname=p.noname||odd;
+    rec.set(n.id,{node:n,full:true,ip:n.ip,ip2:p.ip2||'',name:noname?'':n.name,v:odd&&!p.noname?'':p.v||'',m:odd?'':p.m||'',s:odd?'':p.s||'',ver:odd?'':p.ver||'',loc:p.loc||'',up:p.up||'',by,login:c?(n.fault==='wrong_ssh'?'fail':'ok'):'',col:n.fault==='wrong_ssh'?null:c}); };
+  const wrong=n=>{ if(n.fault==='wrong_snmp'&&o.ver==='v3'&&canReach(src,n)&&!errors.some(e=>e.node===n)) errors.push({node:n,ip:n.ip,error:'Wrong SNMP PDU digest'}); };
+  for(const n of targets) if(ips(n).some(inNets)){ if(answers(n)) full(n,'กวาด IP'); else wrong(n); }
+  if(o.nb){ const q=[...rec.values()].map(r=>[r.node,0]);
+    while(q.length){ const [n,hop]=q.shift(); if(!NB_TABLE.includes(n.type)) continue;
+      for(const l of linksOf(n.id)){ const m=byId(other(l,n.id)); if(rec.has(m.id)||!targets.includes(m)||m.fault==='offline'||!(l.nb??ANNOUNCE.includes(m.type))) continue;
+        if(m.ip&&answers(m)){ full(m,`เพื่อนบ้านของ ${n.name}`); q.push([m,hop+1]); }
+        else { wrong(m); rec.set(m.id,{node:m,full:false,ip:m.ip||'',name:m.name,v:'',m:prof(m).pm||'',s:'',ver:'',up:'',by:`ตาราง LLDP/CDP ของ ${n.name}`,login:''}); } } } }
+  const arp=[...rec.values()].find(r=>r.full&&T[r.node.type].fwd==='route');
+  const hosts=arp?targets.filter(n=>n.ip&&!rec.has(n.id)&&canReach(src,n)).map(n=>({node:n,ip:n.ip,mac:n.mac,by:`ตาราง ARP ของ ${arp.name||arp.ip}`})):[];
+  const byIp=(a,b)=>(a.ip?ipNum(a.ip):1e12)-(b.ip?ipNum(b.ip):1e12);
+  return {devices:[...rec.values()].sort(byIp),hosts:hosts.sort(byIp),errors,src,opt:o};
+}
+// [level, short status, explanation]
+function verdict(r,res){
+  if(r.mac) return ['off','มีแค่ IP/MAC',res.errors.some(e=>e.node===r.node)?'มีเครื่องอยู่จริง แต่รหัส SNMP ไม่ตรง (Wrong SNMP PDU digest) แก้รหัสที่เครื่องหรือที่สคริปต์':'ไม่ตอบ SNMP อาจเป็น PC หรือ IoT ที่ไม่มี SNMP, เครื่องดับแต่ข้อมูลเก่ายังค้างในตาราง ARP หรือเครื่องตอบช้ากว่าเวลาที่รอ ลองเพิ่มเวลารอแล้วสแกนใหม่'];
+  if(!r.full) return res.errors.some(e=>e.node===r.node)?['bad','รหัส SNMP ไม่ตรง','เครื่องตอบว่า Wrong SNMP PDU digest ชื่อกับรุ่นที่เห็นมาจากเพื่อนบ้าน']:['warn','ไม่ตอบ SNMP','ชื่อกับรุ่นมาจากเพื่อนบ้าน ถ้าเป็น switch หรือ router ให้เช็กว่าเปิด SNMP และใช้รหัสถูกหรือไม่ ส่วน AP กับโทรศัพท์หลายรุ่นไม่ตอบ SNMP เป็นปกติ'];
+  if(r.login==='fail') return ['bad','ล็อกอิน SSH ไม่ผ่าน','ข้อมูลจาก SNMP ครบ แต่ดึง CPU กับพอร์ตไม่ได้ ให้ตรวจรหัส SSH ของเครื่องนี้'];
+  if(!r.name) return ['warn','ข้อมูลไม่ครบ','เครื่องตอบ แต่ไม่มีชื่อหรือรุ่น และไม่รู้จักยี่ห้อ ต้องไปดูที่ตัวเครื่อง'];
+  if(r.col&&r.col.f.length) return [r.col.f.some(f=>f[0]==='critical')?'bad':'warn',`พบปัญหา ${r.col.f.length} จุด`,''];
+  return ['ok','ปกติ',''];
+}
+const portsOf=r=>r.col?`${r.col.ifs.filter(i=>i[2]==='up').length}/${r.col.ifs.length}`:'';
+
+let view=null, scanBusy=false;      // view = {kind:'sim',res} or {kind:'file',...}
+const LV_ICON={ok:'✓',warn:'!',bad:'✕',off:'?'};
+function setMarks(m){ marks=m; marksFor=S; render(); }
+async function runScan(){
+  if(scanBusy) throw new Error('กำลังสแกนอยู่'); const res=simScan(), board0=S; scanBusy=true; $('#scGo').disabled=true;
+  try{
+    marks={}; render(); const all=[...res.devices,...res.hosts], still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    log(`${res.src.name} เริ่มสแกน ${res.opt.nets||autoNets()} · SNMP${res.opt.ver} · รอ ${res.opt.to} วินาที`,'info');
+    for(let i=0;i<all.length;i++){ if(S!==board0) return; const r=all[i];
+      $('#scState').textContent=`กำลังสแกน ${i+1}/${all.length} · ${r.ip||r.name}`;
+      if(!still&&!quiet){ fly(pathNodes(res.src.id,r.node.id)); await new Promise(f=>setTimeout(f,90)); } }
+    if(!still&&!quiet) await new Promise(f=>setTimeout(f,450));
+    if(S!==board0) return;
+    view={kind:'sim',res,board:S}; const m={}; all.forEach(r=>m[r.node.id]=verdict(r,res)[0]); setMarks(m); drawScan();
+    log(`สแกนเสร็จ: เจอ ${res.devices.length} อุปกรณ์ และ IP ที่ยังไม่รู้ว่าเป็นอะไรอีก ${res.hosts.length} ตัว`,'ok');
+  } finally { scanBusy=false; $('#scGo').disabled=false; $('#scState').textContent=''; }
+  return res;
+}
+function fly(path){ if(!path) return; const c=sv('circle',{r:5,class:'p-dhcp'},gP), t0=performance.now(), dur=420;
+  const step=now=>{ const k=Math.max(0,Math.min(1,(now-t0)/dur))*(path.length-1), i=Math.min(path.length-2,Math.floor(k)), a=path[i], b=path[i+1]; c.setAttribute('cx',a.x+(b.x-a.x)*(k-i)); c.setAttribute('cy',a.y+(b.y-a.y)*(k-i)); if(now-t0<dur) requestAnimationFrame(step); else c.remove(); };
+  if(path.length>1) requestAnimationFrame(step); else c.remove(); }
+
+const pillS=([lv,t])=>`<span class="st ${lv}">${LV_ICON[lv]} ${esc(t)}</span>`;
+function simRows(){ const {res}=view;
+  return [...res.devices,...res.hosts].map(r=>{ const vd=verdict(r,res);
+    const kv=[['ประเภท',r.mac?'':T[r.node.type].n],['เจอจาก',r.by],['MAC',r.mac],['IP อื่น',r.ip2],['ที่ตั้ง',r.loc],['CPU',r.col&&r.col.cpu!=null?r.col.cpu+'%':'']].filter(x=>x[1]);
+    const det=(vd[2]?`<p>${esc(vd[2])}</p>`:'')+`<dl class="kv">${kv.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`+
+      (r.col?(r.col.f.length?`<ul class="find">${r.col.f.map(f=>`<li class="${f[0]==='critical'?'bad':'warn'}"><b>${esc(f[2])}</b> ${esc(f[3])}</li>`).join('')}</ul>`:'')+
+        `<table class="mac"><thead><tr><th>พอร์ต</th><th>สถานะ</th><th>IP</th><th>ต่อกับ</th><th>CRC error</th></tr></thead><tbody>${r.col.ifs.map(i=>`<tr><td>${esc(i[0])}</td><td>${esc(i[2])}</td><td>${esc(i[1])}</td><td>${esc(i[3])}</td><td>${i[4]}</td></tr>`).join('')}</tbody></table>`:'');
+    return {id:r.node.id,cells:[r.ip||'ไม่มี IP',r.mac?'':r.name,r.v,r.m,r.s,r.ver,r.up,portsOf(r)],vd,det}; }); }
+const COLS=['IP','ชื่อ','ยี่ห้อ','รุ่น','Serial','Version','เปิดมานาน','พอร์ตที่ใช้งาน'];
+function tableHtml(rows){ return `<div class="sctab"><table class="res"><thead><tr>${[...COLS.slice(0,2),'ผล',...COLS.slice(2)].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr data-i="${i}"><td><button class="lnk" aria-expanded="false">${esc(r.cells[0])}</button></td>${[1,0,2,3,4,5,6,7].map(k=>k?`<td>${r.cells[k]?esc(r.cells[k]):'<span class="nil">–</span>'}</td>`:`<td>${pillS(r.vd)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
+let shown=[];
+function drawScan(){
+  const box=$('#scOut'); if(!view){ box.innerHTML=''; return; }
+  let head='';
+  if(view.kind==='sim'){ const {res}=view; shown=simRows(); const f=res.devices.filter(r=>r.full).length, bad=shown.filter(r=>r.vd[0]==='bad'||r.vd[0]==='warn').length;
+    head=`<p class="scsum"><b>เจอ ${res.devices.length} อุปกรณ์</b> · ตอบ SNMP ${f} · เห็นจากเพื่อนบ้านอย่างเดียว ${res.devices.length-f} · มีแค่ IP/MAC ${res.hosts.length} · ควรตรวจต่อ ${bad}</p>`; }
+  else { shown=view.rows; head=`<p class="scsum">${view.head}</p>${view.notes.map(n=>`<p class="sub">${esc(n)}</p>`).join('')}`; }
+  const faults=S.nodes.some(n=>n.fault);
+  box.innerHTML=head+tableHtml(shown)+`<div class="row"><button class="b" id="scCopy">คัดลอกตารางเป็น CSV</button>${faults?'<button class="b" id="scAns">ดูเฉลยเครื่องที่มีปัญหา</button>':''}</div><div id="scAnsBox"></div>`;
+  $('#scCopy').onclick=copyCsv; if(faults) $('#scAns').onclick=drawAnswers;
+}
+$('#scOut').addEventListener('click',e=>{ const b=e.target.closest('.lnk'); if(!b) return; const tr=b.closest('tr'), r=shown[+tr.dataset.i], open=b.getAttribute('aria-expanded')==='true';
+  b.setAttribute('aria-expanded',!open); if(open){ tr.nextElementSibling.remove(); return; }
+  const d=document.createElement('tr'); d.className='det'; d.innerHTML=`<td colspan="${COLS.length+1}"><div class="detbox">${r.det}</div></td>`; tr.after(d);
+  if(r.id&&byId(r.id)){ sel=r.id; selLink=null; render(); } });
+function drawAnswers(){ $('#scAnsBox').innerHTML=`<div class="sctab"><table class="res ans"><thead><tr><th>IP</th><th>เครื่อง</th><th>ปัญหาที่ตั้งไว้</th><th>ผลที่ถูกต้อง</th></tr></thead><tbody>${S.nodes.filter(n=>n.fault).map(n=>`<tr><td>${esc(n.ip||'')}</td><td>${esc(n.name)}</td><td>${esc(FAULTS[n.fault][0])}</td><td>${esc(FAULTS[n.fault][1])}</td></tr>`).join('')}</tbody></table></div>`; }
+async function copyCsv(){ const q=v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v, safe=v=>/^[=+\-@]/.test(v)?"'"+v:v;
+  const text=[['ip','name','vendor','model','serial','version','uptime','ports','result'],...shown.map(r=>[...r.cells,r.vd[1]])].map(r=>r.map(v=>q(safe(String(v||'')))).join(',')).join('\n');
+  try{ await navigator.clipboard.writeText(text); toast('คัดลอกแล้ว วางใน Excel หรือไฟล์ .csv ได้เลย'); }catch(e){ toast('เบราว์เซอร์ไม่ให้คัดลอก ลองเลือกข้อความในตารางแล้วคัดลอกเอง'); } }
+
+/* ---- real result file: read in this browser only, never saved or sent ---- */
+const FIELD={ip:['ip','ip_address','ipaddress','ip address','address','host','ไอพี'],name:['sys_name','sysname','hostname','name','device','device_name','ชื่อ'],m:['model','device_model','รุ่น','ชื่อรุ่น'],s:['serial','serial_number','serialnumber','sn'],v:['vendor','brand','manufacturer','ยี่ห้อ'],ver:['version','os_version','firmware','sw_version'],up:['uptime','เปิดมานาน'],desc:['description','sysdescr','sys_descr','descr'],ip2:['other_ips']};
+function parseCsv(text){ text=text.replace(/^\uFEFF/,'').replace(/^#TYPE.*\r?\n/,''); const line=text.slice(0,text.search(/\r?\n|$/)), sep=[',',';','\t'].sort((a,b)=>line.split(b).length-line.split(a).length)[0];
+  const rows=[]; let row=[], cur='', q=false;
+  for(let i=0;i<text.length;i++){ const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){ cur+='"'; i++; } else q=false; } else cur+=c; }
+    else if(c==='"'&&!cur) q=true; else if(c===sep){ row.push(cur); cur=''; } else if(c==='\n'){ row.push(cur.replace(/\r$/,'')); rows.push(row); row=[]; cur=''; } else cur+=c; }
+  if(cur||row.length){ row.push(cur.replace(/\r$/,'')); rows.push(row); }
+  const h=(rows.shift()||[]).map(x=>x.trim()); return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??'']))); }
+function readRows(text){
+  let raw; if(/^\uFEFF?\s*[[{]/.test(text)){ let j; try{ j=JSON.parse(text.replace(/^\uFEFF/,'')); }catch(e){ throw new Error('ไฟล์ JSON อ่านไม่ได้ รูปแบบไม่ถูกต้อง'); } raw=Array.isArray(j)?j:j.devices; if(!Array.isArray(raw)) throw new Error('ไฟล์ JSON ต้องเป็นรายการอุปกรณ์ หรือมีช่อง devices'); } else raw=parseCsv(text);
+  raw=raw.filter(r=>r&&typeof r==='object'); if(!raw.length) throw new Error('ไฟล์นี้ไม่มีข้อมูล');
+  const keys=new Map(); raw.forEach(r=>Object.keys(r).forEach(k=>keys.set(k.trim().toLowerCase(),k))); const cols={};
+  for(const f in FIELD){ const hit=FIELD[f].filter(a=>keys.has(a)).map(a=>keys.get(a)); if(hit.length) cols[f]=hit; }
+  if(keys.has('snmp_device')||(keys.has('stage')&&keys.has('error'))) throw new Error('ไฟล์นี้เป็น hosts.csv หรือ errors.csv ให้เปิด devices.csv ที่อยู่ในโฟลเดอร์เดียวกัน');
+  if(!cols.ip) throw new Error('ไม่พบคอลัมน์ ip ในไฟล์ ใช้ devices.csv จาก netcollect, found.csv จาก mini_scan หรือไฟล์ของคุณที่มีคอลัมน์ชื่อ ip');
+  const val=(r,f)=>{ for(const k of cols[f]||[]){ const v=r[k]; if(v!=null&&String(v).trim()) return String(v).trim(); } return ''; };
+  const rows=raw.map(r=>Object.fromEntries(Object.keys(FIELD).map(f=>[f,val(r,f)]))).filter(r=>isIP(r.ip)); if(!rows.length) throw new Error('คอลัมน์ ip ไม่มี IP ที่ถูกต้องเลย');
+  return {rows,cols}; }
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9ก-๙]/g,''), same=(a,b)=>{ a=norm(a); b=norm(b); return !!a&&!!b&&(a.includes(b)||b.includes(a)); };
+function openResult(text,fname){
+  const {rows,cols}=readRows(text), known=new Set(Object.values(DV).flatMap(d=>[d.ip,d.ip2])), notes=[];
+  const cellsOf=r=>[r.ip,r.name,r.v,r.m,r.s,r.ver,r.up,''], det=(why,r)=>`<p>${esc(why||'ตรงกับวงจำลอง')}</p>${r&&r.desc?`<dl class="kv"><dt>รายละเอียด</dt><dd>${esc(r.desc)}</dd></dl>`:''}`;
+  if(!rows.some(r=>known.has(r.ip))){
+    view={kind:'file',board:S,head:`<b>${rows.length} แถวจากไฟล์ ${esc(fname)}</b>`,notes:['IP ในไฟล์ไม่ใช่วงออฟฟิศจำลอง จึงแสดงเป็นตารางอย่างเดียว ไม่ได้เทียบเฉลย',...(rows.length>500?['แสดง 500 แถวแรก']:[])],rows:rows.slice(0,500).map(r=>({cells:cellsOf(r),vd:['off','ไม่ได้เทียบ'],det:det('ไม่มี IP นี้ในวงจำลอง',r)}))};
+    setMarks({}); drawScan(); return; }
+  if(!pristine()){ keepBoard(); loadTpl('scan'); notes.push('โหลดวงออฟฟิศจำลองชุดเดียวกับบนคอมให้แล้ว วงเดิมของคุณยังอยู่ กด "กลับไปวงเดิม" ได้'); }
+  const best=simScan({nets:'',to:4,ver:'v3',nb:true}), m={}, used=new Set(), out=[]; let ok=0, found=0;
+  const missCols=[['name','ชื่อ'],['m','รุ่น'],['s','serial']].filter(([f])=>!cols[f]).map(x=>x[1]); if(missCols.length) notes.push(`ไฟล์นี้ไม่มีคอลัมน์ ${missCols.join(', ')} จึงยังเทียบส่วนนั้นไม่ได้`);
+  for(const e of best.devices){ const hit=rows.filter(r=>r.ip===e.ip||(e.ip2&&r.ip===e.ip2)); hit.forEach(r=>used.add(r)); const r=hit.find(x=>x.ip===e.ip)||hit[0]; let vd, why;
+    if(!r){ vd=['bad','ไม่เจอ']; why=e.node.fault==='slow'?'เครื่องนี้ตอบช้า 2.5 วินาที เพิ่ม timeout ของสคริปต์เป็น 4 วินาที':e.node.fault==='wrong_snmp'?'รหัส SNMP ของเครื่องนี้ไม่ตรง ถ้าใช้ v3 สคริปต์ควรบันทึก error ไว้ ถ้าใช้ v2c จะเงียบ อ่านตาราง LLDP จาก CORE-SW-01 ถึงจะรู้ว่ามีเครื่อง':!e.full?'เครื่องนี้ไม่ตอบ SNMP ต้องอ่านชื่อกับรุ่นจากตาราง LLDP/CDP ของ switch':parseNets(DV_NETS).some(([a,b])=>ipNum(e.ip)>=a&&ipNum(e.ip)<=b)?'เครื่องนี้ควรตอบ SNMP ตรวจว่าสคริปต์กวาดถึง IP นี้ และใช้พอร์ตกับรหัสถูก':'อยู่นอกวงที่กวาด ต้องไล่ต่อจากตารางเพื่อนบ้าน (LLDP) ของ CORE-SW-01'; }
+    else { found++; const lack=[], diff=[];
+      for(const [f,label] of [['name','ชื่อ'],['m','รุ่น'],['s','serial']]) if(e[f]&&cols[f]){ if(!r[f]) lack.push(label); else if(!same(r[f],e[f])) diff.push(`${label} (ควรเป็น ${e[f]})`); }
+      if(diff.length){ vd=['bad','ไม่ตรง']; why='ข้อมูลไม่ตรง: '+diff.join(', ')+(lack.length?' · ยังขาด: '+lack.join(', '):''); } else if(lack.length){ vd=['warn','ยังขาด '+lack.join(', ')]; why='เจอเครื่องแล้ว แต่ยังขาด '+lack.join(', '); } else { ok++; vd=['ok','ตรง']; why=e.full&&e.name?'':'ตรงกับวงจำลอง เครื่องนี้ให้ข้อมูลได้เท่านี้'; } }
+    m[e.node.id]=vd[0]; out.push({id:e.node.id,ip:e.ip,cells:r?cellsOf(r):[e.ip,e.name,'','','','','',''],vd,det:det(why,r)}); }
+  for(const r of rows) if(!used.has(r)){ const n=S.nodes.find(x=>x.ip===r.ip), off=n&&n.fault==='offline', vd=n?(off?['bad','ไม่ควรเจอ']:['ok','มีจริง']):['warn','ไม่มีในวงนี้']; if(n) m[n.id]=vd[0];
+    out.push({id:n&&n.id,ip:r.ip,cells:cellsOf(r),vd,det:det(off?'เครื่องนี้ปิดอยู่ สคริปต์อาจนับจาก ping หรือตาราง ARP เก่า ไม่ใช่คำตอบจากเครื่อง':n?`เป็น${T[n.type].n} ที่ไม่มี SNMP รู้ได้แค่ IP กับ MAC`:'IP นี้ไม่ได้อยู่ในวงจำลอง',r)}); }
+  out.sort((a,b)=>ipNum(a.ip)-ipNum(b.ip));
+  view={kind:'file',board:S,head:`<b>เจอ ${found} จาก ${best.devices.length} อุปกรณ์</b> · ตรงกับวงจำลอง ${ok} · ไฟล์ ${esc(fname)}`,notes,rows:out}; setMarks(m); drawScan();
+  log(`เปิดผลสแกนจริง ${fname}: เจอ ${found} จาก ${best.devices.length} อุปกรณ์`,'ok');
+}
+
+/* keep the user's own board when the office is loaded over it */
+let kept=null; try{ kept=localStorage.getItem('lanlab-prev'); }catch(e){}
+function keepBoard(){ if(!S.nodes.length||isOffice()) return; kept=JSON.stringify(S); try{ localStorage.setItem('lanlab-prev',kept); }catch(e){} }
+function syncScan(){ // called from render(): keep the scan panel in step with the board
+  if(view&&view.board!==S){ view=null; drawScan(); }
+  const o=scanOpt(), a=document.activeElement, s=$('#scSrc'), src=scanSrc();
+  if(a!==$('#scNets')) $('#scNets').value=o.nets||autoNets(); $('#scTo').value=o.to; $('#scVer').value=o.ver; $('#scNb').checked=o.nb;
+  if(a!==s){ s.textContent=''; S.nodes.filter(n=>isHost(n)&&n.ip).forEach(n=>{ const p=document.createElement('option'); p.value=n.id; p.textContent=n.name; s.append(p); }); if(src) s.value=src.id; }
+  $('#scBack').hidden=!(kept&&isOffice()); $('#scLoad').textContent=isOffice()?'เริ่มวงออฟฟิศใหม่':'โหลดวงออฟฟิศ 24 อุปกรณ์';
+}
+$('#scGo').onclick=()=>runScan().catch(e=>toast(e.message));
+$('#scLoad').onclick=()=>{ keepBoard(); loadTpl('scan'); };
+$('#scBack').onclick=()=>{ S=JSON.parse(kept); kept=null; try{ localStorage.removeItem('lanlab-prev'); }catch(e){} macT={}; sel=null; selLink=null; render(); log('กลับมาที่วงเดิมของคุณแล้ว','info'); };
+$('#scNets').onchange=e=>{ const v=e.target.value.trim(); try{ parseNets(v); scanOpt().nets=v===autoNets()?'':v; save(); }catch(err){ toast(err.message); } if(!v) syncScan(); };
+$('#scTo').onchange=e=>{ scanOpt().to=+e.target.value; save(); }; $('#scVer').onchange=e=>{ scanOpt().ver=e.target.value; save(); };
+$('#scNb').onchange=e=>{ scanOpt().nb=e.target.checked; save(); }; $('#scSrc').onchange=e=>{ scanOpt().src=e.target.value; save(); };
+$('#scFile').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; $('#scState').textContent='';
+  try{ if(/\.xlsx?$/i.test(f.name)) throw new Error('เปิดไฟล์ Excel ตรงๆ ไม่ได้ ใช้ devices.csv ในโฟลเดอร์เดียวกัน หรือบันทึกเป็น CSV ก่อน'); if(f.size>5e6) throw new Error('ไฟล์ใหญ่เกิน 5 MB');
+    const buf=new Uint8Array(await f.arrayBuffer()), enc=buf[0]===0xFF&&buf[1]===0xFE?'utf-16le':'utf-8'; openResult(new TextDecoder(enc).decode(buf),f.name);
+  }catch(err){ $('#scState').textContent='เปิดไฟล์ไม่ได้: '+err.message; } e.target.value=''; };
+
 /* ---------------- templates ---------------- */
 function loadTpl(k){
   S={nodes:[],links:[],seq:1,subnets:0}; macT={}; sel=null; selLink=null;
   const A=(t,x,y,nm)=>addNode(t,x,y,nm), L=(a,b,k)=>addLink(a,b,k||'utp');
-  if(k==='office'){
+  if(k==='scan') buildOffice();
+  else if(k==='office'){
     const net=A('internet',90,90), mo=A('modem',230,90,'ONU ไฟเบอร์'), fw=A('firewall',370,90), r=A('router',510,90,'เราเตอร์หลัก');
     const sw=A('switch',510,260,'สวิตช์ชั้น 2'), ap=A('ap',790,220,'AP ห้องประชุม');
     const pc1=A('pc',250,420,'PC บัญชี'), pc2=A('pc',370,470,'PC ฝ่ายขาย'), srv=A('server',510,500,'ไฟล์เซิร์ฟเวอร์'), pr=A('printer',650,470,'ปริ้นเตอร์'), ph=A('ipphone',300,300,'โทรศัพท์ IP');
@@ -931,9 +1226,9 @@ function loadTpl(k){
     const p=[A('pc',150,420,'PC 1'),A('pc',850,420,'PC 2'),A('pc',500,560,'PC 3')];
     L(r,s1); L(s1,s2); L(s2,s3); L(s3,s1); L(s1,p[0]); L(s2,p[1]); L(s3,p[2]);
   }
-  S.nodes.filter(isHost).forEach(assignInstant);
-  const names={office:'ออฟฟิศ',home:'บ้าน',hub:'Hub vs Switch',loop:'ลูป Broadcast'};
-  log(`โหลดตัวอย่าง "${names[k]}" แล้ว เครื่องที่ต่อถึงเราเตอร์ได้ IP อัตโนมัติ`,'info');
+  S.nodes.filter(n=>isHost(n)&&!n.static).forEach(assignInstant);
+  const names={scan:'ออฟฟิศ 24 อุปกรณ์',office:'ออฟฟิศ',home:'บ้าน',hub:'Hub vs Switch',loop:'ลูป Broadcast'};
+  log(`โหลดตัวอย่าง "${names[k]}" แล้ว ${k==='scan'?'กด "เริ่มสแกน" ใต้กระดานได้เลย ในวงมี 6 เครื่องที่ตั้งใจให้มีปัญหา · IP ขึ้นต้นด้วย 127 เพราะตรงกับวงจำลองที่รันบนคอม':'เครื่องที่ต่อถึงเราเตอร์ได้ IP อัตโนมัติ'}`,'info');
   if(k==='hub') log('ลอง Ping จาก PC A1 ไป PC A3: ฮับส่งให้ทุกเครื่อง · แล้ว Ping จาก PC B1 ไป PC B3 สองครั้ง: ครั้งที่สองสวิตช์ส่งตรงพอร์ตเดียว','info');
   if(k==='loop') log('สวิตช์ 3 ตัวต่อเป็นวงกลม ของจริงจะเกิด broadcast storm ถ้าไม่มี STP · แล็บนี้กันไว้ให้ส่งแพ็กเก็ตเดิมผ่านแต่ละเครื่องครั้งเดียว','info');
   const hosts=S.nodes.filter(isHost); if(hosts.length>1){ $('#pSrc').dataset.v=''; }
